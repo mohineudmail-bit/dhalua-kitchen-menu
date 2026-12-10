@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhalua Kitchen - ঢালুয়া কিচেন | Best Restaurant at Dhalua & Nangalkot, Cumilla</title>
+  <meta name="description" content="Dhalua Kitchen (ঢালুয়া কিচেন) - Best family restaurant & 3,500 sq ft AC Convention Hall at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580. Order Biryani, Khichuri, Platter, BBQ, Fast Food & Party Booking." />
+  <meta name="keywords" content="restaurant at Dhalua, restaurant at Nangalkot, Dhalua Kitchen, ঢালুয়া কিচেন, best restaurant in Cumilla, Nangalkot convention hall, Kacchi Biryani Nangalkot, Platter Dhalua, Dhalua bypass restaurant" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Dhalua Kitchen - ঢালুয়া কিচেন | Live Menu & Online Order" />
+  <meta property="og:description" content="Best Family Restaurant & AC Convention Hall at Dhalua Bypass, Nangalkot, Cumilla. View live menu & order directly on WhatsApp!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Local SEO Rich Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Dhalua Kitchen - ঢালুয়া কিচেন",
+    "description": "Best family restaurant and 3,500 sq ft AC Convention Hall at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580.",
+    "telephone": "+8801339537338",
+    "priceRange": "৳৳",
+    "servesCuisine": ["Bangladeshi", "Biryani", "Khichuri", "BBQ", "Chinese", "Fast Food"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Dhalua bypass, Dhalua, Nangalkot",
+      "addressLocality": "Cumilla",
+      "postalCode": "3580",
+      "addressCountry": "BD"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 23.1252283,
+      "longitude": 91.2381515
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "12:00",
+      "closes": "23:59"
+    }],
+    "sameAs": [
+      "https://www.facebook.com/dhaluakitchen",
+      "https://maps.google.com/maps?cid=5608574676906892932"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --card: #1a1a1a;
+      --gold: #f5b921;
+      --text: #f4f4f4;
+      --muted: #a8a8a8;
+      --green: #25D366;
+      --border: #2c2c2c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; line-height: 1.5; }
+
+    header {
+      background: linear-gradient(160deg, #241907 0%, #0e0e0e 75%);
+      border-bottom: 2px solid var(--gold);
+      padding: 22px 15px 18px;
+      text-align: center;
+    }
+    header h1 { color: var(--gold); font-size: 1.75rem; margin-bottom: 4px; letter-spacing: 0.3px; }
+    header .addr { color: var(--muted); font-size: 0.88rem; margin-bottom: 4px; }
+    header .time { color: #d8d8d8; font-size: 0.85rem; margin-bottom: 14px; font-weight: 500; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .btn {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 22px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.2s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-call { background: #2a2a2a; color: #fff; border: 1px solid #444; }
+    .btn-wa { background: var(--green); color: #000; }
+    .btn-fb { background: #1877F2; color: #fff; }
+    .btn-map { background: var(--gold); color: #000; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+
+    .hall-banner {
+      background: linear-gradient(135deg, #221a0b, #171717);
+      border: 1px solid #4a3a14;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hall-banner h2 { color: var(--gold); font-size: 1.05rem; margin-bottom: 2px; }
+    .hall-banner p { color: #ccc; font-size: 0.84rem; }
+
+    .controls { margin: 14px 0; position: sticky; top: 0; background: var(--bg); padding: 10px 0 8px; z-index: 20; }
+    #search {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #353535;
+      background: #181818;
+      color: #fff;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    #search:focus { border-color: var(--gold); }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: #1e1e1e;
+      color: #ddd;
+      border: 1px solid #333;
+      padding: 7px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .cat-btn.active { background: var(--gold); color: #000; font-weight: 700; border-color: var(--gold); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .item-cat { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .item h3 { font-size: 1rem; margin: 4px 0 2px; color: #fff; }
+    .item .bn { font-size: 0.92rem; color: #e0e0e0; margin-bottom: 6px; }
+    .item .desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+
+    .item-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid #262626; }
+    .price { font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .add-btn { background: var(--gold); color: #000; border: none; padding: 6px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .qty-btn { background: #2c2c2c; color: #fff; border: 1px solid #444; width: 28px; height: 28px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 1rem; }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
+
+    .status { text-align: center; padding: 40px 15px; color: var(--muted); grid-column: 1 / -1; }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px 15px;
+      border-top: 1px solid #252525;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .review-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: #242424;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181818;
+      border-top: 2px solid var(--gold);
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 99;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.6);
+    }
+    .cart-actions { display: flex; align-items: center; gap: 8px; }
+    .clear-btn { background: #333; color: #ddd; border: none; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 0.82rem; }
+    .cart-btn { background: var(--green); color: #000; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Dhalua Kitchen - ঢালুয়া কিচেন</h1>
+  <p class="addr">Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
+  <p class="time">প্রতিদিন খোলা: দুপুর ১২:০০ – রাত ১১:৫৯</p>
+  <div class="actions">
+    <a class="btn btn-call" href="tel:+8801339537338">📞 01339-537338</a>
+    <a class="btn btn-wa" href="https://wa.me/8801339537338" target="_blank">💬 WhatsApp</a>
+    <a class="btn btn-fb" href="https://www.facebook.com/dhaluakitchen" target="_blank">📘 Facebook</a>
+    <a class="btn btn-map" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">📍 Google Map</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hall-banner">
+    <div>
+      <h2>🏛️ ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল ও পার্টি সেন্টার</h2>
+      <p>বিয়ে, বৌভাত, জন্মদিন, মিটিং ও পারিবারিক অনুষ্ঠানের জন্য বুকিং চলছে (এসি, জেনারেটর ও ফ্রি পার্কিং)</p>
+    </div>
+    <a class="btn btn-wa" href="https://wa.me/8801339537338?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE!%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dhalua%20Kitchen%20%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank">হল বুকিং করুন</a>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="খাবার খুঁজুন... (যেমন: Biryani, Platter, খিচুড়ি, Momo, Burger)" />
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div id="menu" class="menu-grid">
+    <div class="status">লাইভ মেনু লোড হচ্ছে...</div>
+  </div>
+
+  <footer>
+    <p><strong>Dhalua Kitchen - ঢালুয়া কিচেন</strong> • Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
+    <p>হটলাইন: 01339-537338 • ডাইন-ইন, টেকআউট ও হোম ডেলিভারি</p>
+    <a class="review-btn" href="https://search.google.com/local/writereview?placeid=ChIJ6zm7XXJjUzcRhF5JAfSo1U0" target="_blank">⭐ গুগল ম্যাপে রিভিউ দিন</a>
+  </footer>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <div>
+    <strong id="cartCount">0টি আইটেম</strong><br />
+    <span style="color:var(--gold);font-weight:700;font-size:1.05rem" id="cartTotal">0 TK</span>
+  </div>
+  <div class="cart-actions">
+    <button class="clear-btn" onclick="clearCart()">মুছুন</button>
+    <button class="cart-btn" onclick="orderWhatsApp()">WhatsApp অর্ডার</button>
+  </div>
+</div>
+
+<script>
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5fgZG-eHVen1vXykvh3yrYqcE9rd-m914bqznsq4JGzkMXiCjsCn5ZIn5YIVQU9Pb898dexXeOEOV/pub?gid=0&single=true&output=csv";
+  const WHATSAPP_NUMBER = "8801339537338";
+
+  let menuItems = [];
+  let activeCat = "All";
+  let cart = {};
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], val = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (c === '"' && inQuotes && next === '"') {
+        val += '"'; i++;
+      } else if (c === '"') {
+        inQuotes = !inQuotes;
+      } else if (c === ',' && !inQuotes) {
+        row.push(val.trim()); val = "";
+      } else if ((c === '\n' || c === '\r') && !inQuotes) {
+        if (val || row.length) {
+          row.push(val.trim());
+          rows.push(row);
+          row = []; val = "";
+        }
+      } else {
+        val += c;
+      }
+    }
+    if (val || row.length) {
+      row.push(val.trim());
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  async function loadMenu() {
+    try {
+      const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+      if (!res.ok) throw new Error("Network error");
+      const text = await res.text();
+      const rows = parseCSV(text).slice(1);
+      menuItems = rows.map(r => ({
+        id: r[0] || "",
+        category: r[1] || "Other",
+        nameEn: r[2] || "",
+        nameBn: r[3] || "",
+        desc: r[4] || "",
+        price: parseFloat((r[5] || "0").replace(/,/g, "")) || 0,
+        available: (r[6] || "YES").toUpperCase()
+      })).filter(i => (i.nameEn || i.nameBn) && i.available === "YES");
+
+      renderCategories();
+      renderMenu();
+    } catch (e) {
+      document.getElementById("menu").innerHTML =
+        `<div class="status">মেনু লোড করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ চেক করে পেজটি রিলোড করুন।</div>`;
+    }
+  }
+
+  function renderCategories() {
+    const cats = ["All", ...new Set(menuItems.map(i => i.category))];
+    document.getElementById("cats").innerHTML = cats.map(c =>
+      `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c === "All" ? "সব আইটেম" : c}</button>`
+    ).join("");
+  }
+
+  function setCat(c) {
+    activeCat = c;
+    renderCategories();
+    renderMenu();
+  }
+
+  function renderMenu() {
+    const q = document.getElementById("search").value.toLowerCase().trim();
+    const filtered = menuItems.filter(i =>
+      (activeCat === "All" || i.category === activeCat) &&
+      (`${i.nameEn} ${i.nameBn} ${i.desc} ${i.category}`.toLowerCase().includes(q))
+    );
+
+    if (!filtered.length) {
+      document.getElementById("menu").innerHTML = `<div class="status">কোনো খাবার পাওয়া যায়নি। অন্য নাম লিখে চেষ্টা করুন।</div>`;
+      return;
+    }
+
+    document.getElementById("menu").innerHTML = filtered.map(i => {
+      const qty = cart[i.id] || 0;
+      const btnHtml = qty > 0
+        ? `<div class="qty-box">
+             <button class="qty-btn" onclick="changeQty('${i.id}', -1)">−</button>
+             <span class="qty-val">${qty}</span>
+             <button class="qty-btn" onclick="changeQty('${i.id}', 1)">+</button>
+           </div>`
+        : `<button class="add-btn" onclick="changeQty('${i.id}', 1)">+ যোগ করুন</button>`;
+
+      return `
+        <div class="item">
+          <div>
+            <div class="item-cat">${i.category}</div>
+            <h3>${i.nameEn}</h3>
+            <div class="bn">${i.nameBn}</div>
+            ${i.desc ? `<div class="desc">${i.desc}</div>` : ""}
+          </div>
+          <div class="item-foot">
+            <span class="price">${i.price ? i.price + " TK" : "বাজার দর / কল করুন"}</span>
+            ${btnHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function changeQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    updateCartBar();
+    renderMenu();
+  }
+
+  function clearCart() {
+    cart = {};
+    updateCartBar();
+    renderMenu();
+  }
+
+  function updateCartBar() {
+    let count = 0, total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuItems.find(i => i.id === id);
+      if (item) {
+        count += qty;
+        total += item.price * qty;
+      }
+    }
+    const bar = document.getElementById("cartBar");
+    bar.style.display = count > 0 ? "flex" : "none";
+    document.getElementById("cartCount").innerText = `${count}টি আইটেম`;
+    document.getElementById("cartTotal").innerText = `${total} TK`;
+  }
+
+  function orderWhatsApp() {
+    let msg = "আসসালামু আলাইকুম! Dhalua Kitchen থেকে আমার অর্ডার:\n\n";
+    let total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuItems.find(i => i.id === id);
+      if (item) {
+        const sub = item.price * qty;
+        msg += `• ${item.nameEn} (${item.nameBn}) × ${qty} = ${item.price ? sub + " TK" : "কল করুন"}\n`;
+        total += sub;
+      }
+    }
+    msg += `\nমোট আনুমানিক: ${total} TK\nঠিকানা / টেবিল নম্বর: `;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  document.getElementById("search").addEventListener("input", renderMenu);
+  loadMenu();
+</script>
+</body>
+</html>
