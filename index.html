@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhalua Kitchen - ঢালুয়া কিচেন | Best Restaurant & Convention Hall at Dhalua, Nangalkot, Cumilla</title>
+  <meta name="description" content="Dhalua Kitchen (ঢালুয়া কিচেন) - Best family restaurant & 3,500 sq ft AC Convention Hall at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580. Live menu, Biryani, Khichuri, Platter, BBQ, Fast Food & Online Order." />
+  <meta name="keywords" content="Dhalua Kitchen, ঢালুয়া কিচেন, restaurant at Dhalua, restaurant at Nangalkot, best restaurant in Nangalkot, Langalkot restaurant, Dhalua Bypass restaurant, Cumilla family restaurant, Nangalkot convention hall" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Dhalua Kitchen - ঢালুয়া কিচেন | Live Menu & Online Order" />
+  <meta property="og:description" content="Best Family Restaurant & 3,500 sq ft AC Convention Hall at Dhalua Bypass, Nangalkot, Cumilla." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/" />
+
+  <!-- Google Local SEO Rich Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Dhalua Kitchen - ঢালুয়া কিচেন",
+    "description": "Best family restaurant and 3,500 sq ft AC Convention Hall at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580.",
+    "telephone": "+8801339537338",
+    "priceRange": "৳৳",
+    "servesCuisine": ["Bangladeshi", "Biryani", "Khichuri", "BBQ", "Chinese", "Fast Food"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Dhalua bypass, Dhalua, Nangalkot",
+      "addressLocality": "Cumilla",
+      "postalCode": "3580",
+      "addressCountry": "BD"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 23.1252283,
+      "longitude": 91.2381515
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "12:00",
+      "closes": "23:59"
+    }],
+    "sameAs": [
+      "https://www.facebook.com/dhaluakitchen",
+      "https://maps.google.com/maps?cid=5608574676906892932"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --accent: #d95326;
+      --accent-dark: #b83f17;
+      --gold: #e09f1f;
+      --ink: #1e1e1e;
+      --muted: #666666;
+      --line: #e6e1d8;
+      --green: #1fa855;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); padding-bottom: 95px; line-height: 1.5; }
+
+    /* Top Sticky Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 10px 16px;
+    }
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #1f1a17, #3d2c20);
+      color: #f5b921; font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #f5b921;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 14px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.85rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-call {
+      background: var(--accent); color: #fff !important;
+      padding: 7px 14px; border-radius: 20px; font-size: 0.82rem !important;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1b1714 0%, #2c2119 100%);
+      color: #fff;
+      padding: 32px 16px 46px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 13px; border-radius: 20px;
+      font-size: 0.8rem; margin-bottom: 12px; color: #f8f8f8;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #25D366; display: inline-block; }
+    .dot.closed { background: #ff5252; }
+    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); color: #f8c13a; margin-bottom: 6px; }
+    .hero .tagline { font-size: 0.96rem; color: #e2dcd5; margin-bottom: 6px; }
+    .hero .loc { font-size: 0.85rem; color: #b8afa6; margin-bottom: 18px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+    .btn {
+      text-decoration: none; padding: 9px 16px; border-radius: 24px;
+      font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-wa { background: #25D366; color: #0b2614; }
+    .btn-gold { background: #f8c13a; color: #1b1714; }
+    .btn-fb { background: #1877F2; color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+    /* Main Sheet Card Container */
+    .main-wrap { max-width: 1060px; margin: -24px auto 0; padding: 0 12px; }
+    .menu-sheet {
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px 18px 30px;
+      border: 1px solid var(--line);
+    }
+
+    /* Search & Quick Filter */
+    .search-row {
+      max-width: 560px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+    #search {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 25px;
+      border: 1.5px solid var(--line);
+      background: #faf9f6;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); background: #fff; }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 0.95rem;
+    }
+
+    /* Icon Category Bar */
+    .cat-strip {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 6px 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 72px;
+      padding-bottom: 8px;
+      color: var(--ink);
+      position: relative;
+      transition: color 0.2s;
+    }
+    .cat-tab svg {
+      width: 30px;
+      height: 30px;
+      stroke: #2c2c2c;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.2s, transform 0.2s;
+    }
+    .cat-tab span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cat-tab.active { color: var(--accent); }
+    .cat-tab.active svg { stroke: var(--accent); transform: translateY(-2px); }
+    .cat-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 12%;
+      right: 12%;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Section Header with Horizontal Lines */
+    .menu-section { margin-top: 26px; }
+    .menu-section:first-child { margin-top: 8px; }
+    .sec-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .sec-divider::before,
+    .sec-divider::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: var(--accent);
+      opacity: 0.55;
+    }
+    .sec-title-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .sec-title-box svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); fill: none; stroke-width: 1.9;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    /* 2-Column Editorial Dish Grid */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 28px;
+    }
+    @media (max-width: 740px) {
+      .dish-grid { grid-template-columns: 1fr; gap: 16px; }
+      .nav-links a:not(.nav-call) { display: none; }
+    }
+
+    .dish-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 10px;
+      border-radius: 14px;
+      transition: background 0.15s;
+      border-bottom: 1px dashed #eee8de;
+    }
+    .dish-card:hover { background: #fcfaf7; }
+
+    .dish-photo-wrap {
+      width: 76px;
+      height: 76px;
+      min-width: 76px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+      border: 2.5px solid #fff;
+      background: #f2ece1;
+    }
+    .dish-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-info { flex: 1; min-width: 0; }
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .dish-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .dish-bn {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #444;
+      margin-top: 1px;
+    }
+    .dish-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .dish-desc {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .dish-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag-pill {
+      font-size: 0.7rem;
+      background: #f5efe6;
+      color: #7c5832;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .add-btn {
+      background: #fff3ee;
+      color: var(--accent);
+      border: 1px solid #f4c4b3;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; }
+    .qty-box { display: inline-flex; align-items: center; gap: 7px; }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--accent); background: #fff; color: var(--accent);
+      font-weight: 800; cursor: pointer; line-height: 1;
+    }
+    .qty-val { font-size: 0.85rem; font-weight: 800; min-width: 16px; text-align: center; }
+
+    /* Ambiance & Facilities Section */
+    .info-section {
+      max-width: 1060px;
+      margin: 26px auto 0;
+      padding: 0 12px;
+    }
+    .section-heading {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-heading h2 { font-size: 1.35rem; color: var(--ink); }
+    .section-heading p { font-size: 0.86rem; color: var(--muted); }
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .fac-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .fac-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .fac-card h3 { font-size: 0.96rem; margin-bottom: 4px; color: var(--ink); }
+    .fac-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    /* Convention Hall Highlight */
+    .hall-card {
+      background: linear-gradient(135deg, #241c15, #181411);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hall-card h3 { color: #f8c13a; font-size: 1.15rem; margin-bottom: 4px; }
+    .hall-card p { color: #d8d0c7; font-size: 0.85rem; max-width: 640px; }
+
+    /* Location & Embedded Map */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 740px) { .loc-grid { grid-template-columns: 1fr; } }
+    .loc-details h3 { font-size: 1.12rem; margin-bottom: 10px; color: var(--accent); }
+    .loc-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; }
+    .loc-list li strong { color: var(--ink); }
+    .map-frame {
+      width: 100%;
+      min-height: 240px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* Floating Cart Bar & Modal */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 620px;
+      background: #1e1a17;
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 80;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      border: 1px solid #f8c13a;
+    }
+    .cart-open-btn {
+      background: #25D366; color: #092212;
+      border: none; padding: 9px 16px; border-radius: 12px;
+      font-weight: 800; cursor: pointer; font-size: 0.88rem;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 540px;
+      border-radius: 22px 22px 0 0; padding: 20px 18px 24px;
+      max-height: 86vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-modal { background: #eee; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.88rem; }
+    .order-inputs { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .order-inputs select, .order-inputs input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 0.88rem;
+    }
+    .send-wa-btn {
+      width: 100%; margin-top: 12px; background: #25D366; color: #092212;
+      border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    }
+
+    .loading-msg { text-align: center; padding: 40px 15px; color: var(--muted); }
+    footer { text-align: center; padding: 24px 14px 10px; color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-badge">DK</div>
+        <div>
+          <div class="brand-title">Dhalua Kitchen</div>
+          <div class="brand-sub">ঢালুয়া কিচেন • নাঙ্গলকোট, কুমিল্লা</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#menuSection">মেনু</a>
+        <a href="#ambianceSection">পরিবেশ ও সুবিধা</a>
+        <a href="#locationSection">লোকেশন</a>
+        <a class="nav-call" href="tel:+8801339537338">📞 01339-537338</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="status-pill" id="liveStatus">
+        <span class="dot"></span> <span>সময়সূচি লোড হচ্ছে...</span>
+      </div>
+      <h1>Dhalua Kitchen - ঢালুয়া কিচেন</h1>
+      <p class="tagline">নাঙ্গলকোট ও ঢালুয়ার সেরা ফ্যামিলি রেস্টুরেন্ট এবং ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল</p>
+      <p class="loc">📍 Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#menuSection">🍽️ ডিজিটাল মেনু দেখুন</a>
+        <a class="btn btn-wa" href="https://wa.me/8801339537338" target="_blank">💬 WhatsApp অর্ডার</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/dhaluakitchen" target="_blank">📘 Facebook পেজ</a>
+        <a class="btn btn-outline" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">🧭 Google Map</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Menu Card -->
+  <main class="main-wrap" id="menuSection">
+    <div class="menu-sheet">
+      <div class="search-row">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="খাবার খুঁজুন... (যেমন: Platter, Biryani, খিচুড়ি, Momo, Burger, Lassi)" />
+      </div>
+
+      <!-- Icon Category Navigation -->
+      <div class="cat-strip" id="catStrip"></div>
+
+      <!-- Grouped Menu Sections -->
+      <div id="menuContainer">
+        <div class="loading-msg">লাইভ মেনু লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Restaurant Environment & Facilities -->
+  <section class="info-section" id="ambianceSection">
+    <div class="section-heading">
+      <h2>আমাদের পরিবেশ ও সুবিধাসমূহ</h2>
+      <p>পরিবার, বন্ধু ও কর্পোরেট আয়োজনের জন্য আধুনিক ও মনোরম পরিবেশ</p>
+    </div>
+
+    <div class="facilities-grid">
+      <div class="fac-card">
+        <div class="fac-icon">❄️</div>
+        <h3>সম্পূর্ণ এসি ফ্যামিলি ডাইনিং</h3>
+        <p>পরিবার ও শিশুদের নিয়ে আরামদায়ক ও নিরিবিলি পরিবেশে বসে খাওয়ার আধুনিক ব্যবস্থা ও হাই-চেয়ার সুবিধা।</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon">🌿</div>
+        <h3>রুফটপ সিটিং ও আড্ডা জোন</h3>
+        <p>বিকেল ও সন্ধ্যার খোলামেলা বাতাসে বন্ধুদের সাথে আড্ডা, কফি ও বারবিকিউ উপভোগের চমৎকার পরিবেশ।</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon">⚡</div>
+        <h3>জেনারেটর, ফ্রি Wi-Fi ও পার্কিং</h3>
+        <p>নিরবচ্ছিন্ন জেনারেটর ব্যাকআপ, ফ্রি হাই-স্পিড Wi-Fi এবং রেস্টুরেন্টের সামনে পর্যাপ্ত ফ্রি গাড়ি ও বাইক পার্কিং।</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon">🥘</div>
+        <h3>১০০% হালাল ও ফ্রেশ খাবার</h3>
+        <p>প্রতিদিন তাজা মসলা ও মানসম্মত উপকরণে তৈরি হালাল খাবার। ডাইন-ইন, টেকআউট ও হোম ডেলিভারি সুবিধা।</p>
+      </div>
+    </div>
+
+    <!-- Convention Hall Banner -->
+    <div class="hall-card">
+      <div>
+        <h3>🏛️ ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল ও পার্টি সেন্টার</h3>
+        <p>বিয়ে, বৌভাত, আকিকা, জন্মদিন, পুনর্মিলনী ও কর্পোরেট সেমিনারের জন্য সুসজ্জিত কনভেনশন হল ও ফুল ক্যাটারিং সার্ভিস বুকিং চলছে।</p>
+      </div>
+      <a class="btn btn-gold" href="https://wa.me/8801339537338?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE!%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dhalua%20Kitchen%20%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank">হল বুকিং ইনকোয়ারি</a>
+    </div>
+
+    <!-- Location & Embedded Google Map -->
+    <div class="loc-grid" id="locationSection">
+      <div class="loc-details">
+        <h3>লোকেশন ও যোগাযোগ</h3>
+        <ul class="loc-list">
+          <li><strong>ঠিকানা:</strong> Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</li>
+          <li><strong>খোলার সময়:</strong> প্রতিদিন দুপুর ১২:০০টা – রাত ১১:৫৯টা</li>
+          <li><strong>হটলাইন ও WhatsApp:</strong> <a href="tel:+8801339537338" style="color:var(--accent);font-weight:700;text-decoration:none;">01339-537338</a></li>
+          <li><strong>পেমেন্ট সুবিধা:</strong> ক্যাশ, বিকাশ/নগদ ও কার্ড পেমেন্ট</li>
+        </ul>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-gold" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">📍 ম্যাপে দিকনির্দেশনা</a>
+          <a class="btn" style="background:#f3efe8;color:#1e1e1e;border:1px solid #ddd;" href="https://search.google.com/local/writereview?placeid=ChIJ6zm7XXJjUzcRhF5JAfSo1U0" target="_blank">⭐ গুগলে রিভিউ দিন</a>
+        </div>
+      </div>
+      <iframe
+        class="map-frame"
+        title="Dhalua Kitchen Google Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=23.1252283,91.2381515&hl=bn&z=16&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Dhalua Kitchen - ঢালুয়া কিচেন</strong> • Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
+  </footer>
+
+  <!-- Floating Cart Bar -->
+  <div class="cart-bar" id="cartBar">
+    <div>
+      <strong id="cartCount">0টি আইটেম</strong> •
+      <span style="color:#f8c13a;font-weight:800;" id="cartTotal">0 TK</span>
+    </div>
+    <button class="cart-open-btn" onclick="openModal()">অর্ডার দেখুন →</button>
+  </div>
+
+  <!-- Order Confirmation Drawer -->
+  <div class="modal-bg" id="cartModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>আপনার অর্ডার তালিকা</h3>
+        <button class="close-modal" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalItems"></div>
+      <div class="order-inputs">
+        <select id="orderType">
+          <option value="Dine-In (রেস্টুরেন্টে বসে খাবো)">🍽️ Dine-In (রেস্টুরেন্টে বসে খাবো)</option>
+          <option value="Takeaway (পার্সেল নেবো)">🛍️ Takeaway (পার্সেল নেবো)</option>
+          <option value="Home Delivery (হোম ডেলিভারি)">🛵 Home Delivery (হোম ডেলিভারি)</option>
+        </select>
+        <input type="text" id="custNote" placeholder="টেবিল নম্বর অথবা ডেলিভারি ঠিকানা লিখুন..." />
+      </div>
+      <button class="send-wa-btn" onclick="sendWhatsAppOrder()">💬 WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+    </div>
+  </div>
+
+<script>
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5fgZG-eHVen1vXykvh3yrYqcE9rd-m914bqznsq4JGzkMXiCjsCn5ZIn5YIVQU9Pb898dexXeOEOV/pub?gid=0&single=true&output=csv";
+  const WHATSAPP_NUMBER = "8801339537338";
+
+  let menuItems = [];
+  let activeCat = "All";
+  let cart = {};
+
+  function updateOpenStatus() {
+    const now = new Date();
+    const bdTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    const mins = bdTime.getHours() * 60 + bdTime.getMinutes();
+    const isOpen = mins >= 12 * 60 && mins <= 23 * 60 + 59;
+    const el = document.getElementById("liveStatus");
+    el.innerHTML = isOpen
+      ? `<span class="dot"></span> <span>এখন খোলা আছে • দুপুর ১২:০০ – রাত ১১:৫৯</span>`
+      : `<span class="dot closed"></span> <span>এখন বন্ধ • দুপুর ১২:০০টায় খুলবে</span>`;
+  }
+
+  function getCategorySVG(cat) {
+    const c = cat.toLowerCase();
+    if (c === "all") return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>`;
+    if (c.includes("family")) return `<svg viewBox="0 0 24 24"><path d="M3 14h18a8 8 0 0 1-16 0Z"/><path d="M12 6v4M8 8v2M16 8v2"/></svg>`;
+    if (c.includes("set")) return `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M3 12h9"/></svg>`;
+    if (c.includes("platter")) return `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M7 11c1-3 9-3 10 0"/><circle cx="12" cy="7" r="1.5"/></svg>`;
+    if (c.includes("biryani") || c.includes("khichuri") || c.includes("pre-order")) return `<svg viewBox="0 0 24 24"><path d="M4 12h16a7 7 0 0 1-14 0Z"/><path d="M7 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M17 9c0-2 2-2 2-4"/></svg>`;
+    if (c.includes("special") || c.includes("bbq")) return `<svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-4 3-6 0 2 1 3 2 3 0-2 0-4 0-6Z"/></svg>`;
+    if (c.includes("naan")) return `<svg viewBox="0 0 24 24"><path d="M6 17c-2-4 1-11 7-11s8 6 5 11c-2 3-10 3-12 0Z"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>`;
+    if (c.includes("burger") || c.includes("sandwich")) return `<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0H4Z"/><path d="M3 13h18M4 16h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>`;
+    if (c.includes("pasta") || c.includes("chowmein")) return `<svg viewBox="0 0 24 24"><path d="M4 13h16a7 7 0 0 1-14 0Z"/><path d="M6 6h12M8 9h8M10 6v7"/></svg>`;
+    if (c.includes("soup")) return `<svg viewBox="0 0 24 24"><path d="M4 12h16a7 7 0 0 1-14 0Z"/><path d="M15 7l4-3"/></svg>`;
+    if (c.includes("fast food") || c.includes("snacks")) return `<svg viewBox="0 0 24 24"><path d="M6 9h12l-1.5 11h-9L6 9Z"/><path d="M8 9V5M12 9V4M16 9V5"/></svg>`;
+    if (c.includes("salad")) return `<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M7 13c0-3 3-5 5-3 2-2 5 0 5 3"/></svg>`;
+    if (c.includes("dessert") || c.includes("drink")) return `<svg viewBox="0 0 24 24"><path d="M7 7h10l-1 13H8L7 7Z"/><path d="M12 7l3-4M6 7h12"/></svg>`;
+    return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>`;
+  }
+
+  function getCategorySubtitle(cat) {
+    const c = cat.toLowerCase();
+    if (c.includes("family")) return "৪ জনের ফ্যামিলি শেয়ারিং প্যাক (1:4 Portion)";
+    if (c.includes("set")) return "একজনের কমপ্লিট মিল (1:1 Single Serving)";
+    if (c.includes("platter")) return "স্পেশাল গ্রুপ ও ফ্যামিলি ঢালা প্ল্যাটার (1:2 / 1:4 / 1:5)";
+    if (c.includes("pre-order")) return "অনুষ্ঠান বা পার্টির জন্য কমপক্ষে ১০ জনের প্রি-অর্ডার";
+    if (c.includes("soup") || c.includes("pasta") || c.includes("chowmein") || c.includes("salad")) return "শেয়ারিং পোরশন (1:2 Serving)";
+    return "ফ্রেশ ও গরম পরিবেশিত • Dhalua Kitchen স্পেশাল";
+  }
+
+  function getDishPhotoUrl(item) {
+    if (item.imageUrl && item.imageUrl.startsWith("http")) return item.imageUrl;
+    const text = `${item.nameEn} ${item.category}`.toLowerCase();
+
+    const photoMap = [
+      { keys: ["platter", "ঢালা"], url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["kacchi", "biryani", "tehari", "polao"], url: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["khichuri"], url: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["fried rice"], url: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["tandoori", "bbq", "wings", "loli"], url: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["kalabuna", "beef", "masala", "tikka"], url: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["pomfret", "fish", "crab"], url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["sizzling"], url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["naan"], url: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["burger"], url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["sandwich"], url: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["pasta"], url: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["chowmein"], url: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["soup"], url: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["momo", "onthon"], url: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["fries"], url: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["fried chicken", "crispy chicken", "chicken fry"], url: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["nachos", "meat box"], url: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["salad", "vegetable"], url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["coffee"], url: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=240&q=80" },
+      { keys: ["milkshake", "lassi", "faluda", "lemon"], url: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=240&q=80" }
+    ];
+
+    for (const entry of photoMap) {
+      if (entry.keys.some(k => text.includes(k))) return entry.url;
+    }
+    return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=240&q=80";
+  }
+
+  function fallbackPlateSVG(title) {
+    const label = (title || "DK").slice(0, 2).toUpperCase();
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>
+      <defs><radialGradient id='g' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#fff7eb'/><stop offset='85%' stop-color='#f2dfc2'/><stop offset='100%' stop-color='#d95326'/></radialGradient></defs>
+      <circle cx='80' cy='80' r='78' fill='url(#g)'/>
+      <circle cx='80' cy='80' r='60' fill='none' stroke='#d95326' stroke-width='2' stroke-dasharray='5 4'/>
+      <text x='80' y='88' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='#8c2f10'>${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], val = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+      else if (c === '"') { inQuotes = !inQuotes; }
+      else if (c === ',' && !inQuotes) { row.push(val.trim()); val = ""; }
+      else if ((c === '\n' || c === '\r') && !inQuotes) {
+        if (val || row.length) { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+      } else { val += c; }
+    }
+    if (val || row.length) { row.push(val.trim()); rows.push(row); }
+    return rows;
+  }
+
+  async function loadMenu() {
+    try {
+      const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+      if (!res.ok) throw new Error("Fetch failed");
+      const text = await res.text();
+      const rows = parseCSV(text).slice(1);
+      menuItems = rows.map(r => ({
+        id: r[0] || "",
+        category: r[1] || "Specials",
+        nameEn: r[2] || "",
+        nameBn: r[3] || "",
+        desc: r[4] || "",
+        price: parseFloat((r[5] || "0").replace(/,/g, "")) || 0,
+        available: (r[6] || "YES").toUpperCase(),
+        imageUrl: r[7] || ""
+      })).filter(i => (i.nameEn || i.nameBn) && i.available === "YES");
+
+      renderCategoryTabs();
+      renderMenuSections();
+    } catch (err) {
+      document.getElementById("menuContainer").innerHTML =
+        `<div class="loading-msg">মেনু লোড হতে একটু সময় নিচ্ছে। অনুগ্রহ করে পেজটি রিফ্রেশ করুন।</div>`;
+    }
+  }
+
+  function renderCategoryTabs() {
+    const cats = ["All", ...new Set(menuItems.map(i => i.category))];
+    const strip = document.getElementById("catStrip");
+    strip.innerHTML = cats.map((c, idx) => {
+      const label = c === "All" ? "All Menu" : c.split("(")[0].trim();
+      return `
+        <button class="cat-tab ${c === activeCat ? 'active' : ''}" data-idx="${idx}">
+          ${getCategorySVG(c)}
+          <span>${label}</span>
+        </button>
+      `;
+    }).join("");
+    strip.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = cats[Number(btn.dataset.idx)];
+        renderCategoryTabs();
+        renderMenuSections();
+      });
+    });
+  }
+
+  function renderMenuSections() {
+    const q = document.getElementById("search").value.toLowerCase().trim();
+    const filtered = menuItems.filter(i =>
+      (activeCat === "All" || i.category === activeCat) &&
+      (`${i.nameEn} ${i.nameBn} ${i.desc} ${i.category}`.toLowerCase().includes(q))
+    );
+
+    const container = document.getElementById("menuContainer");
+    if (!filtered.length) {
+      container.innerHTML = `<div class="loading-msg">কোনো খাবার পাওয়া যায়নি। অন্য নাম লিখে খুঁজুন।</div>`;
+      return;
+    }
+
+    const groups = {};
+    filtered.forEach(item => {
+      if (!groups[item.category]) groups[item.category] = [];
+      groups[item.category].push(item);
+    });
+
+    container.innerHTML = Object.entries(groups).map(([cat, items]) => `
+      <section class="menu-section">
+        <div class="sec-divider">
+          <div class="sec-title-box">
+            ${getCategorySVG(cat)}
+            <span>${cat}</span>
+          </div>
+        </div>
+        <div class="sec-sub">${getCategorySubtitle(cat)}</div>
+        <div class="dish-grid">
+          ${items.map(item => renderDishCard(item)).join("")}
+        </div>
+      </section>
+    `).join("");
+  }
+
+  function renderDishCard(item) {
+    const qty = cart[item.id] || 0;
+    const photo = getDishPhotoUrl(item);
+    const fallback = fallbackPlateSVG(item.nameEn);
+    const controlHtml = qty > 0
+      ? `<div class="qty-box">
+           <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+           <span class="qty-val">${qty}</span>
+           <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+         </div>`
+      : `<button class="add-btn" onclick="changeQty('${item.id}', 1)">+ Add</button>`;
+
+    return `
+      <article class="dish-card">
+        <div class="dish-photo-wrap">
+          <img src="${photo}" alt="${item.nameEn}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
+        </div>
+        <div class="dish-info">
+          <div class="dish-top">
+            <div>
+              <div class="dish-name">${item.nameEn}</div>
+              ${item.nameBn ? `<div class="dish-bn">${item.nameBn}</div>` : ""}
+            </div>
+            <div class="dish-price">${item.price ? "৳" + item.price : "Call"}</div>
+          </div>
+          ${item.desc ? `<div class="dish-desc">${item.desc}</div>` : ""}
+          <div class="dish-actions">
+            <span class="tag-pill">Halal • Fresh</span>
+            ${controlHtml}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function changeQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    updateCartBar();
+    renderMenuSections();
+    if (document.getElementById("cartModal").style.display === "flex") renderModalItems();
+  }
+
+  function updateCartBar() {
+    let count = 0, total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuItems.find(i => i.id === id);
+      if (item) { count += qty; total += item.price * qty; }
+    }
+    const bar = document.getElementById("cartBar");
+    bar.style.display = count > 0 ? "flex" : "none";
+    document.getElementById("cartCount").innerText = `${count}টি আইটেম`;
+    document.getElementById("cartTotal").innerText = `৳${total}`;
+  }
+
+  function openModal() {
+    renderModalItems();
+    document.getElementById("cartModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("cartModal").style.display = "none";
+  }
+
+  function renderModalItems() {
+    const entries = Object.entries(cart);
+    if (!entries.length) { closeModal(); return; }
+    let total = 0;
+    document.getElementById("modalItems").innerHTML = entries.map(([id, qty]) => {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return "";
+      const sub = item.price * qty;
+      total += sub;
+      return `
+        <div class="cart-row">
+          <div><strong>${item.nameEn}</strong><br><small style="color:#666">${item.nameBn} (৳${item.price} × ${qty})</small></div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("") + `<div style="text-align:right;font-weight:800;margin-top:10px;font-size:1rem;">মোট বিল: ৳${total}</div>`;
+  }
+
+  function sendWhatsAppOrder() {
+    const type = document.getElementById("orderType").value;
+    const note = document.getElementById("custNote").value.trim();
+    let msg = `আসসালামু আলাইকুম! *Dhalua Kitchen* থেকে নতুন অর্ডার:\n\n`;
+    let total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = menuItems.find(i => i.id === id);
+      if (item) {
+        const sub = item.price * qty;
+        msg += `• ${item.nameEn} (${item.nameBn}) × ${qty} = ৳${sub}\n`;
+        total += sub;
+      }
+    }
+    msg += `\n*মোট বিল:* ৳${total}\n*অর্ডার ধরন:* ${type}`;
+    if (note) msg += `\n*টেবিল/ঠিকানা:* ${note}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  document.getElementById("search").addEventListener("input", renderMenuSections);
+  updateOpenStatus();
+  loadMenu();
+</script>
+</body>
+</html>
