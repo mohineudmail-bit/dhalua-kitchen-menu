@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohineudmail-bit.github.io/dhalua-kitchen-menu/sitemap.xml
