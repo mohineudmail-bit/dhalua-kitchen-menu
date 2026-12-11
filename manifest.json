@@ -1,0 +1,10 @@
+{
+  "name": "Dhalua Kitchen - ঢালুয়া কিচেন",
+  "short_name": "Dhalua Kitchen",
+  "description": "Best Family Restaurant & 3,500 sq ft AC Convention Hall at Dhalua Bypass, Nangalkot, Cumilla.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#135D43",
+  "lang": "bn"
+}

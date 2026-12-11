@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dhalua Kitchen - ঢালুয়া কিচেন | Best Restaurant near Nangalkot & Dhalua, Cumilla</title>
   <meta name="description" content="Dhalua Kitchen (ঢালুয়া কিচেন) is the top-rated family restaurant & 3,500 sq ft AC Convention Hall near Nangalkot at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580. Famous for Kacchi Biryani, Sagrana Platter, Tandoori Khichuri, Beef Kala Bhuna, BBQ, Fast Food & Online Order." />
   <meta name="keywords" content="restaurant near nangalkot, resturent near nangalkot, best restaurant in nangalkot, restaurant at dhalua, dhalua kitchen, ঢালুয়া কিচেন, নাঙ্গলকোট রেস্টুরেন্ট, langalkot restaurant, dhalua bypass restaurant, cumilla family restaurant, convention hall nangalkot, kacchi biryani nangalkot, platter dhalua" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#135D43" id="metaThemeColor" />
   <link rel="canonical" href="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/" />
+  <link rel="manifest" href="manifest.json" />
 
   <meta property="og:title" content="Dhalua Kitchen - ঢালুয়া কিচেন | Best Restaurant near Nangalkot & Dhalua" />
   <meta property="og:description" content="Best Family Restaurant & 3,500 sq ft AC Convention Hall at Dhalua Bypass, Nangalkot, Cumilla. Live menu & instant WhatsApp ordering." />
@@ -28,7 +30,7 @@
     "priceRange": "৳৳",
     "servesCuisine": ["Bangladeshi", "Biryani", "Khichuri", "BBQ & Tandoori", "Chinese", "Fast Food", "Desserts & Lassi"],
     "acceptsReservations": "True",
-    "hasMenu": "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/#menuSection",
+    "hasMenu": "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/#menuView",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Dhalua bypass, Dhalua, Nangalkot",
@@ -104,669 +106,1466 @@
   </script>
 
   <style>
-    :root {
-      --bg: #f6f4f0;
+    /* ======================================================
+       HYBRID 3-THEME ENGINE (Emerald Light / Midnight Gold / Saffron)
+       ====================================================== */
+    :root,
+    [data-theme="emerald"] {
+      --bg: #f3f7f4;
       --surface: #ffffff;
-      --accent: #d95326;
-      --accent-dark: #b83f17;
-      --gold: #e09f1f;
-      --ink: #1e1e1e;
-      --muted: #666666;
-      --line: #e6e1d8;
-      --green: #1fa855;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --surface-soft: #eef5f1;
+      --primary: #135d43;
+      --primary-hover: #0e4a35;
+      --primary-soft: #e3f2ec;
+      --accent: #f4a825;
+      --accent-ink: #1a1608;
+      --ink: #18221e;
+      --muted: #5d6e67;
+      --line: #dfeae4;
+      --hero-bg: linear-gradient(145deg, #0f4c37 0%, #176d4f 58%, #0d3e2d 100%);
+      --dock-bg: rgba(19, 93, 67, 0.96);
+      --dock-ink: #ffffff;
+      --card-shadow: 0 10px 26px rgba(15, 58, 42, 0.07);
+      --plate-shadow: 0 10px 20px rgba(13, 46, 33, 0.18);
+      --sheet-arch: linear-gradient(155deg, #135d43 0%, #1e7a59 100%);
+      --wa: #22c55e;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--ink); padding-bottom: 95px; line-height: 1.5; }
+    [data-theme="midnight"] {
+      --bg: #0c0d10;
+      --surface: #16181e;
+      --surface-soft: #1f222b;
+      --primary: #f5b921;
+      --primary-hover: #e0a512;
+      --primary-soft: rgba(245, 185, 33, 0.14);
+      --accent: #ff7a2f;
+      --accent-ink: #16100a;
+      --ink: #f5f5f7;
+      --muted: #a1a6b3;
+      --line: #272b36;
+      --hero-bg: linear-gradient(145deg, #15120e 0%, #24190d 55%, #0e0f13 100%);
+      --dock-bg: rgba(24, 26, 33, 0.96);
+      --dock-ink: #f5f5f7;
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      --plate-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+      --sheet-arch: linear-gradient(155deg, #2d1f0d 0%, #4d2e11 100%);
+      --wa: #25d366;
+    }
 
-    /* Top Sticky Navbar */
-    .navbar {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+    [data-theme="saffron"] {
+      --bg: #fbf6ef;
+      --surface: #ffffff;
+      --surface-soft: #f7efe3;
+      --primary: #d94f23;
+      --primary-hover: #ba3d16;
+      --primary-soft: #fcece6;
+      --accent: #f4b223;
+      --accent-ink: #1f1707;
+      --ink: #221914;
+      --muted: #6f5e54;
+      --line: #eee1d0;
+      --hero-bg: linear-gradient(145deg, #2a1810 0%, #522512 58%, #22140e 100%);
+      --dock-bg: rgba(34, 25, 20, 0.96);
+      --dock-ink: #ffffff;
+      --card-shadow: 0 10px 26px rgba(122, 62, 23, 0.08);
+      --plate-shadow: 0 10px 22px rgba(99, 44, 15, 0.18);
+      --sheet-arch: linear-gradient(155deg, #f7b924 0%, #e57a1c 100%);
+      --wa: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 112px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* App Shell Container */
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Sticky Glass App Header */
+    .top-bar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      padding: 10px 16px;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      padding: 10px 14px;
     }
-    .nav-inner {
-      max-width: 1060px;
+    .top-bar-inner {
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, #1f1a17, #3d2c20);
-      color: #f5b921; font-weight: 800; font-size: 0.95rem;
-      display: flex; align-items: center; justify-content: center;
-      border: 2px solid #f5b921;
-    }
-    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.15; }
-    .brand-sub { font-size: 0.74rem; color: var(--muted); }
-    .nav-links { display: flex; gap: 14px; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.85rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-call {
-      background: var(--accent); color: #fff !important;
-      padding: 7px 14px; border-radius: 20px; font-size: 0.82rem !important;
-    }
-
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(135deg, #1b1714 0%, #2c2119 100%);
-      color: #fff;
-      padding: 32px 16px 46px;
-      text-align: center;
-    }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 13px; border-radius: 20px;
-      font-size: 0.8rem; margin-bottom: 12px; color: #f8f8f8;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #25D366; display: inline-block; }
-    .dot.closed { background: #ff5252; }
-    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); color: #f8c13a; margin-bottom: 6px; }
-    .hero .tagline { font-size: 0.96rem; color: #e2dcd5; margin-bottom: 6px; }
-    .hero .loc { font-size: 0.85rem; color: #b8afa6; margin-bottom: 18px; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
-    .btn {
-      text-decoration: none; padding: 9px 16px; border-radius: 24px;
-      font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 0.15s; cursor: pointer; border: none;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-wa { background: #25D366; color: #0b2614; }
-    .btn-gold { background: #f8c13a; color: #1b1714; }
-    .btn-fb { background: #1877F2; color: #fff; }
-    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
-
-    /* Main Sheet Card Container */
-    .main-wrap { max-width: 1060px; margin: -24px auto 0; padding: 0 12px; }
-    .menu-sheet {
-      background: var(--surface);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      padding: 22px 18px 30px;
-      border: 1px solid var(--line);
-    }
-
-    /* Search & Quick Filter */
-    .search-row {
-      max-width: 560px;
-      margin: 0 auto 18px;
-      position: relative;
-    }
-    #search {
-      width: 100%;
-      padding: 11px 16px 11px 40px;
-      border-radius: 25px;
-      border: 1.5px solid var(--line);
-      background: #faf9f6;
-      font-size: 0.94rem;
-      color: var(--ink);
-      outline: none;
-    }
-    #search:focus { border-color: var(--accent); background: #fff; }
-    .search-icon {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); font-size: 0.95rem;
-    }
-
-    /* Icon Category Bar */
-    .cat-strip {
+    .brand-left {
       display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      padding: 6px 6px 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      scrollbar-width: none;
-      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    .cat-strip::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      background: none;
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+    [data-theme="midnight"] .brand-avatar { color: #16181e; }
+    .brand-meta { min-width: 0; }
+    .brand-meta .loc-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-meta .loc-main {
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    /* Hybrid Theme Switcher Pills */
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .theme-dot:active { transform: scale(0.9); }
+    .theme-dot.t-emerald { background: #135d43; color: #fff; }
+    .theme-dot.t-midnight { background: #181a21; color: #f5b921; }
+    .theme-dot.t-saffron { background: #d94f23; color: #fff; }
+    .theme-dot.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--surface); transform: scale(1.06); }
+
+    .icon-pill-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      margin: 14px 0 16px;
+      background: var(--hero-bg);
+      color: #fff;
+      border-radius: 26px;
+      padding: 22px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 168, 37, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #25d366;
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.28);
+    }
+    .pulse-dot.closed { background: #ff5252; box-shadow: 0 0 0 3px rgba(255,82,82,0.28); }
+    .hero-title {
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .hero-title span { color: #f8c13a; }
+    .hero-sub {
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+      max-width: 640px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .h-btn {
+      text-decoration: none;
       border: none;
       cursor: pointer;
+      padding: 9px 15px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s;
+    }
+    .h-btn:active { transform: scale(0.96); }
+    .h-btn-gold { background: #f8c13a; color: #191408; }
+    .h-btn-wa { background: #25d366; color: #092613; }
+    .h-btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+
+    /* Search + Smart Filter Bar (Reference 14 & 18) */
+    .search-bar-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 61px;
+      z-index: 45;
+      background: var(--bg);
+      padding: 8px 0;
+    }
+    .search-input-box {
+      flex: 1;
+      position: relative;
+    }
+    .search-input-box span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    #searchInput {
+      width: 100%;
+      height: 46px;
+      padding: 0 38px 0 40px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    #searchInput:focus { border-color: var(--primary); }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-size: 0.78rem;
+    }
+    .filter-trigger {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    [data-theme="midnight"] .filter-trigger { color: #16181e; }
+
+    /* Quick Active Filter Chips */
+    .quick-filters {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .quick-filters::-webkit-scrollbar { display: none; }
+    .qf-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .qf-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="midnight"] .qf-chip.active { color: #16181e; }
+
+    /* Vertical Capsule Category Strip (Exact Reference 14 Style) */
+    .cat-capsule-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
+    }
+    .cat-capsule-strip::-webkit-scrollbar { display: none; }
+    .cat-capsule {
+      min-width: 72px;
+      padding: 8px 8px 11px;
+      border-radius: 36px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      min-width: 72px;
-      padding-bottom: 8px;
-      color: var(--ink);
-      position: relative;
-      transition: color 0.2s;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
-    .cat-tab svg {
-      width: 30px;
-      height: 30px;
-      stroke: #2c2c2c;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: stroke 0.2s, transform 0.2s;
-    }
-    .cat-tab span {
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .cat-tab.active { color: var(--accent); }
-    .cat-tab.active svg { stroke: var(--accent); transform: translateY(-2px); }
-    .cat-tab.active::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 12%;
-      right: 12%;
-      height: 2.5px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    /* Section Header with Horizontal Lines */
-    .menu-section { margin-top: 26px; }
-    .menu-section:first-child { margin-top: 8px; }
-    .sec-divider {
+    .cat-capsule .cap-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface-soft);
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 4px;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: transform 0.2s;
     }
-    .sec-divider::before,
-    .sec-divider::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: var(--accent);
-      opacity: 0.55;
-    }
-    .sec-title-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--accent);
+    .cat-capsule span {
+      font-size: 0.72rem;
       font-weight: 800;
-      font-size: 1.2rem;
       text-align: center;
+      white-space: nowrap;
+      max-width: 68px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .sec-title-box svg {
-      width: 24px; height: 24px;
-      stroke: var(--accent); fill: none; stroke-width: 1.9;
+    .cat-capsule.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.14);
     }
-    .sec-sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-bottom: 18px;
+    [data-theme="midnight"] .cat-capsule.active { color: #16181e; }
+    .cat-capsule.active .cap-circle {
+      background: rgba(255,255,255,0.92);
+      transform: scale(1.04);
     }
 
-    /* 2-Column Editorial Dish Grid */
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 14px 2px 10px;
+      gap: 8px;
+    }
+    .sec-head h2 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sec-head .sec-count {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Popular Signature Swipe Slider (Reference 15 & 18) */
+    .popular-rail {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
+    }
+    .popular-rail::-webkit-scrollbar { display: none; }
+    .pop-card {
+      min-width: 218px;
+      max-width: 218px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s;
+    }
+    .pop-card:active { transform: scale(0.98); }
+    .pop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      align-self: flex-start;
+      margin-bottom: 10px;
+    }
+    .pop-media {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: var(--plate-shadow);
+      border: 3px solid var(--surface);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pop-media img { width: 100%; height: 100%; object-fit: cover; }
+    .pop-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
+    .pop-bn { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .pop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .pop-price { font-size: 1rem; font-weight: 900; color: var(--primary); }
+    .circle-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.16);
+    }
+    [data-theme="midnight"] .circle-plus { color: #16181e; }
+
+    /* Main Smart Dish Cards Grid (Reference 14 Style: Left Details + Right Floating Plate/Emblem) */
     .dish-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px 28px;
+      gap: 12px;
     }
-    @media (max-width: 740px) {
-      .dish-grid { grid-template-columns: 1fr; gap: 16px; }
-      .nav-links a:not(.nav-call) { display: none; }
+    @media (max-width: 720px) {
+      .dish-grid { grid-template-columns: 1fr; }
     }
-
     .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 10px;
-      border-radius: 14px;
-      transition: background 0.15s;
-      border-bottom: 1px dashed #eee8de;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
     }
-    .dish-card:hover { background: #fcfaf7; }
+    .dish-card:hover { border-color: var(--primary); }
+    .dish-card:active { transform: scale(0.99); }
 
-    .dish-photo-wrap {
-      width: 76px;
-      height: 76px;
-      min-width: 76px;
+    .dish-left { flex: 1; min-width: 0; }
+    .dish-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .mini-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .mini-tag.portion {
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .dish-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .dish-bn {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dish-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .dish-bottom {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dish-price {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .add-pill {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    [data-theme="midnight"] .add-pill { color: #16181e; }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 7px;
+      border-radius: 999px;
+    }
+    [data-theme="midnight"] .qty-stepper { color: #16181e; }
+    .qty-stepper button {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .qty-stepper span { font-size: 0.82rem; font-weight: 900; min-width: 14px; text-align: center; }
+
+    /* Dish Right Visual: Real/Accurate Circular Plate OR Luxury Emblem Badge (Zero Mismatch!) */
+    .dish-visual {
+      width: 86px;
+      height: 86px;
+      min-width: 86px;
       border-radius: 50%;
       overflow: hidden;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
-      border: 2.5px solid #fff;
-      background: #f2ece1;
+      box-shadow: var(--plate-shadow);
+      border: 3px solid var(--surface);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
-    .dish-photo-wrap img {
+    .dish-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .dish-info { flex: 1; min-width: 0; }
-    .dish-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .dish-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .dish-bn {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #444;
-      margin-top: 1px;
-    }
-    .dish-price {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-    .dish-desc {
-      font-size: 0.79rem;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-    .dish-actions {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tag-pill {
-      font-size: 0.7rem;
-      background: #f5efe6;
-      color: #7c5832;
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-    .add-btn {
-      background: #fff3ee;
-      color: var(--accent);
-      border: 1px solid #f4c4b3;
-      padding: 4px 12px;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .add-btn:hover { background: var(--accent); color: #fff; }
-    .qty-box { display: inline-flex; align-items: center; gap: 7px; }
-    .qty-btn {
-      width: 24px; height: 24px; border-radius: 50%;
-      border: 1px solid var(--accent); background: #fff; color: var(--accent);
-      font-weight: 800; cursor: pointer; line-height: 1;
-    }
-    .qty-val { font-size: 0.85rem; font-weight: 800; min-width: 16px; text-align: center; }
-
-    /* Ambiance & Facilities Section */
-    .info-section {
-      max-width: 1060px;
-      margin: 26px auto 0;
-      padding: 0 12px;
-    }
-    .section-heading {
+    .dish-visual.emblem-mode {
+      border-radius: 20px;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      flex-direction: column;
+      padding: 6px;
       text-align: center;
-      margin-bottom: 16px;
     }
-    .section-heading h2 { font-size: 1.35rem; color: var(--ink); }
-    .section-heading p { font-size: 0.86rem; color: var(--muted); }
+    .emblem-icon { font-size: 1.9rem; line-height: 1; margin-bottom: 3px; }
+    .emblem-tag {
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
 
-    .facilities-grid {
+    /* Views (SPA Tabs via Bottom Dock) */
+    .tab-view { display: none; animation: fadeIn 0.22s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Convention Hall & Ambiance Cards */
+    .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
     }
-    .fac-card {
+    .info-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      box-shadow: var(--card-shadow);
     }
-    .fac-icon { font-size: 1.5rem; margin-bottom: 6px; }
-    .fac-card h3 { font-size: 0.96rem; margin-bottom: 4px; color: var(--ink); }
-    .fac-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .info-card .ic { font-size: 1.65rem; margin-bottom: 6px; }
+    .info-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
+    .info-card p { font-size: 0.8rem; color: var(--muted); }
 
-    /* Convention Hall Highlight */
-    .hall-card {
-      background: linear-gradient(135deg, #241c15, #181411);
-      color: #fff;
-      border-radius: 18px;
-      padding: 22px 20px;
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .hall-card h3 { color: #f8c13a; font-size: 1.15rem; margin-bottom: 4px; }
-    .hall-card p { color: #d8d0c7; font-size: 0.85rem; max-width: 640px; }
-
-    /* Smart 5-Star Review Boost Box */
-    .review-boost {
-      background: #fffdf8;
-      border: 1.5px solid #f0d79c;
-      border-radius: 18px;
+    .booking-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 24px;
       padding: 20px 18px;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
+      margin: 16px 0;
+      box-shadow: var(--card-shadow);
     }
-    .review-boost h3 { font-size: 1.12rem; color: #8c5808; margin-bottom: 4px; }
-    .review-boost p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
-    .review-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .rev-sample {
-      background: #fff;
-      border: 1px solid #eadbc0;
-      border-radius: 12px;
+    .booking-panel h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 4px; color: var(--primary); }
+    .booking-panel p { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--primary); }
+
+    /* Review & Location Cards */
+    .review-box {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 18px;
+      margin: 16px 0;
+      box-shadow: var(--card-shadow);
+    }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .rev-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 15px;
       padding: 12px;
-      font-size: 0.82rem;
-      color: #333;
+      font-size: 0.8rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
     }
-    .rev-copy-btn {
-      background: #f8c13a;
-      color: #1b1714;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-      align-self: flex-start;
-    }
-
-    /* Location & Embedded Map */
-    .loc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 16px;
+    .map-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin: 14px 0;
     }
-    @media (max-width: 740px) { .loc-grid { grid-template-columns: 1fr; } }
-    .loc-details h3 { font-size: 1.12rem; margin-bottom: 10px; color: var(--accent); }
-    .loc-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; }
-    .loc-list li strong { color: var(--ink); }
-    .map-frame {
-      width: 100%;
-      min-height: 240px;
-      border: 0;
-      border-radius: 12px;
-    }
-
-    /* SEO Static Local Guide (For Googlebot & AI Overview Indexing) */
-    .seo-guide {
+    .map-iframe { width: 100%; height: 270px; border: 0; display: block; }
+    .map-overlay-info { padding: 16px; }
+    .seo-footer-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 18px;
-      font-size: 0.83rem;
-      color: #4a4a4a;
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
       line-height: 1.65;
     }
-    .seo-guide h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; }
-    .seo-guide p { margin-bottom: 8px; }
+    .seo-footer-card h2 { font-size: 0.98rem; color: var(--ink); margin-bottom: 6px; }
 
-    /* Floating Cart Bar & Modal */
-    .cart-bar {
+    /* ======================================================
+       FLOATING APP BOTTOM DOCK (Reference 14, 16, 18)
+       ====================================================== */
+    .bottom-dock {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
-      max-width: 620px;
-      background: #1e1a17;
-      color: #fff;
+      max-width: 520px;
+      background: var(--dock-bg);
+      color: var(--dock-ink);
+      border-radius: 28px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 75;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+    }
+    .dock-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
       border-radius: 16px;
-      padding: 12px 16px;
+      position: relative;
+      transition: all 0.18s;
+    }
+    .dock-btn .d-ic { font-size: 1.15rem; line-height: 1.1; }
+    .dock-btn.active {
+      color: #fff;
+      background: rgba(255,255,255,0.14);
+    }
+    .dock-cart-fab {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: -22px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+      font-size: 1.2rem;
+    }
+    .cart-badge-num {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* ======================================================
+       REFERENCE-STYLE DISH DETAIL + SMART ADD-ON BOTTOM SHEET
+       (Matches Reference 14 & 15)
+       ====================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .bottom-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 30px 30px 0 0;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .dish-sheet-arch {
+      background: var(--sheet-arch);
+      padding: 16px 18px 54px;
+      position: relative;
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 80;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
-      border: 1px solid #f8c13a;
     }
-    .cart-open-btn {
-      background: #25D366; color: #092212;
-      border: none; padding: 9px 16px; border-radius: 12px;
-      font-weight: 800; cursor: pointer; font-size: 0.88rem;
+    .sheet-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sheet-body-curve {
+      background: var(--surface);
+      border-radius: 30px 30px 0 0;
+      margin-top: -32px;
+      padding: 58px 18px 22px;
+      position: relative;
+    }
+    .sheet-floating-plate {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      position: absolute;
+      top: -62px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 4px solid var(--surface);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.24);
+      overflow: hidden;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .sheet-floating-plate img { width: 100%; height: 100%; object-fit: cover; }
+    .sheet-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sheet-title-row h3 { font-size: 1.2rem; font-weight: 900; line-height: 1.25; }
+    .sheet-price-big { font-size: 1.28rem; font-weight: 900; color: var(--primary); white-space: nowrap; }
+    .sheet-bn { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .sheet-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .meta-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sheet-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Custom Note Quick Chips */
+    .note-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .note-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .note-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    /* SMART ADD-ONS / RELATED / DRINKS / EXTRA SALAD / WATER CAROUSEL (Matches Reference 15!) */
+    .addons-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
     }
-    .modal-box {
-      background: #fff; width: 100%; max-width: 540px;
-      border-radius: 22px 22px 0 0; padding: 20px 18px 24px;
-      max-height: 86vh; overflow-y: auto;
+    .addons-header h4 { font-size: 0.92rem; font-weight: 900; }
+    .addons-header span { font-size: 0.72rem; color: var(--primary); font-weight: 700; }
+    .addons-rail {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-modal { background: #eee; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; cursor: pointer; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.88rem; }
-    .order-inputs { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .order-inputs select, .order-inputs input {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 0.88rem;
+    .addons-rail::-webkit-scrollbar { display: none; }
+    .addon-card {
+      min-width: 112px;
+      max-width: 112px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      transition: border-color 0.18s;
     }
-    .send-wa-btn {
-      width: 100%; margin-top: 12px; background: #25D366; color: #092212;
-      border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    .addon-card.added {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
+    .addon-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .addon-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+    .addon-name {
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .addon-price { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+    .addon-plus-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-theme="midnight"] .addon-plus-btn { color: #16181e; }
+    .addon-card.added .addon-plus-btn { background: #16a34a; color: #fff; font-size: 0.78rem; }
 
-    .loading-msg { text-align: center; padding: 40px 15px; color: var(--muted); }
-    footer { text-align: center; padding: 24px 14px 10px; color: var(--muted); font-size: 0.8rem; }
+    .sheet-cta-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .sheet-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 16px;
+    }
+    .sheet-qty button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .sheet-qty span { font-weight: 900; font-size: 1rem; min-width: 18px; text-align: center; }
+    .sheet-add-main {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    [data-theme="midnight"] .sheet-add-main { color: #16181e; }
+
+    /* Cart & Filter Modal Styles */
+    .modal-pad { padding: 20px 18px 26px; }
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-title-row h3 { font-size: 1.12rem; font-weight: 900; }
+    .close-x {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--surface-soft); color: var(--ink); font-weight: 900; cursor: pointer;
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-summary-box {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.86rem;
+    }
+    .cart-summary-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .cart-summary-line.total { font-size: 1.05rem; font-weight: 900; color: var(--primary); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #18221e;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-box { text-align: center; padding: 38px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <div class="brand-badge">DK</div>
-        <div>
-          <div class="brand-title">Dhalua Kitchen</div>
-          <div class="brand-sub">ঢালুয়া কিচেন • নাঙ্গলকোট, কুমিল্লা</div>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="#menuSection">মেনু</a>
-        <a href="#ambianceSection">পরিবেশ ও সুবিধা</a>
-        <a href="#reviewSection">রিভিউ</a>
-        <a href="#locationSection">লোকেশন</a>
-        <a class="nav-call" href="tel:+8801339537338">📞 01339-537338</a>
-      </div>
-    </div>
-  </nav>
+  <!-- Floating Toast Feedback -->
+  <div class="toast" id="toast"></div>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="status-pill" id="liveStatus">
-        <span class="dot"></span> <span>সময়সূচি লোড হচ্ছে...</span>
+  <!-- Top Sticky Smart Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-left">
+        <div class="brand-avatar">DK</div>
+        <div class="brand-meta">
+          <div class="loc-label">📍 Dhalua Bypass, Nangalkot</div>
+          <div class="loc-main">Dhalua Kitchen • ঢালুয়া কিচেন</div>
+        </div>
       </div>
-      <h1>Dhalua Kitchen - ঢালুয়া কিচেন</h1>
-      <p class="tagline">নাঙ্গলকোট ও ঢালুয়ার সেরা ফ্যামিলি রেস্টুরেন্ট এবং ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল</p>
-      <p class="loc">📍 Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
-      <div class="hero-btns">
-        <a class="btn btn-gold" href="#menuSection">🍽️ ডিজিটাল মেনু দেখুন</a>
-        <a class="btn btn-wa" href="https://wa.me/8801339537338" target="_blank">💬 WhatsApp অর্ডার</a>
-        <a class="btn btn-fb" href="https://www.facebook.com/dhaluakitchen" target="_blank">📘 Facebook পেজ</a>
-        <a class="btn btn-outline" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">🧭 Google Map</a>
+
+      <div class="top-actions">
+        <!-- Customer-Selectable 3-Theme Switcher -->
+        <div class="theme-switcher" title="থিম পরিবর্তন করুন">
+          <button class="theme-dot t-emerald" data-set-theme="emerald" aria-label="Emerald Light Theme">🌿</button>
+          <button class="theme-dot t-midnight" data-set-theme="midnight" aria-label="Midnight Gold Dark Theme">🌙</button>
+          <button class="theme-dot t-saffron" data-set-theme="saffron" aria-label="Saffron Warm Theme">🔥</button>
+        </div>
+        <a class="icon-pill-btn" href="tel:+8801339537338">📞 কল</a>
       </div>
     </div>
   </header>
 
-  <!-- Main Menu Card -->
-  <main class="main-wrap" id="menuSection">
-    <div class="menu-sheet">
-      <div class="search-row">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search" placeholder="খাবার খুঁজুন... (যেমন: Platter, Biryani, খিচুড়ি, Momo, Burger, Lassi)" />
+  <main class="app-shell">
+    <!-- ==================== TAB 1: MENU & HOME ==================== -->
+    <section id="menuView" class="tab-view active">
+      <div class="hero-card">
+        <div class="hero-top-row">
+          <div class="status-chip" id="liveStatus">
+            <span class="pulse-dot"></span> <span>সময়সূচি লোড হচ্ছে...</span>
+          </div>
+          <div class="status-chip">⭐ 100% Halal • AC & Rooftop</div>
+        </div>
+        <h1 class="hero-title">আজ কী খেতে চান? <span>Dhalua Kitchen</span></h1>
+        <p class="hero-sub">নাঙ্গলকোট ও ঢালুয়ার সেরা ফ্যামিলি রেস্টুরেন্ট ও ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল — লাইভ ডিজিটাল মেনু থেকে এক ক্লিকে অর্ডার করুন।</p>
+        <div class="hero-actions">
+          <button class="h-btn h-btn-gold" onclick="document.getElementById('searchInput').focus()">🍽️ খাবার খুঁজুন</button>
+          <button class="h-btn h-btn-wa" onclick="switchTab('hallView')">🏛️ কনভেনশন হল বুকিং</button>
+          <a class="h-btn h-btn-glass" href="https://www.facebook.com/dhaluakitchen" target="_blank">📘 Facebook</a>
+        </div>
       </div>
 
-      <!-- Icon Category Navigation -->
-      <div class="cat-strip" id="catStrip"></div>
+      <!-- Sticky Search + Filter Button -->
+      <div class="search-bar-wrap">
+        <div class="search-input-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="খাবার খুঁজুন... (Biryani, Platter, খিচুড়ি, Momo, Lassi)" />
+          <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+        </div>
+        <button class="filter-trigger" onclick="openFilterModal()">⚙️ ফিল্টার</button>
+      </div>
 
-      <!-- Grouped Menu Sections -->
+      <!-- Quick Smart Filter Pills -->
+      <div class="quick-filters" id="quickFilters">
+        <button class="qf-chip active" data-qf="all" onclick="setQuickFilter('all')">✨ সব খাবার</button>
+        <button class="qf-chip" data-qf="under300" onclick="setQuickFilter('under300')">💸 ৳৩০০-এর নিচে</button>
+        <button class="qf-chip" data-qf="platter" onclick="setQuickFilter('platter')">🍛 ঢালা প্ল্যাটার</button>
+        <button class="qf-chip" data-qf="family" onclick="setQuickFilter('family')">👨‍👩‍👧‍👦 ফ্যামিলি (1:4)</button>
+        <button class="qf-chip" data-qf="drinks" onclick="setQuickFilter('drinks')">🥤 ড্রিংকস ও কফি</button>
+        <button class="qf-chip" data-qf="fav" onclick="setQuickFilter('fav')">❤️ পছন্দের তালিকা</button>
+      </div>
+
+      <!-- Reference-Style Vertical Capsule Category Bar -->
+      <div class="cat-capsule-strip" id="catStrip"></div>
+
+      <!-- Popular / Signature Horizontal Rail -->
+      <div id="popularSectionWrap">
+        <div class="sec-head">
+          <h2>🔥 জনপ্রিয় ও সিগনেচার আইটেম</h2>
+          <span class="sec-count">ট্যাপ করে অ্যাড-অন দেখুন</span>
+        </div>
+        <div class="popular-rail" id="popularRail"></div>
+      </div>
+
+      <!-- Main Menu Sections -->
       <div id="menuContainer">
-        <div class="loading-msg">লাইভ মেনু লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+        <div class="empty-box">লাইভ মেনু লোড হচ্ছে...</div>
       </div>
-    </div>
+
+      <!-- Local SEO Content Block (Preserved for Googlebot & AI Overview) -->
+      <article class="seo-footer-card">
+        <h2>Dhalua Kitchen (ঢালুয়া কিচেন) — Best Restaurant near Nangalkot & Dhalua, Cumilla</h2>
+        <p>
+          Looking for the best family restaurant near Nangalkot, Langalkot, or Dhalua Bypass in Cumilla? <strong>Dhalua Kitchen (ঢালুয়া কিচেন)</strong> offers AC family dining, rooftop seating, and 94+ fresh halal dishes including <strong>Kacchi Biryani, Shahi Morog Polao, Beef & Chicken Bhuna Khichuri, Tandoori Khichuri, Sagrana Platter, DK Special Family Platter, Beef Kala Bhuna, Pomfret Fry, Sizzling, Burger, Pasta, Chowmein, Momo, Soup, Coffee & Shahi Lassi</strong>. Open daily 12:00 PM – 11:59 PM at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580.
+        </p>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: CONVENTION HALL & AMBIANCE ==================== -->
+    <section id="hallView" class="tab-view">
+      <div class="hero-card">
+        <div class="status-chip" style="margin-bottom:8px;">🏛️ ৩,৫০০ স্কয়ার ফিট ফুল এসি ভেন্যু</div>
+        <h2 class="hero-title">কনভেনশন হল ও <span>পার্টি সেন্টার</span></h2>
+        <p class="hero-sub">বিয়ে, বৌভাত, আকিকা, জন্মদিন, কর্পোরেট মিটিং ও পারিবারিক অনুষ্ঠানের জন্য ঢালুয়া ও নাঙ্গলকোটের সেরা আয়োজন।</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card"><div class="ic">❄️</div><h3>৩,৫০০ স্কয়ার ফিট এসি হল</h3><p>বিশাল ও আরামদায়ক সিটিং অ্যারেঞ্জমেন্ট, আধুনিক লাইটিং ও স্টেজ ডেকোরেশন সুবিধা।</p></div>
+        <div class="info-card"><div class="ic">🌿</div><h3>রুফটপ ও ফ্যামিলি ডাইনিং</h3><p>শিশুদের হাই-চেয়ারসহ ফ্যামিলি জোন ও খোলামেলা রুফটপ আড্ডা জোন।</p></div>
+        <div class="info-card"><div class="ic">⚡</div><h3>জেনারেটর ও ফ্রি পার্কিং</h3><p>নিরবচ্ছিন্ন জেনারেটর ব্যাকআপ, ফ্রি Wi-Fi এবং রেস্টুরেন্টের সামনে পর্যাপ্ত পার্কিং।</p></div>
+        <div class="info-card"><div class="ic">🍛</div><h3>সম্পূর্ণ ইভেন্ট ক্যাটারিং</h3><p>কাচ্চি, মোরগ পোলাও, খিচুড়ি ও প্ল্যাটারসহ কমপ্লিট অনুষ্ঠান ক্যাটারিং সার্ভিস।</p></div>
+      </div>
+
+      <!-- Interactive Convention Hall Inquiry Form -->
+      <div class="booking-panel">
+        <h3>📅 কনভেনশন হল ও পার্টি বুকিং ইনকোয়ারি</h3>
+        <p>নিচের তথ্যগুলো সিলেক্ট করে এক ক্লিকেই WhatsApp-এ সরাসরি বুকিং ও রেট জেনে নিন:</p>
+        <div class="form-grid">
+          <select id="hallEventType" class="field-input">
+            <option value="বিয়ে / বৌভাত (Wedding & Reception)">💍 বিয়ে / বৌভাত</option>
+            <option value="জন্মদিন / অ্যানিভার্সারি পার্টি">🎂 জন্মদিন / অ্যানিভার্সারি</option>
+            <option value="আকিকা / পারিবারিক অনুষ্ঠান">👨‍👩‍👧‍👦 আকিকা / পারিবারিক অনুষ্ঠান</option>
+            <option value="কর্পোরেট মিটিং / সেমিনার">💼 কর্পোরেট মিটিং / সেমিনার</option>
+            <option value="পুনর্মিলনী / গেট-টুগেদার">🎉 পুনর্মিলনী / গেট-টুগেদার</option>
+          </select>
+          <input type="number" id="hallGuests" class="field-input" placeholder="সম্ভাব্য অতিথি সংখ্যা (যেমন: 100)" min="10" />
+          <input type="date" id="hallDate" class="field-input" />
+        </div>
+        <button class="sheet-add-main" style="width:100%;" onclick="sendHallBooking()">💬 WhatsApp-এ হল বুকিং তথ্য পাঠান</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MAP, REVIEWS & CONTACT ==================== -->
+    <section id="mapView" class="tab-view">
+      <div class="map-card">
+        <iframe
+          class="map-iframe"
+          title="Dhalua Kitchen Location Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=23.1252283,91.2381515&hl=bn&z=16&output=embed">
+        </iframe>
+        <div class="map-overlay-info">
+          <h2 style="font-size:1.12rem;font-weight:900;margin-bottom:6px;">📍 Dhalua Kitchen - ঢালুয়া কিচেন</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:4px;"><strong>ঠিকানা:</strong> Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:4px;"><strong>খোলার সময়:</strong> প্রতিদিন দুপুর ১২:০০টা – রাত ১১:৫৯টা</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;"><strong>হটলাইন:</strong> 01339-537338 • ক্যাশ, বিকাশ, নগদ ও কার্ড</p>
+          <div class="hero-actions">
+            <a class="h-btn h-btn-gold" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">🧭 গুগল ম্যাপে যান</a>
+            <a class="h-btn h-btn-wa" href="tel:+8801339537338">📞 কল করুন</a>
+            <a class="h-btn h-btn-glass" style="background:var(--surface-soft);color:var(--ink);border-color:var(--line);" href="https://www.facebook.com/dhaluakitchen" target="_blank">📘 Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart 5-Star Review Booster (Preserved!) -->
+      <div class="review-box">
+        <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">⭐ আমাদের খাবার ভালো লাগলে গুগলে ৫-স্টার রিভিউ দিন</h3>
+        <p style="font-size:0.8rem;color:var(--muted);">যেকোনো একটি টেক্সট এক ক্লিকে কপি করে সরাসরি গুগল রিভিউ বক্সে পেস্ট করতে পারেন:</p>
+        <div class="rev-grid">
+          <div class="rev-item">
+            <span>"Best family restaurant in Nangalkot and Dhalua! Their Biryani, Tandoori Khichuri, and Family Platter taste amazing, and the AC environment is very clean."</span>
+            <button class="add-pill" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
+          </div>
+          <div class="rev-item">
+            <span>"নাঙ্গলকোট ও ঢালুয়া বাইপাসের সেরা ফ্যামিলি রেস্টুরেন্ট Dhalua Kitchen। খাবার, কফি, লাচ্ছি ও পার্টি সেন্টারের পরিবেশ অসাধারণ।"</span>
+            <button class="add-pill" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
+          </div>
+          <div class="rev-item">
+            <span>"Great place near Nangalkot for family dinner and events. Spacious 3,500 sq ft AC convention hall, friendly service, and reasonable prices."</span>
+            <button class="add-pill" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Restaurant Environment & Facilities -->
-  <section class="info-section" id="ambianceSection">
-    <div class="section-heading">
-      <h2>আমাদের পরিবেশ ও সুবিধাসমূহ</h2>
-      <p>পরিবার, বন্ধু ও কর্পোরেট আয়োজনের জন্য আধুনিক ও মনোরম পরিবেশ</p>
-    </div>
+  <!-- ==================== FLOATING APP BOTTOM DOCK ==================== -->
+  <nav class="bottom-dock" aria-label="Main Navigation">
+    <button class="dock-btn active" data-tab="menuView" onclick="switchTab('menuView')">
+      <span class="d-ic">🍽️</span><span>মেনু</span>
+    </button>
+    <button class="dock-btn" data-tab="hallView" onclick="switchTab('hallView')">
+      <span class="d-ic">🏛️</span><span>হল বুকিং</span>
+    </button>
+    <button class="dock-cart-fab" onclick="openCartModal()" aria-label="Open Cart">
+      🛒
+      <span class="cart-badge-num" id="dockCartBadge">0</span>
+    </button>
+    <button class="dock-btn" data-tab="mapView" onclick="switchTab('mapView')">
+      <span class="d-ic">📍</span><span>লোকেশন</span>
+    </button>
+    <button class="dock-btn" onclick="openFilterModal()">
+      <span class="d-ic">🎨</span><span>থিম/সেটিং</span>
+    </button>
+  </nav>
 
-    <div class="facilities-grid">
-      <div class="fac-card">
-        <div class="fac-icon">❄️</div>
-        <h3>সম্পূর্ণ এসি ফ্যামিলি ডাইনিং</h3>
-        <p>পরিবার ও শিশুদের নিয়ে আরামদায়ক ও নিরিবিলি পরিবেশে বসে খাওয়ার আধুনিক ব্যবস্থা ও হাই-চেয়ার সুবিধা।</p>
+  <!-- ==================== DISH DETAIL + SMART ADD-ON SHEET (Reference 14 & 15) ==================== -->
+  <div class="sheet-backdrop" id="dishSheetBg" onclick="if(event.target===this)closeDishSheet()">
+    <div class="bottom-sheet" id="dishSheet">
+      <div class="dish-sheet-arch">
+        <button class="sheet-circle-btn" onclick="closeDishSheet()">✕</button>
+        <span style="color:#fff;font-size:0.78rem;font-weight:800;letter-spacing:0.4px;">DHALUA KITCHEN SPECIAL</span>
+        <button class="sheet-circle-btn" id="sheetFavBtn" onclick="toggleSheetFav()">🤍</button>
       </div>
-      <div class="fac-card">
-        <div class="fac-icon">🌿</div>
-        <h3>রুফটপ সিটিং ও আড্ডা জোন</h3>
-        <p>বিকেল ও সন্ধ্যার খোলামেলা বাতাসে বন্ধুদের সাথে আড্ডা, কফি ও বারবিকিউ উপভোগের চমৎকার পরিবেশ।</p>
-      </div>
-      <div class="fac-card">
-        <div class="fac-icon">⚡</div>
-        <h3>জেনারেটর, ফ্রি Wi-Fi ও পার্কিং</h3>
-        <p>নিরবচ্ছিন্ন জেনারেটর ব্যাকআপ, ফ্রি হাই-স্পিড Wi-Fi এবং রেস্টুরেন্টের সামনে পর্যাপ্ত ফ্রি গাড়ি ও বাইক পার্কিং।</p>
-      </div>
-      <div class="fac-card">
-        <div class="fac-icon">🥘</div>
-        <h3>১০০% হালাল ও ফ্রেশ খাবার</h3>
-        <p>প্রতিদিন তাজা মসলা ও মানসম্মত উপকরণে তৈরি হালাল খাবার। ডাইন-ইন, টেকআউট ও হোম ডেলিভারি সুবিধা।</p>
-      </div>
-    </div>
+      <div class="sheet-body-curve">
+        <div class="sheet-floating-plate" id="sheetPlate"></div>
 
-    <!-- Convention Hall Banner -->
-    <div class="hall-card">
-      <div>
-        <h3>🏛️ ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল ও পার্টি সেন্টার</h3>
-        <p>বিয়ে, বৌভাত, আকিকা, জন্মদিন, পুনর্মিলনী ও কর্পোরেট সেমিনারের জন্য সুসজ্জিত কনভেনশন হল ও ফুল ক্যাটারিং সার্ভিস বুকিং চলছে।</p>
-      </div>
-      <a class="btn btn-gold" href="https://wa.me/8801339537338?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE!%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Dhalua%20Kitchen%20%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8%20%E0%A6%B9%E0%A6%B2%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank">হল বুকিং ইনকোয়ারি</a>
-    </div>
-
-    <!-- Smart 5-Star Review Helper -->
-    <div class="review-boost" id="reviewSection">
-      <h3>⭐ আমাদের খাবার ও পরিবেশ ভালো লাগলে গুগল ম্যাপে রিভিউ দিন</h3>
-      <p>নিচের যেকোনো একটি রিভিউ টেক্সট কপি করে সরাসরি গুগল ম্যাপে পেস্ট করতে পারেন অথবা নিজের মতো লিখতে পারেন:</p>
-      <div class="review-chips">
-        <div class="rev-sample">
-          <span>"Best family restaurant in Nangalkot and Dhalua! Their Biryani, Tandoori Khichuri, and Family Platter taste amazing, and the AC environment is very clean."</span>
-          <button class="rev-copy-btn" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
+        <div class="sheet-title-row">
+          <div>
+            <h3 id="sheetNameEn"></h3>
+            <div class="sheet-bn" id="sheetNameBn"></div>
+          </div>
+          <div class="sheet-price-big" id="sheetPrice"></div>
         </div>
-        <div class="rev-sample">
-          <span>"নাঙ্গলকোট ও ঢালুয়া বাইপাসের সেরা ফ্যামিলি রেস্টুরেন্ট Dhalua Kitchen। খাবার, কফি, লাচ্ছি ও পার্টি সেন্টারের পরিবেশ অসাধারণ।"</span>
-          <button class="rev-copy-btn" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
-        </div>
-        <div class="rev-sample">
-          <span>"Great place near Nangalkot for family dinner and events. Spacious 3,500 sq ft AC convention hall, friendly service, and reasonable prices."</span>
-          <button class="rev-copy-btn" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- Location & Embedded Google Map -->
-    <div class="loc-grid" id="locationSection">
-      <div class="loc-details">
-        <h3>লোকেশন ও যোগাযোগ</h3>
-        <ul class="loc-list">
-          <li><strong>ঠিকানা:</strong> Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</li>
-          <li><strong>খোলার সময়:</strong> প্রতিদিন দুপুর ১২:০০টা – রাত ১১:৫৯টা</li>
-          <li><strong>হটলাইন ও WhatsApp:</strong> <a href="tel:+8801339537338" style="color:var(--accent);font-weight:700;text-decoration:none;">01339-537338</a></li>
-          <li><strong>পেমেন্ট সুবিধা:</strong> ক্যাশ, বিকাশ/নগদ ও কার্ড পেমেন্ট</li>
-        </ul>
-        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
-          <a class="btn btn-gold" href="https://maps.google.com/maps?cid=5608574676906892932" target="_blank">📍 ম্যাপে দিকনির্দেশনা</a>
-          <a class="btn" style="background:#f3efe8;color:#1e1e1e;border:1px solid #ddd;" href="https://search.google.com/local/writereview?placeid=ChIJ6zm7XXJjUzcRhF5JAfSo1U0" target="_blank">⭐ গুগলে রিভিউ দিন</a>
+        <div class="sheet-meta-pills" id="sheetMetaPills"></div>
+        <p class="sheet-desc" id="sheetDesc"></p>
+
+        <!-- Custom Preference Note Chips -->
+        <div class="note-chips" id="sheetNoteChips">
+          <button class="note-chip" onclick="toggleDishNote(this, 'ঝাল কম')">🌶️ ঝাল কম</button>
+          <button class="note-chip" onclick="toggleDishNote(this, 'ঝাল বেশি')">🔥 ঝাল বেশি</button>
+          <button class="note-chip" onclick="toggleDishNote(this, 'এক্সট্রা সস')">🥣 এক্সট্রা সস</button>
+          <button class="note-chip" onclick="toggleDishNote(this, 'পার্সেল ভালো করে')">🛍️ পার্সেল প্যাক</button>
+        </div>
+
+        <!-- SMART RELATED / DRINKS / EXTRA SALAD / WATER ADD-ONS (Exact Reference 15 Feature!) -->
+        <div class="addons-header">
+          <h4>🥤 এর সাথে যোগ করতে পারেন</h4>
+          <span id="addonSubtitle">ড্রিংকস • সালাদ • পানি</span>
+        </div>
+        <div class="addons-rail" id="sheetAddonsRail"></div>
+
+        <!-- Sticky Add to Cart Action Bar -->
+        <div class="sheet-cta-bar">
+          <div class="sheet-qty">
+            <button onclick="changeSheetQty(-1)">−</button>
+            <span id="sheetQtyVal">1</span>
+            <button onclick="changeSheetQty(1)">+</button>
+          </div>
+          <button class="sheet-add-main" id="sheetAddBtn" onclick="confirmAddFromSheet()">কার্টে যোগ করুন</button>
         </div>
       </div>
-      <iframe
-        class="map-frame"
-        title="Dhalua Kitchen Google Map"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=23.1252283,91.2381515&hl=bn&z=16&output=embed">
-      </iframe>
     </div>
-
-    <!-- Local SEO Summary for Search Engines -->
-    <article class="seo-guide">
-      <h2>Dhalua Kitchen (ঢালুয়া কিচেন) — Best Restaurant near Nangalkot & Dhalua, Cumilla</h2>
-      <p>
-        Looking for the best restaurant near Nangalkot, Langalkot, or Dhalua Bypass in Cumilla? <strong>Dhalua Kitchen (ঢালুয়া কিচেন)</strong> offers a complete family dining experience with 94+ freshly prepared dishes including <strong>Kacchi Biryani, Shahi Morog Polao, Beef & Chicken Bhuna Khichuri, Tandoori Khichuri, Sagrana Platter, DK Special Family Platter, Beef Kala Bhuna, Pomfret Fry, Chicken & Beef Sizzling, Burger, Pasta, Chowmein, Momo, Soup, and Shahi Lassi</strong>.
-      </p>
-      <p>
-        Our <strong>3,500 sq ft air-conditioned convention hall</strong> at Dhalua Bypass, Nangalkot is ideal for wedding receptions, holud nights, birthday parties, corporate meetings, and community events with full generator backup, free Wi-Fi, and parking.
-      </p>
-    </article>
-  </section>
-
-  <footer>
-    <p><strong>Dhalua Kitchen - ঢালুয়া কিচেন</strong> • Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580</p>
-  </footer>
-
-  <!-- Floating Cart Bar -->
-  <div class="cart-bar" id="cartBar">
-    <div>
-      <strong id="cartCount">0টি আইটেম</strong> •
-      <span style="color:#f8c13a;font-weight:800;" id="cartTotal">0 TK</span>
-    </div>
-    <button class="cart-open-btn" onclick="openModal()">অর্ডার দেখুন →</button>
   </div>
 
-  <!-- Order Confirmation Drawer -->
-  <div class="modal-bg" id="cartModal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>আপনার অর্ডার তালিকা</h3>
-        <button class="close-modal" onclick="closeModal()">✕</button>
+  <!-- ==================== CART & CHECKOUT DRAWER ==================== -->
+  <div class="sheet-backdrop" id="cartSheetBg" onclick="if(event.target===this)closeCartModal()">
+    <div class="bottom-sheet modal-pad">
+      <div class="modal-title-row">
+        <h3>🛒 আপনার অর্ডার কার্ট</h3>
+        <button class="close-x" onclick="closeCartModal()">✕</button>
       </div>
-      <div id="modalItems"></div>
-      <div class="order-inputs">
-        <select id="orderType">
-          <option value="Dine-In (রেস্টুরেন্টে বসে খাবো)">🍽️ Dine-In (রেস্টুরেন্টে বসে খাবো)</option>
-          <option value="Takeaway (পার্সেল নেবো)">🛍️ Takeaway (পার্সেল নেবো)</option>
-          <option value="Home Delivery (হোম ডেলিভারি)">🛵 Home Delivery (হোম ডেলিভারি)</option>
-        </select>
-        <input type="text" id="custNote" placeholder="টেবিল নম্বর অথবা ডেলিভারি ঠিকানা লিখুন..." />
+
+      <div id="cartItemsList"></div>
+
+      <!-- Quick Forget-Not Extras inside Cart -->
+      <div id="cartUpsellWrap" style="margin-top:14px;display:none;">
+        <div class="addons-header">
+          <h4>⚡ এক ট্যাপে যোগ করুন (পানি / সালাদ / ড্রিংকস)</h4>
+        </div>
+        <div class="addons-rail" id="cartUpsellRail"></div>
       </div>
-      <button class="send-wa-btn" onclick="sendWhatsAppOrder()">💬 WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+
+      <div id="cartCheckoutArea" style="display:none;">
+        <div class="cart-summary-box" id="cartSummaryBox"></div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
+          <select id="orderMode" class="field-input">
+            <option value="Dine-In (রেস্টুরেন্টে বসে খাবো)">🍽️ Dine-In (রেস্টুরেন্টে বসে খাবো)</option>
+            <option value="Takeaway (পার্সেল নেবো)">🛍️ Takeaway (পার্সেল নেবো)</option>
+            <option value="Home Delivery (হোম ডেলিভারি)">🛵 Home Delivery (হোম ডেলিভারি)</option>
+          </select>
+          <input type="text" id="customerName" class="field-input" placeholder="আপনার নাম (ঐচ্ছিক)" />
+          <input type="text" id="orderNoteInput" class="field-input" placeholder="টেবিল নম্বর অথবা ডেলিভারি ঠিকানা লিখুন..." />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="close-x" style="width:auto;padding:0 14px;border-radius:14px;font-size:0.8rem;" onclick="clearCart()">মুছুন</button>
+          <button class="sheet-add-main" style="background:var(--wa);color:#062311;" onclick="sendWhatsAppOrder()">💬 WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FILTER, PHOTO MODE & THEME DRAWER ==================== -->
+  <div class="sheet-backdrop" id="filterSheetBg" onclick="if(event.target===this)closeFilterModal()">
+    <div class="bottom-sheet modal-pad">
+      <div class="modal-title-row">
+        <h3>⚙️ স্মার্ট ফিল্টার, থিম ও ফটো সেটিংস</h3>
+        <button class="close-x" onclick="closeFilterModal()">✕</button>
+      </div>
+
+      <p style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">🎨 পছন্দের কালার থিম বেছে নিন</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+        <button class="qf-chip" data-modal-theme="emerald" onclick="applyTheme('emerald')">🌿 এমারেল্ড</button>
+        <button class="qf-chip" data-modal-theme="midnight" onclick="applyTheme('midnight')">🌙 ডার্ক গোল্ড</button>
+        <button class="qf-chip" data-modal-theme="saffron" onclick="applyTheme('saffron')">🔥 স্যাফরন</button>
+      </div>
+
+      <p style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">🖼️ ফটো ডিসপ্লে মোড (হাইব্রিড)</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px;">
+        <button class="qf-chip" id="pmHybrid" onclick="setPhotoMode('hybrid')">✨ স্মার্ট হাইব্রিড ফটো</button>
+        <button class="qf-chip" id="pmEmblem" onclick="setPhotoMode('real_only')">🛡️ শুধু আসল ছবি / আইকন</button>
+      </div>
+
+      <p style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">📊 দাম অনুযায়ী সাজান</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;">
+        <button class="qf-chip" data-sort="default" onclick="setSortMode('default')">ডিফল্ট</button>
+        <button class="qf-chip" data-sort="low" onclick="setSortMode('low')">কম দাম আগে</button>
+        <button class="qf-chip" data-sort="high" onclick="setSortMode('high')">বেশি দাম আগে</button>
+      </div>
+
+      <button class="sheet-add-main" style="width:100%;" onclick="closeFilterModal()">সেটিংস প্রয়োগ করুন</button>
     </div>
   </div>
 
@@ -775,106 +1574,303 @@
   const WHATSAPP_NUMBER = "8801339537338";
   const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ6zm7XXJjUzcRhF5JAfSo1U0";
 
+  // App State (Persisted in localStorage)
   let menuItems = [];
   let activeCat = "All";
-  let cart = {};
+  let quickFilter = "all";
+  let sortMode = "default";
+  let photoMode = localStorage.getItem("dk_photo_mode") || "hybrid";
+  let cart = JSON.parse(localStorage.getItem("dk_cart_v2") || "{}");
+  let favorites = JSON.parse(localStorage.getItem("dk_favs_v2") || "[]");
 
-  function copyAndReview(btn) {
-    const text = btn.parentElement.querySelector("span").innerText.replace(/^"|"$/g, "");
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(() => {});
-    }
-    btn.innerText = "কপি হয়েছে! খুলছে...";
-    setTimeout(() => {
-      window.open(GOOGLE_REVIEW_URL, "_blank");
-      btn.innerText = "কপি করে রিভিউ দিন →";
-    }, 450);
+  // Active Dish Detail Sheet State
+  let currentSheetItem = null;
+  let sheetQty = 1;
+  let sheetSelectedNotes = [];
+
+  // Built-in Smart Extra Add-ons (Water, Extra Salad, Cold Drinks, Sauce, Naan)
+  // Automatically merged with matching live items from your Google Sheet!
+  const EXTRA_ESSENTIALS = [
+    { id: "EXT_WATER", nameEn: "Mineral Water (500ml)", nameBn: "মিনারেল পানি", price: 20, icon: "💧", group: "water" },
+    { id: "EXT_SALAD", nameEn: "Extra Fresh Salad", nameBn: "এক্সট্রা সালাদ", price: 40, icon: "🥗", group: "salad" },
+    { id: "EXT_DRINK", nameEn: "Cold Soft Drink", nameBn: "কোল্ড ড্রিংকস", price: 35, icon: "🥤", group: "drink" },
+    { id: "EXT_SAUCE", nameEn: "Extra Mayo / Raita", nameBn: "এক্সট্রা সস / রাইতা", price: 30, icon: "🥣", group: "sauce" }
+  ];
+
+  // Clean Currency Formatter (No trailing .00 unless fractional)
+  function fmtPrice(val) {
+    const n = Number(val) || 0;
+    if (n <= 0) return "কল করুন";
+    return "৳" + (Number.isInteger(n) ? n.toString() : n.toFixed(2));
   }
 
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  // ==================== HYBRID THEME ENGINE ====================
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("dk_theme", theme);
+    const metaColors = { emerald: "#135D43", midnight: "#0C0D10", saffron: "#D94F23" };
+    document.getElementById("metaThemeColor").setAttribute("content", metaColors[theme] || "#135D43");
+
+    document.querySelectorAll(".theme-dot").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.setTheme === theme);
+    });
+    document.querySelectorAll("[data-modal-theme]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.modalTheme === theme);
+    });
+  }
+
+  document.querySelectorAll(".theme-dot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.setTheme);
+      showToast("থিম পরিবর্তন করা হয়েছে");
+    });
+  });
+
+  function setPhotoMode(mode) {
+    photoMode = mode;
+    localStorage.setItem("dk_photo_mode", mode);
+    updateFilterUI();
+    renderPopularRail();
+    renderMenu();
+    showToast(mode === "hybrid" ? "স্মার্ট হাইব্রিড ফটো চালু" : "শুধু আসল ছবি ও আইকন মোড চালু");
+  }
+
+  function setSortMode(mode) {
+    sortMode = mode;
+    updateFilterUI();
+    renderMenu();
+  }
+
+  function updateFilterUI() {
+    document.getElementById("pmHybrid").classList.toggle("active", photoMode === "hybrid");
+    document.getElementById("pmEmblem").classList.toggle("active", photoMode === "real_only");
+    document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b.dataset.sort === sortMode));
+  }
+
+  // ==================== LIVE OPEN/CLOSED STATUS ====================
   function updateOpenStatus() {
     const now = new Date();
-    const bdTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
-    const mins = bdTime.getHours() * 60 + bdTime.getMinutes();
+    const bd = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    const mins = bd.getHours() * 60 + bd.getMinutes();
     const isOpen = mins >= 12 * 60 && mins <= 23 * 60 + 59;
-    const el = document.getElementById("liveStatus");
-    el.innerHTML = isOpen
-      ? `<span class="dot"></span> <span>এখন খোলা আছে • দুপুর ১২:০০ – রাত ১১:৫৯</span>`
-      : `<span class="dot closed"></span> <span>এখন বন্ধ • দুপুর ১২:০০টায় খুলবে</span>`;
+    document.getElementById("liveStatus").innerHTML = isOpen
+      ? `<span class="pulse-dot"></span> <span>এখন খোলা আছে • ১২:০০ – ১১:৫৯</span>`
+      : `<span class="pulse-dot closed"></span> <span>এখন বন্ধ • দুপুর ১২:০০টায় খুলবে</span>`;
   }
 
-  function getCategorySVG(cat) {
-    const c = cat.toLowerCase();
-    if (c === "all") return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>`;
-    if (c.includes("family")) return `<svg viewBox="0 0 24 24"><path d="M3 14h18a8 8 0 0 1-16 0Z"/><path d="M12 6v4M8 8v2M16 8v2"/></svg>`;
-    if (c.includes("set")) return `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M3 12h9"/></svg>`;
-    if (c.includes("platter")) return `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M7 11c1-3 9-3 10 0"/><circle cx="12" cy="7" r="1.5"/></svg>`;
-    if (c.includes("biryani") || c.includes("khichuri") || c.includes("pre-order")) return `<svg viewBox="0 0 24 24"><path d="M4 12h16a7 7 0 0 1-14 0Z"/><path d="M7 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M17 9c0-2 2-2 2-4"/></svg>`;
-    if (c.includes("special") || c.includes("bbq")) return `<svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-4 3-6 0 2 1 3 2 3 0-2 0-4 0-6Z"/></svg>`;
-    if (c.includes("naan")) return `<svg viewBox="0 0 24 24"><path d="M6 17c-2-4 1-11 7-11s8 6 5 11c-2 3-10 3-12 0Z"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/></svg>`;
-    if (c.includes("burger") || c.includes("sandwich")) return `<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0H4Z"/><path d="M3 13h18M4 16h16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>`;
-    if (c.includes("pasta") || c.includes("chowmein")) return `<svg viewBox="0 0 24 24"><path d="M4 13h16a7 7 0 0 1-14 0Z"/><path d="M6 6h12M8 9h8M10 6v7"/></svg>`;
-    if (c.includes("soup")) return `<svg viewBox="0 0 24 24"><path d="M4 12h16a7 7 0 0 1-14 0Z"/><path d="M15 7l4-3"/></svg>`;
-    if (c.includes("fast food") || c.includes("snacks")) return `<svg viewBox="0 0 24 24"><path d="M6 9h12l-1.5 11h-9L6 9Z"/><path d="M8 9V5M12 9V4M16 9V5"/></svg>`;
-    if (c.includes("salad")) return `<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M7 13c0-3 3-5 5-3 2-2 5 0 5 3"/></svg>`;
-    if (c.includes("dessert") || c.includes("drink")) return `<svg viewBox="0 0 24 24"><path d="M7 7h10l-1 13H8L7 7Z"/><path d="M12 7l3-4M6 7h12"/></svg>`;
-    return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>`;
+  // ==================== 3-LAYER ZERO-MISMATCH + ANTI-BLOCK PHOTO ENGINE ====================
+  // Extract Google Drive File ID from any Drive URL format (/file/d/, open?id=, uc?id=, thumbnail?id=)
+  function extractDriveId(u) {
+    const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m1) return m1[1];
+    const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+    if (m2) return m2[1];
+    const m3 = u.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m3) return m3[1];
+    return "";
   }
 
-  function getCategorySubtitle(cat) {
-    const c = cat.toLowerCase();
-    if (c.includes("family")) return "৪ জনের ফ্যামিলি শেয়ারিং প্যাক (1:4 Portion)";
-    if (c.includes("set")) return "একজনের কমপ্লিট মিল (1:1 Single Serving)";
-    if (c.includes("platter")) return "স্পেশাল গ্রুপ ও ফ্যামিলি ঢালা প্ল্যাটার (1:2 / 1:4 / 1:5)";
-    if (c.includes("pre-order")) return "অনুষ্ঠান বা পার্টির জন্য কমপক্ষে ১০ জনের প্রি-অর্ডার";
-    if (c.includes("soup") || c.includes("pasta") || c.includes("chowmein") || c.includes("salad")) return "শেয়ারিং পোরশন (1:2 Serving)";
-    return "ফ্রেশ ও গরম পরিবেশিত • Dhalua Kitchen স্পেশাল";
+  // Layer 1: Direct URL, Google Drive multi-format converter + backup loader, or GitHub images/ path
+  // Gracefully ignores non-image webpage links (Facebook post links, Google Maps short links, Photos album links)
+  function resolveOwnerPhotoObj(rawUrl) {
+    if (!rawUrl) return { primary: "", backup: "" };
+    const u = rawUrl.trim();
+    if (!u) return { primary: "", backup: "" };
+
+    // Google Drive smart conversion with double backup
+    const driveId = extractDriveId(u);
+    if (driveId) {
+      return {
+        primary: `https://lh3.googleusercontent.com/d/${driveId}=w500`,
+        backup: `https://drive.google.com/thumbnail?id=${driveId}&sz=w500`
+      };
+    }
+
+    // Reject webpage/share URLs that are NOT direct image files
+    const blockedPagePatterns = [
+      /facebook\.com/i,
+      /fb\.com/i,
+      /fb\.watch/i,
+      /maps\.app\.goo\.gl/i,
+      /google\.com\/maps/i,
+      /photos\.app\.goo\.gl/i,
+      /photos\.google\.com/i,
+      /instagram\.com/i,
+      /drive\.google\.com\/drive\/folders/i
+    ];
+    if (blockedPagePatterns.some(rx => rx.test(u))) {
+      return { primary: "", backup: "" };
+    }
+
+    if (u.startsWith("http://") || u.startsWith("https://") || u.startsWith("images/") || u.startsWith("./images/")) {
+      return { primary: u, backup: "" };
+    }
+    return { primary: "", backup: "" };
   }
 
-  function getDishPhotoUrl(item) {
-    if (item.imageUrl && item.imageUrl.startsWith("http")) return item.imageUrl;
-    const text = `${item.nameEn} ${item.category}`.toLowerCase();
+  function resolveOwnerPhoto(rawUrl) {
+    return resolveOwnerPhotoObj(rawUrl).primary;
+  }
 
-    const photoMap = [
-      { keys: ["platter", "ঢালা"], url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["kacchi", "biryani", "tehari", "polao"], url: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["khichuri"], url: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["fried rice"], url: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["tandoori", "bbq", "wings", "loli"], url: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["kalabuna", "beef", "masala", "tikka"], url: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["pomfret", "fish", "crab"], url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["sizzling"], url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["naan"], url: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["burger"], url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["sandwich"], url: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["pasta"], url: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["chowmein"], url: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["soup"], url: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["momo", "onthon"], url: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["fries"], url: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["fried chicken", "crispy chicken", "chicken fry"], url: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["nachos", "meat box"], url: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["salad", "vegetable"], url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["coffee"], url: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=240&q=80" },
-      { keys: ["milkshake", "lassi", "faluda", "lemon"], url: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=240&q=80" }
+  // Double-backup image error handler (tries Drive thumbnail backup before falling back to emblem)
+  function handleSmartImgError(img) {
+    const backup = img.getAttribute("data-backup");
+    if (backup && img.getAttribute("data-tried-backup") !== "1") {
+      img.setAttribute("data-tried-backup", "1");
+      img.src = backup;
+      return;
+    }
+    fallbackToEmblem(img);
+  }
+
+  function handleAddonImgError(img, fallbackIcon) {
+    const backup = img.getAttribute("data-backup");
+    if (backup && img.getAttribute("data-tried-backup") !== "1") {
+      img.setAttribute("data-tried-backup", "1");
+      img.src = backup;
+      return;
+    }
+    if (img.parentElement) img.parentElement.textContent = fallbackIcon || "🍽️";
+  }
+
+  function handleSheetPlateError(img, icon, label, bg, fg) {
+    const backup = img.getAttribute("data-backup");
+    if (backup && img.getAttribute("data-tried-backup") !== "1") {
+      img.setAttribute("data-tried-backup", "1");
+      img.src = backup;
+      return;
+    }
+    const box = img.parentElement;
+    if (!box) return;
+    box.style.background = bg || "var(--surface-soft)";
+    box.style.color = fg || "var(--ink)";
+    box.innerHTML = `<div style="font-size:2.4rem;line-height:1;">${icon || "🍽️"}</div><div style="font-size:0.65rem;font-weight:900;margin-top:4px;">${label || "DK"}</div>`;
+  }
+
+  // Layer 2: High-Precision Compound Name Matcher (Strict dish-name matching only — ZERO wrong photos!)
+  function getVerifiedAccuratePhoto(item) {
+    const name = `${item.nameEn} ${item.nameBn}`.toLowerCase();
+
+    // Never force generic Western stock photos onto bespoke local multi-item combos/platters/khichuri/kalabuna
+    const skipStockTerms = ["platter", "ঢালা", "family pack", "set menu", "khichuri", "খিচুড়ি", "খিচুড়ি", "kalabuna", "কালাভুনা", "masala bilash", "sagrana", "dk special", "dk premium", "meat box", "মিট বক্স"];
+    if (skipStockTerms.some(k => name.includes(k))) return "";
+
+    const strictRules = [
+      { keys: ["cold coffee", "iced coffee", "hot coffee", "coffee", "কফি", "cappuccino", "hot chocolate"], url: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["lassi", "লাচ্ছি", "milkshake", "shake", "faluda", "ফালুদা", "mint lemon", "mojito", "juice"], url: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["burger", "বার্গার"], url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["sandwich", "স্যান্ডউইচ"], url: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["pasta", "পাস্তা"], url: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["chowmein", "চাউমিন", "noodles"], url: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["soup", "স্যুপ"], url: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["momo", "মোমো", "wonton", "onthon"], url: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["french fries", "fries", "wedges", "ফ্রাইস"], url: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["nachos", "নাচোস"], url: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["salad", "সালাদ"], url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["naan", "নান"], url: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["fried rice", "ফ্রাইড রাইস"], url: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["kacchi", "কাচ্চি", "biryani", "বিরিয়ানি", "বিরিয়ানি", "polao", "পোলাও", "tehari"], url: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["tandoori chicken", "bbq", "grill", "wings", "তন্দুরি", "বারবিকিউ"], url: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["fried chicken", "crispy chicken", "chicken fry", "lollipop", "ললিপপ"], url: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["pomfret", "রূপচাঁদা", "fish fry"], url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=260&q=80" },
+      { keys: ["sizzling", "সিজলিং"], url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=260&q=80" }
     ];
 
-    for (const entry of photoMap) {
-      if (entry.keys.some(k => text.includes(k))) return entry.url;
+    for (const rule of strictRules) {
+      if (rule.keys.some(k => name.includes(k))) return rule.url;
     }
-    return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=240&q=80";
+    return "";
   }
 
-  function fallbackPlateSVG(title) {
-    const label = (title || "DK").slice(0, 2).toUpperCase();
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>
-      <defs><radialGradient id='g' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#fff7eb'/><stop offset='85%' stop-color='#f2dfc2'/><stop offset='100%' stop-color='#d95326'/></radialGradient></defs>
-      <circle cx='80' cy='80' r='78' fill='url(#g)'/>
-      <circle cx='80' cy='80' r='60' fill='none' stroke='#d95326' stroke-width='2' stroke-dasharray='5 4'/>
-      <text x='80' y='88' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='#8c2f10'>${label}</text>
-    </svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  // Layer 3: Bespoke Dish-Matched Visual Emblem (When no real photo or exact match exists)
+  function getDishEmblem(item) {
+    const t = `${item.nameEn} ${item.nameBn} ${item.category}`.toLowerCase();
+    if (t.includes("platter") || t.includes("ঢালা")) return { icon: "🍛", label: "PLATTER", bg: "linear-gradient(135deg,#fff3db,#fde2b3)", fg: "#8f4a00" };
+    if (t.includes("family")) return { icon: "🍲", label: "FAMILY 1:4", bg: "linear-gradient(135deg,#e4f7ee,#c5ecd9)", fg: "#0e5a3b" };
+    if (t.includes("set")) return { icon: "🍱", label: "SET 1:1", bg: "linear-gradient(135deg,#e9f2ff,#cfe2ff)", fg: "#1a498a" };
+    if (t.includes("khichuri") || t.includes("খিচু")) return { icon: "🥘", label: "KHICHURI", bg: "linear-gradient(135deg,#fff5d6,#fce29a)", fg: "#825500" };
+    if (t.includes("biryani") || t.includes("kacchi") || t.includes("polao")) return { icon: "🍚", label: "BIRYANI", bg: "linear-gradient(135deg,#ffeedb,#ffd7b0)", fg: "#8c3d06" };
+    if (t.includes("kalabuna") || t.includes("beef") || t.includes("mutton")) return { icon: "🥩", label: "SPECIAL", bg: "linear-gradient(135deg,#fde8e8,#fac9c9)", fg: "#8b1d1d" };
+    if (t.includes("tandoori") || t.includes("bbq") || t.includes("kabab")) return { icon: "🍗", label: "BBQ GRILL", bg: "linear-gradient(135deg,#ffeadc,#ffd0b3)", fg: "#9a3412" };
+    if (t.includes("naan") || t.includes("নান")) return { icon: "🫓", label: "NAAN", bg: "linear-gradient(135deg,#fbf3e4,#f3dec0)", fg: "#784918" };
+    if (t.includes("burger")) return { icon: "🍔", label: "BURGER", bg: "linear-gradient(135deg,#fff0db,#fedba8)", fg: "#8f4508" };
+    if (t.includes("pasta") || t.includes("chowmein")) return { icon: "🍝", label: "NOODLES", bg: "linear-gradient(135deg,#fff0e0,#ffd9b8)", fg: "#923d0d" };
+    if (t.includes("soup")) return { icon: "🥣", label: "HOT SOUP", bg: "linear-gradient(135deg,#e6f6f4,#c2ebe5)", fg: "#0f5c52" };
+    if (t.includes("momo") || t.includes("snack") || t.includes("fast") || t.includes("meat box")) return { icon: "🥟", label: "SNACKS", bg: "linear-gradient(135deg,#f3ecff,#e2d4ff)", fg: "#53259c" };
+    if (t.includes("salad")) return { icon: "🥗", label: "SALAD", bg: "linear-gradient(135deg,#e6f9e8,#c5f0ca)", fg: "#166534" };
+    if (t.includes("coffee") || t.includes("lassi") || t.includes("drink") || t.includes("shake") || t.includes("dessert")) return { icon: "🥤", label: "DRINKS", bg: "linear-gradient(135deg,#e5f3ff,#c6e4ff)", fg: "#134e8a" };
+    return { icon: "🍽️", label: "SPECIAL", bg: "linear-gradient(135deg,#f1f5f3,#dfe8e3)", fg: "#26463a" };
   }
 
+  function getCategoryEmoji(cat) {
+    const c = cat.toLowerCase();
+    if (c === "all") return "🍽️";
+    if (c.includes("platter")) return "🍛";
+    if (c.includes("family")) return "🍲";
+    if (c.includes("set")) return "🍱";
+    if (c.includes("biryani") || c.includes("khichuri")) return "🥘";
+    if (c.includes("pre-order")) return "👑";
+    if (c.includes("special") || c.includes("bbq")) return "🍗";
+    if (c.includes("naan")) return "🫓";
+    if (c.includes("burger") || c.includes("sandwich")) return "🍔";
+    if (c.includes("pasta") || c.includes("chowmein")) return "🍝";
+    if (c.includes("soup")) return "🥣";
+    if (c.includes("fast") || c.includes("snack")) return "🍟";
+    if (c.includes("salad")) return "🥗";
+    if (c.includes("drink") || c.includes("dessert") || c.includes("coffee")) return "🥤";
+    return "✨";
+  }
+
+  function inferPortion(item) {
+    const t = `${item.nameEn} ${item.category} ${item.desc}`.toLowerCase();
+    const m = t.match(/1\s*:\s*[1-6]/);
+    if (m) return m[0].replace(/\s/g, "");
+    if (t.includes("family")) return "1:4";
+    if (t.includes("set menu")) return "1:1";
+    if (t.includes("pre-order")) return "10+ জন";
+    return "Fresh";
+  }
+
+  function renderVisualHTML(item, sizeClass) {
+    const ownerObj = resolveOwnerPhotoObj(item.imageUrl);
+    const verifiedPhoto = photoMode === "hybrid" ? getVerifiedAccuratePhoto(item) : "";
+    const finalImg = ownerObj.primary || verifiedPhoto;
+    const backupImg = ownerObj.primary ? ownerObj.backup : "";
+    const emb = getDishEmblem(item);
+
+    if (finalImg) {
+      return `
+        <div class="${sizeClass}" data-emb-icon="${emb.icon}" data-emb-label="${emb.label}" data-emb-bg="${emb.bg}" data-emb-fg="${emb.fg}">
+          <img src="${finalImg}" data-backup="${backupImg}" referrerpolicy="no-referrer" alt="${item.nameEn}" loading="lazy" onerror="handleSmartImgError(this)" />
+        </div>
+      `;
+    }
+    return `
+      <div class="${sizeClass} emblem-mode" style="background:${emb.bg};color:${emb.fg};">
+        <div class="emblem-icon">${emb.icon}</div>
+        <div class="emblem-tag">${emb.label}</div>
+      </div>
+    `;
+  }
+
+  function fallbackToEmblem(img) {
+    const box = img.parentElement;
+    if (!box) return;
+    box.classList.add("emblem-mode");
+    box.style.background = box.dataset.embBg || "#f3f5f4";
+    box.style.color = box.dataset.embFg || "#135d43";
+    box.innerHTML = `<div class="emblem-icon">${box.dataset.embIcon || "🍽️"}</div><div class="emblem-tag">${box.dataset.embLabel || "DK"}</div>`;
+  }
+
+  // ==================== CSV PARSER & LIVE MENU LOADER ====================
   function parseCSV(text) {
     const rows = [];
     let row = [], val = "", inQuotes = false;
@@ -894,59 +1890,128 @@
   async function loadMenu() {
     try {
       const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
-      if (!res.ok) throw new Error("Fetch failed");
+      if (!res.ok) throw new Error("Network error");
       const text = await res.text();
       const rows = parseCSV(text).slice(1);
-      menuItems = rows.map(r => ({
-        id: r[0] || "",
-        category: r[1] || "Specials",
-        nameEn: r[2] || "",
-        nameBn: r[3] || "",
-        desc: r[4] || "",
+      menuItems = rows.map((r, idx) => ({
+        id: (r[0] || ("DK_" + (idx + 1))).trim(),
+        category: (r[1] || "Specials").trim(),
+        nameEn: (r[2] || "").trim(),
+        nameBn: (r[3] || "").trim(),
+        desc: (r[4] || "").trim(),
         price: parseFloat((r[5] || "0").replace(/,/g, "")) || 0,
-        available: (r[6] || "YES").toUpperCase(),
-        imageUrl: r[7] || ""
+        available: (r[6] || "YES").trim().toUpperCase(),
+        imageUrl: (r[7] || "").trim()
       })).filter(i => (i.nameEn || i.nameBn) && i.available === "YES");
 
-      renderCategoryTabs();
-      renderMenuSections();
+      renderCategoryCapsules();
+      renderPopularRail();
+      renderMenu();
+      updateCartUI();
     } catch (err) {
       document.getElementById("menuContainer").innerHTML =
-        `<div class="loading-msg">মেনু লোড হতে একটু সময় নিচ্ছে। অনুগ্রহ করে পেজটি রিফ্রেশ করুন।</div>`;
+        `<div class="empty-box">মেনু লোড করতে সমস্যা হয়েছে। ইন্টারনেট চেক করে রিফ্রেশ করুন।</div>`;
     }
   }
 
-  function renderCategoryTabs() {
+  // ==================== RENDER CATEGORIES, POPULAR & MENU ====================
+  function renderCategoryCapsules() {
     const cats = ["All", ...new Set(menuItems.map(i => i.category))];
     const strip = document.getElementById("catStrip");
     strip.innerHTML = cats.map((c, idx) => {
-      const label = c === "All" ? "All Menu" : c.split("(")[0].trim();
+      const shortName = c === "All" ? "সব মেনু" : c.split("(")[0].trim();
       return `
-        <button class="cat-tab ${c === activeCat ? 'active' : ''}" data-idx="${idx}">
-          ${getCategorySVG(c)}
-          <span>${label}</span>
+        <button class="cat-capsule ${c === activeCat ? 'active' : ''}" data-cat-idx="${idx}">
+          <div class="cap-circle">${getCategoryEmoji(c)}</div>
+          <span>${shortName}</span>
         </button>
       `;
     }).join("");
-    strip.querySelectorAll(".cat-tab").forEach(btn => {
+
+    strip.querySelectorAll(".cat-capsule").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeCat = cats[Number(btn.dataset.idx)];
-        renderCategoryTabs();
-        renderMenuSections();
+        activeCat = cats[Number(btn.dataset.catIdx)];
+        renderCategoryCapsules();
+        renderMenu();
       });
     });
   }
 
-  function renderMenuSections() {
-    const q = document.getElementById("search").value.toLowerCase().trim();
-    const filtered = menuItems.filter(i =>
-      (activeCat === "All" || i.category === activeCat) &&
-      (`${i.nameEn} ${i.nameBn} ${i.desc} ${i.category}`.toLowerCase().includes(q))
-    );
+  function renderPopularRail() {
+    const rail = document.getElementById("popularRail");
+    const wrap = document.getElementById("popularSectionWrap");
+    if (!menuItems.length) { wrap.style.display = "none"; return; }
+
+    // Pick signature items: Platters, Biryani/Khichuri, Burger/Momo, Lassi
+    const picks = [];
+    const pickRules = ["platter", "kacchi", "khichuri", "polao", "burger", "momo", "lassi", "sizzling"];
+    pickRules.forEach(kw => {
+      const found = menuItems.find(i => !picks.includes(i) && `${i.nameEn} ${i.category}`.toLowerCase().includes(kw));
+      if (found) picks.push(found);
+    });
+    const list = (picks.length >= 4 ? picks : menuItems.slice(0, 8)).slice(0, 8);
+
+    rail.innerHTML = list.map(item => `
+      <div class="pop-card" onclick="openDishSheet('${item.id}')">
+        <div class="pop-badge">🔥 ${inferPortion(item)}</div>
+        ${renderVisualHTML(item, "pop-media")}
+        <div class="pop-title">${item.nameEn}</div>
+        <div class="pop-bn">${item.nameBn || item.category}</div>
+        <div class="pop-foot">
+          <span class="pop-price">${fmtPrice(item.price)}</span>
+          <button class="circle-plus" onclick="event.stopPropagation();openDishSheet('${item.id}')" aria-label="Add">+</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function setQuickFilter(qf) {
+    quickFilter = qf;
+    document.querySelectorAll(".qf-chip[data-qf]").forEach(b => b.classList.toggle("active", b.dataset.qf === qf));
+    renderMenu();
+  }
+
+  function clearSearch() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("clearSearchBtn").style.display = "none";
+    renderMenu();
+  }
+
+  function renderMenu() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    document.getElementById("clearSearchBtn").style.display = q ? "block" : "none";
+    document.getElementById("popularSectionWrap").style.display = (q || activeCat !== "All" || quickFilter !== "all") ? "none" : "block";
+
+    let filtered = menuItems.filter(i => {
+      if (activeCat !== "All" && i.category !== activeCat) return false;
+      const text = `${i.nameEn} ${i.nameBn} ${i.desc} ${i.category}`.toLowerCase();
+      if (q && !text.includes(q)) return false;
+      if (quickFilter === "under300" && !(i.price > 0 && i.price <= 300)) return false;
+      if (quickFilter === "platter" && !text.includes("platter") && !text.includes("ঢালা")) return false;
+      if (quickFilter === "family" && !text.includes("family") && !text.includes("1:4")) return false;
+      if (quickFilter === "drinks" && !/(drink|dessert|coffee|lassi|shake|faluda|lemon)/.test(text)) return false;
+      if (quickFilter === "fav" && !favorites.includes(i.id)) return false;
+      return true;
+    });
+
+    if (sortMode === "low") filtered.sort((a, b) => (a.price || 99999) - (b.price || 99999));
+    if (sortMode === "high") filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
 
     const container = document.getElementById("menuContainer");
     if (!filtered.length) {
-      container.innerHTML = `<div class="loading-msg">কোনো খাবার পাওয়া যায়নি। অন্য নাম লিখে খুঁজুন।</div>`;
+      container.innerHTML = `<div class="empty-box">কোনো খাবার পাওয়া যায়নি। অন্য ফিল্টার বা নাম দিয়ে চেষ্টা করুন।</div>`;
+      return;
+    }
+
+    // Group by category unless sorting by price
+    if (sortMode !== "default") {
+      container.innerHTML = `
+        <div class="sec-head">
+          <h2>${sortMode === "low" ? "💸 কম থেকে বেশি দামের তালিকা" : "👑 বেশি থেকে কম দামের তালিকা"}</h2>
+          <span class="sec-count">${filtered.length}টি আইটেম</span>
+        </div>
+        <div class="dish-grid">${filtered.map(renderDishCard).join("")}</div>
+      `;
       return;
     }
 
@@ -957,128 +2022,406 @@
     });
 
     container.innerHTML = Object.entries(groups).map(([cat, items]) => `
-      <section class="menu-section">
-        <div class="sec-divider">
-          <div class="sec-title-box">
-            ${getCategorySVG(cat)}
-            <span>${cat}</span>
-          </div>
-        </div>
-        <div class="sec-sub">${getCategorySubtitle(cat)}</div>
-        <div class="dish-grid">
-          ${items.map(item => renderDishCard(item)).join("")}
-        </div>
-      </section>
+      <div class="sec-head">
+        <h2>${getCategoryEmoji(cat)} ${cat}</h2>
+        <span class="sec-count">${items.length}টি আইটেম</span>
+      </div>
+      <div class="dish-grid">
+        ${items.map(renderDishCard).join("")}
+      </div>
     `).join("");
   }
 
   function renderDishCard(item) {
-    const qty = cart[item.id] || 0;
-    const photo = getDishPhotoUrl(item);
-    const fallback = fallbackPlateSVG(item.nameEn);
-    const controlHtml = qty > 0
-      ? `<div class="qty-box">
-           <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
-           <span class="qty-val">${qty}</span>
-           <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+    const entry = cart[item.id];
+    const qty = entry ? entry.qty : 0;
+    const portion = inferPortion(item);
+
+    const actionHtml = qty > 0
+      ? `<div class="qty-stepper" onclick="event.stopPropagation()">
+           <button onclick="quickAdjustCart('${item.id}', -1)">−</button>
+           <span>${qty}</span>
+           <button onclick="quickAdjustCart('${item.id}', 1)">+</button>
          </div>`
-      : `<button class="add-btn" onclick="changeQty('${item.id}', 1)">+ Add</button>`;
+      : `<button class="add-pill" onclick="event.stopPropagation();openDishSheet('${item.id}')">+ যোগ করুন</button>`;
 
     return `
-      <article class="dish-card">
-        <div class="dish-photo-wrap">
-          <img src="${photo}" alt="${item.nameEn}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
-        </div>
-        <div class="dish-info">
-          <div class="dish-top">
-            <div>
-              <div class="dish-name">${item.nameEn}</div>
-              ${item.nameBn ? `<div class="dish-bn">${item.nameBn}</div>` : ""}
-            </div>
-            <div class="dish-price">${item.price ? "৳" + item.price : "Call"}</div>
+      <article class="dish-card" onclick="openDishSheet('${item.id}')">
+        <div class="dish-left">
+          <div class="dish-badges">
+            <span class="mini-tag">${favorites.includes(item.id) ? "❤️ প্রিয়" : "Halal"}</span>
+            <span class="mini-tag portion">${portion}</span>
           </div>
+          <div class="dish-title">${item.nameEn}</div>
+          ${item.nameBn ? `<div class="dish-bn">${item.nameBn}</div>` : ""}
           ${item.desc ? `<div class="dish-desc">${item.desc}</div>` : ""}
-          <div class="dish-actions">
-            <span class="tag-pill">Halal • Fresh</span>
-            ${controlHtml}
+          <div class="dish-bottom">
+            <span class="dish-price">${fmtPrice(item.price)}</span>
+            ${actionHtml}
           </div>
         </div>
+        ${renderVisualHTML(item, "dish-visual")}
       </article>
     `;
   }
 
-  function changeQty(id, delta) {
-    const next = (cart[id] || 0) + delta;
-    if (next <= 0) delete cart[id];
-    else cart[id] = next;
-    updateCartBar();
-    renderMenuSections();
-    if (document.getElementById("cartModal").style.display === "flex") renderModalItems();
-  }
+  // ==================== SMART RELATED / DRINKS / SALAD / WATER ENGINE ====================
+  function buildSmartAddonsFor(item) {
+    const list = [];
+    const usedIds = new Set(item ? [item.id] : []);
+    const text = item ? `${item.nameEn} ${item.category}`.toLowerCase() : "";
 
-  function updateCartBar() {
-    let count = 0, total = 0;
-    for (const [id, qty] of Object.entries(cart)) {
-      const item = menuItems.find(i => i.id === id);
-      if (item) { count += qty; total += item.price * qty; }
+    // 1. Always include Water & Extra Salad first (User Request!)
+    EXTRA_ESSENTIALS.forEach(ext => {
+      if (ext.group === "water" || ext.group === "salad") {
+        list.push(ext);
+        usedIds.add(ext.id);
+      }
+    });
+
+    // 2. Pull Smart Live Menu Complementary Items from Google Sheet
+    const findSheetMatches = (regex, limit) => {
+      let count = 0;
+      for (const m of menuItems) {
+        if (usedIds.has(m.id)) continue;
+        const mt = `${m.nameEn} ${m.nameBn} ${m.category}`.toLowerCase();
+        if (regex.test(mt)) {
+          list.push({
+            id: m.id,
+            nameEn: m.nameEn,
+            nameBn: m.nameBn || m.nameEn,
+            price: m.price,
+            icon: getCategoryEmoji(m.category),
+            imageUrl: resolveOwnerPhotoObj(m.imageUrl).primary || (photoMode === "hybrid" ? getVerifiedAccuratePhoto(m) : ""),
+            backupUrl: resolveOwnerPhotoObj(m.imageUrl).primary ? resolveOwnerPhotoObj(m.imageUrl).backup : "",
+            fromSheet: true
+          });
+          usedIds.add(m.id);
+          count++;
+          if (count >= limit) break;
+        }
+      }
+    };
+
+    if (/(biryani|khichuri|platter|family|set|polao|kacchi)/.test(text)) {
+      findSheetMatches(/(lassi|লাচ্ছি|lemon|mint|drink|coffee|কফি)/, 2);
+      findSheetMatches(/(salad|সালাদ)/, 1);
+      findSheetMatches(/(naan|নান)/, 1);
+    } else if (/(burger|sandwich|pasta|chowmein|momo|fries|fast|snack)/.test(text)) {
+      findSheetMatches(/(coffee|কফি|shake|lassi|lemon|drink)/, 2);
+      findSheetMatches(/(fries|wedges|momo|nachos)/, 2);
+    } else if (/(bbq|tandoori|kalabuna|special|sizzling|curry)/.test(text)) {
+      findSheetMatches(/(naan|নান)/, 2);
+      findSheetMatches(/(lassi|drink|coffee|salad)/, 2);
+    } else {
+      findSheetMatches(/(lassi|coffee|drink|salad|fries)/, 3);
     }
-    const bar = document.getElementById("cartBar");
-    bar.style.display = count > 0 ? "flex" : "none";
-    document.getElementById("cartCount").innerText = `${count}টি আইটেম`;
-    document.getElementById("cartTotal").innerText = `৳${total}`;
+
+    // 3. Add Cold Soft Drink & Extra Sauce/Raita if still room
+    EXTRA_ESSENTIALS.forEach(ext => {
+      if (!usedIds.has(ext.id)) {
+        list.push(ext);
+        usedIds.add(ext.id);
+      }
+    });
+
+    return list.slice(0, 8);
   }
 
-  function openModal() {
-    renderModalItems();
-    document.getElementById("cartModal").style.display = "flex";
-  }
+  function renderAddonsRail(containerId, addons) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = addons.map(a => {
+      const inCart = cart[a.id]?.qty || 0;
+      const iconContent = a.imageUrl
+        ? `<img src="${a.imageUrl}" data-backup="${a.backupUrl || ""}" referrerpolicy="no-referrer" alt="${a.nameEn}" loading="lazy" onerror="handleAddonImgError(this, '${a.icon || "🍽️"}')" />`
+        : (a.icon || "🍽️");
 
-  function closeModal() {
-    document.getElementById("cartModal").style.display = "none";
-  }
-
-  function renderModalItems() {
-    const entries = Object.entries(cart);
-    if (!entries.length) { closeModal(); return; }
-    let total = 0;
-    document.getElementById("modalItems").innerHTML = entries.map(([id, qty]) => {
-      const item = menuItems.find(i => i.id === id);
-      if (!item) return "";
-      const sub = item.price * qty;
-      total += sub;
       return `
-        <div class="cart-row">
-          <div><strong>${item.nameEn}</strong><br><small style="color:#666">${item.nameBn} (৳${item.price} × ${qty})</small></div>
-          <div class="qty-box">
-            <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
-            <span class="qty-val">${qty}</span>
-            <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+        <div class="addon-card ${inCart > 0 ? 'added' : ''}">
+          <div class="addon-icon-box">${iconContent}</div>
+          <div class="addon-name">${a.nameBn || a.nameEn}</div>
+          <div class="addon-price">${fmtPrice(a.price)}</div>
+          <button class="addon-plus-btn" onclick="toggleAddonInCart('${a.id}', '${encodeURIComponent(a.nameEn)}', '${encodeURIComponent(a.nameBn || "")}', ${a.price})">
+            ${inCart > 0 ? "✓" + inCart : "+"}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function toggleAddonInCart(id, encEn, encBn, price) {
+    const nameEn = decodeURIComponent(encEn);
+    const nameBn = decodeURIComponent(encBn);
+    if (!cart[id]) {
+      cart[id] = { id, nameEn, nameBn, price: Number(price) || 0, qty: 1, notes: "" };
+      showToast(`${nameBn || nameEn} কার্টে যোগ হয়েছে`);
+    } else {
+      cart[id].qty += 1;
+      showToast(`${nameBn || nameEn} (${cart[id].qty}টি)`);
+    }
+    saveCart();
+    updateCartUI();
+    if (currentSheetItem) {
+      renderAddonsRail("sheetAddonsRail", buildSmartAddonsFor(currentSheetItem));
+    }
+    if (document.getElementById("cartSheetBg").classList.contains("open")) {
+      renderCartModal();
+    }
+  }
+
+  // ==================== DISH DETAIL BOTTOM SHEET ====================
+  function openDishSheet(id) {
+    const item = menuItems.find(i => i.id === id);
+    if (!item) return;
+    currentSheetItem = item;
+    sheetQty = cart[id]?.qty || 1;
+    sheetSelectedNotes = cart[id]?.notes ? cart[id].notes.split(", ").filter(Boolean) : [];
+
+    // Plate visual
+    const plateEl = document.getElementById("sheetPlate");
+    const ownerObj = resolveOwnerPhotoObj(item.imageUrl);
+    const verifiedPhoto = photoMode === "hybrid" ? getVerifiedAccuratePhoto(item) : "";
+    const imgUrl = ownerObj.primary || verifiedPhoto;
+    const backupUrl = ownerObj.primary ? ownerObj.backup : "";
+    const emb = getDishEmblem(item);
+    if (imgUrl) {
+      plateEl.style.background = "var(--surface-soft)";
+      plateEl.innerHTML = `<img src="${imgUrl}" data-backup="${backupUrl}" referrerpolicy="no-referrer" alt="${item.nameEn}" onerror="handleSheetPlateError(this, '${emb.icon}', '${emb.label}', '${emb.bg}', '${emb.fg}')" />`;
+    } else {
+      plateEl.style.background = emb.bg;
+      plateEl.style.color = emb.fg;
+      plateEl.innerHTML = `<div style="font-size:2.4rem;line-height:1;">${emb.icon}</div><div style="font-size:0.65rem;font-weight:900;margin-top:4px;">${emb.label}</div>`;
+    }
+
+    document.getElementById("sheetNameEn").textContent = item.nameEn;
+    document.getElementById("sheetNameBn").textContent = item.nameBn || item.category;
+    document.getElementById("sheetPrice").textContent = fmtPrice(item.price);
+    document.getElementById("sheetDesc").textContent = item.desc || "তাজা ও মানসম্মত উপকরণে তৈরি ঢালুয়া কিচেনের স্পেশাল খাবার।";
+    document.getElementById("sheetFavBtn").textContent = favorites.includes(item.id) ? "❤️" : "🤍";
+
+    document.getElementById("sheetMetaPills").innerHTML = `
+      <span class="meta-pill">👥 ${inferPortion(item)}</span>
+      <span class="meta-pill">⏱️ ১৫-২০ মিনিট</span>
+      <span class="meta-pill">✅ ১০০% হালাল</span>
+      <span class="meta-pill">🔥 গরম পরিবেশিত</span>
+    `;
+
+    // Sync note chips
+    document.querySelectorAll("#sheetNoteChips .note-chip").forEach(chip => {
+      const txt = chip.textContent.replace(/^[^\s]+\s/, "");
+      chip.classList.toggle("active", sheetSelectedNotes.some(n => chip.getAttribute("onclick").includes(n)));
+    });
+
+    // Populate Smart Add-ons (Water, Extra Salad, Drinks, Related)
+    renderAddonsRail("sheetAddonsRail", buildSmartAddonsFor(item));
+    updateSheetAddButton();
+
+    document.getElementById("dishSheetBg").classList.add("open");
+  }
+
+  function closeDishSheet() {
+    document.getElementById("dishSheetBg").classList.remove("open");
+    currentSheetItem = null;
+  }
+
+  function changeSheetQty(delta) {
+    sheetQty = Math.max(1, sheetQty + delta);
+    updateSheetAddButton();
+  }
+
+  function updateSheetAddButton() {
+    document.getElementById("sheetQtyVal").textContent = sheetQty;
+    const total = (currentSheetItem?.price || 0) * sheetQty;
+    document.getElementById("sheetAddBtn").textContent = total > 0
+      ? `কার্টে যোগ করুন • ${fmtPrice(total)}`
+      : `কার্টে যোগ করুন (${sheetQty}টি)`;
+  }
+
+  function toggleDishNote(btn, noteText) {
+    const idx = sheetSelectedNotes.indexOf(noteText);
+    if (idx > -1) { sheetSelectedNotes.splice(idx, 1); btn.classList.remove("active"); }
+    else { sheetSelectedNotes.push(noteText); btn.classList.add("active"); }
+  }
+
+  function toggleSheetFav() {
+    if (!currentSheetItem) return;
+    const id = currentSheetItem.id;
+    if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+    else favorites.push(id);
+    localStorage.setItem("dk_favs_v2", JSON.stringify(favorites));
+    document.getElementById("sheetFavBtn").textContent = favorites.includes(id) ? "❤️" : "🤍";
+    renderMenu();
+    showToast(favorites.includes(id) ? "পছন্দের তালিকায় যুক্ত হয়েছে" : "পছন্দের তালিকা থেকে সরানো হয়েছে");
+  }
+
+  function confirmAddFromSheet() {
+    if (!currentSheetItem) return;
+    cart[currentSheetItem.id] = {
+      id: currentSheetItem.id,
+      nameEn: currentSheetItem.nameEn,
+      nameBn: currentSheetItem.nameBn,
+      price: currentSheetItem.price,
+      qty: sheetQty,
+      notes: sheetSelectedNotes.join(", ")
+    };
+    saveCart();
+    updateCartUI();
+    renderMenu();
+    showToast(`✓ ${currentSheetItem.nameEn} কার্টে যোগ হয়েছে`);
+    closeDishSheet();
+  }
+
+  // ==================== CART MANAGEMENT & WHATSAPP CHECKOUT ====================
+  function quickAdjustCart(id, delta) {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    saveCart();
+    updateCartUI();
+    renderMenu();
+    if (document.getElementById("cartSheetBg").classList.contains("open")) renderCartModal();
+  }
+
+  function saveCart() {
+    localStorage.setItem("dk_cart_v2", JSON.stringify(cart));
+  }
+
+  function clearCart() {
+    cart = {};
+    saveCart();
+    updateCartUI();
+    renderMenu();
+    renderCartModal();
+    showToast("কার্ট খালি করা হয়েছে");
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+    const badge = document.getElementById("dockCartBadge");
+    badge.textContent = totalCount;
+    badge.style.display = totalCount > 0 ? "flex" : "none";
+  }
+
+  function openCartModal() {
+    renderCartModal();
+    document.getElementById("cartSheetBg").classList.add("open");
+  }
+
+  function closeCartModal() {
+    document.getElementById("cartSheetBg").classList.remove("open");
+  }
+
+  function renderCartModal() {
+    const items = Object.values(cart);
+    const listEl = document.getElementById("cartItemsList");
+    const checkoutEl = document.getElementById("cartCheckoutArea");
+    const upsellWrap = document.getElementById("cartUpsellWrap");
+
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-box">আপনার কার্ট এখনো খালি। মেনু থেকে পছন্দের খাবার যোগ করুন।</div>`;
+      checkoutEl.style.display = "none";
+      upsellWrap.style.display = "none";
+      return;
+    }
+
+    let subtotal = 0;
+    listEl.innerHTML = items.map(i => {
+      const lineTotal = (i.price || 0) * i.qty;
+      subtotal += lineTotal;
+      return `
+        <div class="cart-item-row">
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;font-size:0.9rem;">${i.nameEn}</div>
+            <div style="font-size:0.76rem;color:var(--muted);">${i.nameBn || ""} ${i.notes ? "• (" + i.notes + ")" : ""}</div>
+            <div style="font-size:0.8rem;font-weight:800;color:var(--primary);margin-top:2px;">${fmtPrice(i.price)} × ${i.qty} = ${fmtPrice(lineTotal)}</div>
+          </div>
+          <div class="qty-stepper">
+            <button onclick="quickAdjustCart('${i.id}', -1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="quickAdjustCart('${i.id}', 1)">+</button>
           </div>
         </div>
       `;
-    }).join("") + `<div style="text-align:right;font-weight:800;margin-top:10px;font-size:1rem;">মোট বিল: ৳${total}</div>`;
+    }).join("");
+
+    // Show quick extras (Water / Salad / Cold Drinks) inside Cart too!
+    upsellWrap.style.display = "block";
+    renderAddonsRail("cartUpsellRail", buildSmartAddonsFor(null));
+
+    const totalQty = items.reduce((s, i) => s + i.qty, 0);
+    document.getElementById("cartSummaryBox").innerHTML = `
+      <div class="cart-summary-line"><span>মোট আইটেম</span><strong>${totalQty}টি</strong></div>
+      <div class="cart-summary-line"><span>সার্ভিস চার্জ</span><strong>ফ্রি</strong></div>
+      <div class="cart-summary-line total"><span>সর্বমোট বিল</span><span>${fmtPrice(subtotal)}</span></div>
+    `;
+    checkoutEl.style.display = "block";
   }
 
   function sendWhatsAppOrder() {
-    const type = document.getElementById("orderType").value;
-    const note = document.getElementById("custNote").value.trim();
+    const items = Object.values(cart);
+    if (!items.length) return;
+    const mode = document.getElementById("orderMode").value;
+    const cname = document.getElementById("customerName").value.trim();
+    const note = document.getElementById("orderNoteInput").value.trim();
+
     let msg = `আসসালামু আলাইকুম! *Dhalua Kitchen* থেকে নতুন অর্ডার:\n\n`;
     let total = 0;
-    for (const [id, qty] of Object.entries(cart)) {
-      const item = menuItems.find(i => i.id === id);
-      if (item) {
-        const sub = item.price * qty;
-        msg += `• ${item.nameEn} (${item.nameBn}) × ${qty} = ৳${sub}\n`;
-        total += sub;
-      }
-    }
-    msg += `\n*মোট বিল:* ৳${total}\n*অর্ডার ধরন:* ${type}`;
+    items.forEach((i, idx) => {
+      const sub = (i.price || 0) * i.qty;
+      total += sub;
+      msg += `${idx + 1}. ${i.nameEn}${i.nameBn ? " (" + i.nameBn + ")" : ""} × ${i.qty} = ${fmtPrice(sub)}`;
+      if (i.notes) msg += ` [${i.notes}]`;
+      msg += `\n`;
+    });
+    msg += `\n*সর্বমোট বিল:* ${fmtPrice(total)}`;
+    msg += `\n*অর্ডার ধরন:* ${mode}`;
+    if (cname) msg += `\n*নাম:* ${cname}`;
     if (note) msg += `\n*টেবিল/ঠিকানা:* ${note}`;
+
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  document.getElementById("search").addEventListener("input", renderMenuSections);
+  // ==================== HALL BOOKING, TABS, REVIEWS & FILTER MODAL ====================
+  function sendHallBooking() {
+    const ev = document.getElementById("hallEventType").value;
+    const guests = document.getElementById("hallGuests").value || "আলোচনা সাপেক্ষে";
+    const dt = document.getElementById("hallDate").value || "এখনো চূড়ান্ত হয়নি";
+    const msg = `আসসালামু আলাইকুম! আমি *Dhalua Kitchen ৩,৫০০ স্কয়ার ফিট কনভেনশন হল* বুকিং সম্পর্কে জানতে চাই।\n\n• অনুষ্ঠান: ${ev}\n• অতিথি সংখ্যা: ${guests} জন\n• সম্ভাব্য তারিখ: ${dt}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabId));
+    document.querySelectorAll(".dock-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openFilterModal() {
+    updateFilterUI();
+    document.getElementById("filterSheetBg").classList.add("open");
+  }
+
+  function closeFilterModal() {
+    document.getElementById("filterSheetBg").classList.remove("open");
+  }
+
+  function copyAndReview(btn) {
+    const text = btn.parentElement.querySelector("span").innerText.replace(/^"|"$/g, "");
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    btn.textContent = "কপি হয়েছে! খুলছে...";
+    setTimeout(() => {
+      window.open(GOOGLE_REVIEW_URL, "_blank");
+      btn.textContent = "কপি করে রিভিউ দিন →";
+    }, 450);
+  }
+
+  // Init
+  document.getElementById("searchInput").addEventListener("input", renderMenu);
+  applyTheme(localStorage.getItem("dk_theme") || "emerald");
+  updateFilterUI();
   updateOpenStatus();
+  updateCartUI();
   loadMenu();
 </script>
 </body>
