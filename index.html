@@ -448,6 +448,16 @@
       border: 1px solid rgba(255,255,255,0.58);
     }
 
+  
+    .dk-live-offer-bar {
+      max-width: 1120px; margin: 10px auto 0; padding: 11px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(248,193,58,0.24));
+      border: 1px solid rgba(248,193,58,0.52); backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+    }
+    .dk-live-offer-bar.show { display: flex; }
+
   </style>
 </head>
 <body>
@@ -475,7 +485,14 @@
         <a class="icon-pill-btn" href="tel:+8801339537338">📞 <span class="call-lbl" id="hdrCallLbl">কল</span></a>
       </div>
     </div>
-  </header>
+    </header>
+  <div id="dkLiveOfferBar" class="dk-live-offer-bar">
+    <div>
+      <span style="font-size:0.72rem;font-weight:900;background:#10b981;color:#fff;padding:2px 8px;border-radius:999px;margin-right:6px;">🔥 LIVE OFFER</span>
+      <strong id="dkLiveOfferText" style="font-size:0.90rem;"></strong>
+    </div>
+    <a href="./vip/" style="padding:6px 14px;border-radius:999px;background:#f8c13a;color:#111;font-weight:900;font-size:0.78rem;text-decoration:none;">🎁 VIP কুপন নিন</a>
+  </div>
 
   <main class="app-shell">
     <!-- TAB 1: MENU & HOME -->
@@ -2321,6 +2338,27 @@
   loadOffers();
   loadMenu();
   loadReviews();
+
+  // Sync Live Offers from Admin/Manager Dashboard (v4)
+  (async function loadLiveCrmOfferBanner() {
+    try {
+      const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_public_config" })
+      });
+      const d = await res.json();
+      if (!d.ok || !d.liveOffers) return;
+      const show = d.liveOffers.filter(o => o.showOn === "ALL" || o.showOn === "WEBSITE_BANNER");
+      if (show.length > 0) {
+        const top = show[0];
+        let txt = `${top.title} — ${top.discountText}`;
+        if (top.promoCode) txt += ` (কোড: ${top.promoCode})`;
+        document.getElementById("dkLiveOfferText").textContent = txt;
+        document.getElementById("dkLiveOfferBar").classList.add("show");
+      }
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>
