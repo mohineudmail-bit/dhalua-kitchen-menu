@@ -1,7 +1,9 @@
-const CACHE_NAME = "dhalua-kitchen-pwa-v5";
+const CACHE_NAME = "dhalua-kitchen-pwa-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./vip.html",
+  "./review/",
   "./manifest.json"
 ];
 

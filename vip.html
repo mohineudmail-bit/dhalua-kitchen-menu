@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VIP কুপন ও লয়্যালটি ক্লাব | Dhalua Kitchen - ঢালুয়া কিচেন</title>
+  <meta name="description" content="Dhalua Kitchen VIP Club — কোনো শর্ত ছাড়াই যুক্ত হয়ে নিন ১৪ দিন মেয়াদী ফ্রি VIP কুপন, জন্মদিনের গিফট ও রেফারেল বোনাস।" />
+  <meta name="theme-color" content="#0f3d2e" id="metaThemeColor" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* =====================================================================
+       LIQUID GLASS INTERFACE — Specular Frosted Glassmorphism
+       ===================================================================== */
+    :root, [data-theme="emerald"] {
+      --bg-grad:
+        radial-gradient(circle at 12% 10%, rgba(248, 193, 58, 0.30), transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.34), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(155deg, #0b261e 0%, #123e30 52%, #192635 100%);
+      --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.07) 100%);
+      --glass-soft: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-highlight: rgba(255, 255, 255, 0.52);
+      --accent: #f8c13a;
+      --accent-2: #10b981;
+      --ink: #f5fbf8;
+      --muted: rgba(232, 244, 239, 0.78);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="midnight"] {
+      --bg-grad:
+        radial-gradient(circle at 15% 12%, rgba(245, 185, 33, 0.24), transparent 38%),
+        radial-gradient(circle at 85% 78%, rgba(99, 102, 241, 0.22), transparent 42%),
+        linear-gradient(155deg, #0b0d14 0%, #161b26 52%, #0e1017 100%);
+      --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%);
+      --glass-soft: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.38);
+      --accent: #f5b921;
+      --accent-2: #f59e0b;
+      --ink: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.72);
+    }
+    [data-theme="saffron"] {
+      --bg-grad:
+        radial-gradient(circle at 14% 12%, rgba(251, 191, 36, 0.32), transparent 40%),
+        radial-gradient(circle at 88% 24%, rgba(234, 88, 12, 0.34), transparent 42%),
+        linear-gradient(155deg, #27130c 0%, #4b1f10 52%, #1d1822 100%);
+      --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.07) 100%);
+      --glass-soft: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.34);
+      --glass-highlight: rgba(255, 255, 255, 0.50);
+      --accent: #fbbf24;
+      --accent-2: #fb923c;
+      --ink: #fffaf5;
+      --muted: rgba(255, 237, 224, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg-grad); background-attachment: fixed; color: var(--ink);
+      min-height: 100vh; padding-bottom: 42px; line-height: 1.5;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    /* Liquid Glass Surface Mixin */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .glass-pill {
+      text-decoration: none; color: var(--ink); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.79rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22), inset 0 1px 0 var(--glass-highlight);
+    }
+    .v-wave {
+      width: 9px; height: 9px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+
+    .hero {
+      border-radius: 30px; padding: 24px 18px; text-align: center; margin-bottom: 14px; position: relative; overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.6px; margin-bottom: 10px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.34);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .hero h1 { font-size: 1.48rem; font-weight: 900; color: var(--accent); line-height: 1.25; margin-bottom: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.28); }
+    .hero p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Segmented Liquid Glass Tabs */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted); padding: 10px 12px;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255,255,255,0.32), rgba(255,255,255,0.14));
+      border-color: rgba(255,255,255,0.48); color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .card { border-radius: 28px; padding: 20px 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; align-items: center; font-size: 0.81rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .field label small { font-weight: 600; color: var(--muted); font-size: 0.71rem; }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap input, .input-wrap select {
+      width: 100%; padding: 13px 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.30);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #ffffff; font-size: 0.92rem; outline: none; transition: all 0.2s;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.18), inset 0 -1px 0 rgba(255,255,255,0.25);
+    }
+    .input-wrap input::placeholder { color: rgba(255,255,255,0.58); }
+    .input-wrap select option { background: #142822; color: #fff; }
+    .input-wrap input:focus, .input-wrap select:focus {
+      border-color: var(--accent); background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 0 3px rgba(248, 193, 58, 0.22), inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    /* Circular Glass Mic Button (inspired by reference image) */
+    .mic-btn {
+      position: absolute; right: 6px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.42);
+      background: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
+      color: #fff; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .or-banner {
+      text-align: center; font-size: 0.74rem; font-weight: 800; color: var(--accent);
+      background: rgba(248, 193, 58, 0.14); border: 1px solid rgba(248, 193, 58, 0.34);
+      padding: 7px 12px; border-radius: 999px; margin-bottom: 13px;
+    }
+
+    .primary-btn {
+      width: 100%; border: 1px solid rgba(255,255,255,0.55); border-radius: 999px; padding: 14px 18px;
+      background: linear-gradient(135deg, #f8c13a 0%, #f59e0b 100%); color: #161d18;
+      font-size: 0.96rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.34), inset 0 1.5px 0 rgba(255,255,255,0.72);
+      transition: transform 0.15s;
+    }
+    .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .secondary-btn {
+      width: 100%; border: 1px solid var(--glass-border); border-radius: 999px; padding: 12px 16px;
+      background: var(--glass-bg); color: var(--ink); font-size: 0.85rem; font-weight: 800; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.18), inset 0 1px 0 var(--glass-highlight);
+    }
+    .wa-btn {
+      background: linear-gradient(135deg, #25d366, #16a34a); color: #052210; border-color: rgba(255,255,255,0.5);
+    }
+
+    .coupon-box {
+      border: 1.5px dashed rgba(248, 193, 58, 0.68); background: rgba(255,255,255,0.12);
+      border-radius: 24px; padding: 20px 16px; text-align: center; margin: 10px 0 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .coupon-code { font-size: 2.1rem; font-weight: 900; color: var(--accent); letter-spacing: 3px; margin: 6px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .coupon-qr { width: 168px; height: 168px; border-radius: 18px; background: #fff; padding: 9px; margin: 10px auto; display: block; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+    .coupon-exp { display: inline-block; background: rgba(248, 193, 58, 0.22); border: 1px solid rgba(248, 193, 58, 0.5); color: #fde68a; padding: 5px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-top: 6px; }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .stamps-row { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0; }
+    .stamp {
+      flex: 1; aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900;
+      background: rgba(255,255,255,0.08);
+    }
+    .stamp.filled {
+      border: 1.5px solid #fde68a; background: linear-gradient(135deg, #f8c13a, #f59e0b); color: #161d18;
+      box-shadow: 0 6px 14px rgba(248, 193, 58, 0.35);
+    }
+
+    .err-msg { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.55); color: #fecaca; padding: 10px 14px; border-radius: 16px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; display: none; }
+    .err-msg.show { display: block; }
+    .ok-pill { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.5); color: #a7f3d0; padding: 9px 14px; border-radius: 16px; font-size: 0.8rem; font-weight: 800; margin-bottom: 12px; }
+
+    /* Separate Unconditional Optional Google Review Footer Card (100% Policy Safe) */
+    .review-opt-card {
+      margin-top: 14px; border-radius: 24px; padding: 16px; text-align: center;
+    }
+    .review-opt-card p { font-size: 0.79rem; color: var(--muted); margin: 4px 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <a class="glass-pill" href="./index.html">← মেনু</a>
+      <div class="glass-pill"><span class="v-wave"></span> ভয়েস গাইড চালু</div>
+    </div>
+
+    <header class="hero glass">
+      <div class="hero-tag">✨ DHALUA KITCHEN VIP CLUB</div>
+      <h1 id="offerHeadline">ফ্রি VIP কুপন জিতে নিন!</h1>
+      <p id="offerSubline">কোনো শর্ত ছাড়াই মাত্র ২০ সেকেন্ডে যুক্ত হয়ে পান ১৪ দিন মেয়াদী VIP কুপন ও জন্মদিনের সারপ্রাইজ।</p>
+    </header>
+
+    <div class="tabs glass">
+      <button class="tab-btn active" id="tabJoinBtn" onclick="switchVipTab('join')">🎁 নতুন VIP কুপন</button>
+      <button class="tab-btn" id="tabCardBtn" onclick="switchVipTab('card')">💳 আমার VIP কার্ড</button>
+    </div>
+
+    <!-- TAB 1: VIP SIGNUP -->
+    <section id="joinSection" class="card glass">
+      <div id="signupFormWrap">
+        <div class="err-msg" id="formErr"></div>
+
+        <div class="field">
+          <label for="inpName">আপনার নাম * <small>ঘরে ট্যাপ করুন</small></label>
+          <div class="input-wrap">
+            <input type="text" id="inpName" placeholder="যেমন: রাকিব হাসান" autocomplete="name" style="padding-right:52px;" />
+            <button type="button" class="mic-btn" id="micNameBtn" onclick="startVoiceDictation('inpName')" title="মুখে বলুন">🎤</button>
+          </div>
+        </div>
+
+        <div class="or-banner">📱 মোবাইল নম্বর অথবা 📧 ইমেইল — যেকোনো একটি দিলেই হবে</div>
+
+        <div class="field">
+          <label for="inpPhone">মোবাইল নম্বর (WhatsApp) <small>অফার ও কুপনের জন্য</small></label>
+          <div class="input-wrap">
+            <input type="tel" id="inpPhone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpEmail">ইমেইল ঠিকানা <small>ইমেইলে অটো কুপন যাবে</small></label>
+          <div class="input-wrap">
+            <input type="email" id="inpEmail" placeholder="example@gmail.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpBirthday">জন্মতারিখ <small>ঐচ্ছিক • জন্মদিনে ফ্রি গিফট</small></label>
+          <div class="input-wrap">
+            <input type="date" id="inpBirthday" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpEventLead">আগামী ৬ মাসে কোনো অনুষ্ঠান? <small>৩,৫০০ স্কয়ার ফিট এসি হল</small></label>
+          <div class="input-wrap">
+            <select id="inpEventLead">
+              <option value="">এখনো কোনো পরিকল্পনা নেই</option>
+              <option value="বিয়ে / বৌভাত">💍 বিয়ে / বৌভাত</option>
+              <option value="জন্মদিন / পার্টি">🎂 জন্মদিন / অ্যানিভার্সারি পার্টি</option>
+              <option value="আকিকা / পারিবারিক আয়োজন">👨‍👩‍👧‍👦 আকিকা / পারিবারিক আয়োজন</option>
+              <option value="কর্পোরেট মিটিং / পুনর্মিলনী">💼 কর্পোরেট মিটিং / পুনর্মিলনী</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpRef">বন্ধুর রেফারেল কোড <small>থাকলে দিন (ঐচ্ছিক)</small></label>
+          <div class="input-wrap">
+            <input type="text" id="inpRef" placeholder="যেমন: REF-4821" style="text-transform:uppercase;" />
+          </div>
+        </div>
+
+        <button class="primary-btn" id="submitBtn" onclick="submitVipForm()">🎁 আমার VIP কুপন নিন</button>
+      </div>
+
+      <!-- INSTANT COUPON CARD RESULT -->
+      <div id="couponResultWrap" class="hidden">
+        <div class="ok-pill" id="resStatusBanner">✅ অভিনন্দন! আপনার কুপন তৈরি হয়ে গেছে।</div>
+        <div class="coupon-box">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--muted);letter-spacing:1.2px;">DHALUA KITCHEN VIP COUPON</div>
+          <div class="coupon-code" id="resCode">DK-0000</div>
+          <div style="font-size:0.86rem;font-weight:800;margin-bottom:4px;" id="resOffer"></div>
+          <img class="coupon-qr" id="resQrImg" src="" alt="Coupon QR" />
+          <div style="font-size:0.77rem;color:var(--muted);">রেস্টুরেন্টে বিল করার সময় এই কোড বা QR কাউন্টারে দেখান</div>
+          <div class="coupon-exp" id="resExpiry">মেয়াদ: ১৪ দিন</div>
+        </div>
+
+        <div class="btn-stack">
+          <button class="primary-btn" onclick="downloadCouponPNG()">📥 কুপন কার্ড গ্যালারিতে সেভ করুন (PNG)</button>
+          <a class="secondary-btn wa-btn" id="shareRefWaBtn" href="#" target="_blank" rel="noopener">🤝 বন্ধুকে শেয়ার করুন ও বোনাস জিতুন</a>
+          <a class="secondary-btn" href="./index.html">🍽️ ডিজিটাল মেনু দেখুন</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY VIP CARD -->
+    <section id="cardSection" class="card glass hidden">
+      <div class="err-msg" id="cardErr"></div>
+      <div class="field">
+        <label for="chkQuery">আপনার মোবাইল নম্বর অথবা ইমেইল দিন</label>
+        <div class="input-wrap">
+          <input type="text" id="chkQuery" placeholder="01XXXXXXXXX অথবা email@gmail.com" />
+        </div>
+      </div>
+      <button class="primary-btn" id="chkBtn" onclick="checkMyVipCard()">🔍 আমার VIP স্ট্যাটাস দেখুন</button>
+      <div id="myCardResult" class="hidden" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- SEPARATE UNCONDITIONAL OPTIONAL GOOGLE MAPS REVIEW CARD -->
+    <section class="review-opt-card glass">
+      <div style="font-size:0.94rem;font-weight:900;color:var(--accent);">⭐ আমাদের খাবার ও পরিবেশ কেমন লাগলো?</div>
+      <p>সম্পূর্ণ ঐচ্ছিক — Google Maps-এ আপনার অভিজ্ঞতা ও খাবারের ছবি শেয়ার করতে পারেন।</p>
+      <a class="secondary-btn" href="./review/" target="_blank" rel="noopener">⭐ Google Maps-এ রিভিউ ও ছবি দিন</a>
+    </section>
+  </div>
+
+<script>
+  // ============================================================================
+  // [সেটআপ] ধাপ ১-এ পাওয়া আপনার নতুন ইমেইলের Apps Script Web App URL এখানে বসান:
+  // ============================================================================
+  const CRM_API_URL = "https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec";
+
+  (function initTheme() {
+    const saved = localStorage.getItem("dk_theme") || "emerald";
+    document.documentElement.setAttribute("data-theme", saved);
+    const mc = { emerald: "#0f3d2e", midnight: "#0b0d14", saffron: "#27130c" };
+    document.getElementById("metaThemeColor").setAttribute("content", mc[saved] || "#0f3d2e");
+  })();
+
+  (function checkRefParam() {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) document.getElementById("inpRef").value = ref.trim().toUpperCase();
+  })();
+
+  // ==================== AUTO-ON BANGLA VOICE GUIDE (NO TOGGLE) ====================
+  const VOICE_PROMPTS = {
+    name: { file: "audio/name.mp3", text: "এখানে আপনার নাম লিখুন" },
+    phone: { file: "audio/contact.mp3", text: "এখানে আপনার মোবাইল নম্বর দিন" },
+    email: { file: "audio/email.mp3", text: "এখানে আপনার ইমেইল দিন, ইমেইলে সাথে সাথে কুপন চলে যাবে" },
+    birthday: { file: "audio/birthday.mp3", text: "আপনার জন্মতারিখ বেছে নিন, জন্মদিনে স্পেশাল গিফট পাবেন" },
+    event: { file: "audio/event.mp3", text: "সামনে কোনো বিয়ে বা জন্মদিনের অনুষ্ঠান থাকলে সিলেক্ট করতে পারেন" },
+    ref: { file: "audio/ref.mp3", text: "বন্ধুর দেওয়া রেফারেল কোড থাকলে এখানে লিখুন" },
+    success: { file: "audio/success.mp3", text: "অভিনন্দন! আপনার ঢালুয়া কিচেন ভিআইপি কুপন তৈরি হয়ে গেছে" },
+    check: { file: "audio/check.mp3", text: "আপনার ভিআইপি কার্ড দেখতে মোবাইল নম্বর অথবা ইমেইল লিখুন" }
+  };
+
+  let activeAudio = null, lastSpokenKey = "", lastSpokenAt = 0;
+
+  function speakGuide(key, force) {
+    const item = VOICE_PROMPTS[key];
+    if (!item) return;
+    const now = Date.now();
+    if (!force && lastSpokenKey === key && (now - lastSpokenAt) < 4000) return;
+    lastSpokenKey = key; lastSpokenAt = now;
+
+    try {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+
+    const audio = new Audio(item.file);
+    activeAudio = audio;
+    audio.onerror = () => speakTTS(item.text);
+    const p = audio.play();
+    if (p && typeof p.catch === "function") p.catch(() => speakTTS(item.text));
+  }
+
+  function speakTTS(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "bn-BD"; u.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const bnVoice = voices.find(v => /bn|bengali|bangla/i.test(v.lang || v.name));
+      if (bnVoice) u.voice = bnVoice;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  [
+    ["inpName", "name"], ["inpPhone", "phone"], ["inpEmail", "email"],
+    ["inpBirthday", "birthday"], ["inpEventLead", "event"], ["inpRef", "ref"], ["chkQuery", "check"]
+  ].forEach(([id, vKey]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("focus", () => speakGuide(vKey, false));
+      el.addEventListener("click", () => speakGuide(vKey, false));
+    }
+  });
+
+  function startVoiceDictation(targetId) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { speakTTS("দুঃখিত, এই ব্রাউজারে মুখে বলার সুবিধা নেই, অনুগ্রহ করে টাইপ করুন"); return; }
+    const rec = new SR();
+    rec.lang = "bn-BD"; rec.interimResults = false;
+    const btn = document.getElementById("micNameBtn");
+    btn.textContent = "🔴";
+    rec.onresult = (ev) => { document.getElementById(targetId).value = ev.results[0][0].transcript; btn.textContent = "🎤"; };
+    rec.onerror = () => { btn.textContent = "🎤"; };
+    rec.onend = () => { btn.textContent = "🎤"; };
+    rec.start();
+  }
+
+  async function apiPost(payload) {
+    if (!CRM_API_URL || CRM_API_URL.includes("PASTE_YOUR_APPS_SCRIPT")) {
+      throw new Error("অ্যাডমিন এখনো Apps Script URL বসাননি (vip.html-এ CRM_API_URL আপডেট করুন)।");
+    }
+    const res = await fetch(CRM_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "সার্ভার এরর, আবার চেষ্টা করুন।");
+    return data;
+  }
+
+  (async function loadPublicConfig() {
+    try {
+      const cfg = await apiPost({ action: "get_public_config" });
+      if (cfg.welcomeOfferBn) document.getElementById("offerHeadline").textContent = cfg.welcomeOfferBn;
+    } catch (e) {}
+  })();
+
+  function switchVipTab(tab) {
+    document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+    document.getElementById("tabCardBtn").classList.toggle("active", tab === "card");
+    document.getElementById("joinSection").classList.toggle("hidden", tab !== "join");
+    document.getElementById("cardSection").classList.toggle("hidden", tab !== "card");
+  }
+
+  let latestResult = null;
+
+  async function submitVipForm() {
+    const errEl = document.getElementById("formErr");
+    errEl.classList.remove("show");
+    const name = document.getElementById("inpName").value.trim();
+    const phone = document.getElementById("inpPhone").value.trim();
+    const email = document.getElementById("inpEmail").value.trim();
+    const birthday = document.getElementById("inpBirthday").value.trim();
+    const eventLead = document.getElementById("inpEventLead").value;
+    const referralCode = document.getElementById("inpRef").value.trim().toUpperCase();
+
+    if (!name) { errEl.textContent = "অনুগ্রহ করে আপনার নাম লিখুন।"; errEl.classList.add("show"); speakGuide("name", true); return; }
+    if (!phone && !email) { errEl.textContent = "মোবাইল নম্বর অথবা ইমেইল — যেকোনো একটি অবশ্যই দিন।"; errEl.classList.add("show"); speakGuide("phone", true); return; }
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "⏳ কুপন তৈরি হচ্ছে...";
+    try {
+      const data = await apiPost({ action: "customer_signup", name, phone, email, birthday, eventLead, referralCode });
+      latestResult = data;
+      showCouponResult(data);
+      speakGuide("success", true);
+    } catch (err) {
+      errEl.textContent = err.message; errEl.classList.add("show");
+    } finally {
+      btn.disabled = false; btn.textContent = "🎁 আমার VIP কুপন নিন";
+    }
+  }
+
+  function showCouponResult(data) {
+    document.getElementById("signupFormWrap").classList.add("hidden");
+    document.getElementById("couponResultWrap").classList.remove("hidden");
+
+    document.getElementById("resStatusBanner").textContent = data.duplicate
+      ? "ℹ️ আপনার নামে আগে থেকেই একটি সক্রিয় কুপন রয়েছে!"
+      : (data.emailSent ? "✅ অভিনন্দন! কুপন তৈরি হয়েছে এবং আপনার ইমেইলে পাঠানো হয়েছে।" : "✅ অভিনন্দন! নিচের কুপনটি গ্যালারিতে সেভ করে রাখুন।");
+
+    document.getElementById("resCode").textContent = data.coupon.code;
+    document.getElementById("resOffer").textContent = data.coupon.offer;
+    document.getElementById("resExpiry").textContent = "মেয়াদ শেষ: " + data.coupon.expiresAt;
+    document.getElementById("resQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(data.coupon.code)}`;
+
+    const refUrl = `${location.origin}${location.pathname}?ref=${encodeURIComponent(data.customer.referralCode)}`;
+    const waText = `আমি Dhalua Kitchen (ঢালুয়া কিচেন)-এ ফ্রি VIP কুপন পেলাম! 🎁\nতুমিও এই লিংকে গিয়ে ফ্রি অফার নাও (রেফারেল কোড: ${data.customer.referralCode}):\n${refUrl}`;
+    document.getElementById("shareRefWaBtn").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+  }
+
+  function downloadCouponPNG() {
+    if (!latestResult) return;
+    const c = document.createElement("canvas");
+    c.width = 900; c.height = 540;
+    const ctx = c.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 900, 540);
+    grad.addColorStop(0, "#0b261e"); grad.addColorStop(1, "#176d4f");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 540);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.roundRect(36, 36, 828, 468, 30); ctx.fill();
+    ctx.strokeStyle = "#135d43"; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
+    ctx.beginPath(); ctx.roundRect(54, 54, 792, 432, 22); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = "#135d43"; ctx.font = "bold 34px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("DHALUA KITCHEN • ঢালুয়া কিচেন", 450, 118);
+    ctx.fillStyle = "#5d6e67"; ctx.font = "600 20px system-ui, sans-serif";
+    ctx.fillText("Dhalua Bypass, Nangalkot, Cumilla • 01339-537338", 450, 152);
+
+    ctx.fillStyle = "#eef5f1";
+    ctx.beginPath(); ctx.roundRect(190, 182, 520, 112, 20); ctx.fill();
+    ctx.fillStyle = "#135d43"; ctx.font = "900 58px system-ui, sans-serif";
+    ctx.fillText(latestResult.coupon.code, 450, 256);
+
+    ctx.fillStyle = "#18221e"; ctx.font = "bold 24px system-ui, sans-serif";
+    ctx.fillText(latestResult.coupon.offer.slice(0, 52), 450, 344);
+    ctx.fillStyle = "#b45309"; ctx.font = "bold 22px system-ui, sans-serif";
+    ctx.fillText(`মেয়াদ শেষ (Valid Until): ${latestResult.coupon.expiresAt}`, 450, 392);
+    ctx.fillStyle = "#5d6e67"; ctx.font = "600 19px system-ui, sans-serif";
+    ctx.fillText(`কাস্টমার: ${latestResult.customer.name}  |  রেফারেল: ${latestResult.customer.referralCode}`, 450, 444);
+
+    const a = document.createElement("a");
+    a.download = `DhaluaKitchen-VIP-${latestResult.coupon.code}.png`;
+    a.href = c.toDataURL("image/png");
+    a.click();
+  }
+
+  async function checkMyVipCard() {
+    const errEl = document.getElementById("cardErr");
+    errEl.classList.remove("show");
+    const q = document.getElementById("chkQuery").value.trim();
+    if (!q) { errEl.textContent = "মোবাইল নম্বর অথবা ইমেইল লিখুন।"; errEl.classList.add("show"); return; }
+
+    const btn = document.getElementById("chkBtn");
+    btn.disabled = true; btn.textContent = "⏳ খোঁজা হচ্ছে...";
+    try {
+      const data = await apiPost({ action: "check_vip_card", query: q });
+      const cust = data.customer, target = data.vipTarget || 5;
+      let stamps = "";
+      for (let i = 1; i <= target; i++) stamps += `<div class="stamp ${i <= cust.visits ? 'filled' : ''}">${i <= cust.visits ? '★' : i}</div>`;
+
+      const couponsHtml = data.activeCoupons.length
+        ? data.activeCoupons.map(cp => `
+            <div class="coupon-box" style="margin:10px 0;padding:14px;">
+              <div style="font-size:0.72rem;font-weight:800;color:var(--muted);">${cp.type}</div>
+              <div class="coupon-code" style="font-size:1.55rem;">${cp.code}</div>
+              <div style="font-size:0.84rem;font-weight:700;">${cp.offer}</div>
+              <div class="coupon-exp">মেয়াদ: ${cp.expiresAt}</div>
+            </div>`).join("")
+        : `<p style="font-size:0.84rem;color:var(--muted);text-align:center;padding:10px 0;">এই মুহূর্তে কোনো সক্রিয় কুপন নেই।</p>`;
+
+      const refUrl = `${location.origin}${location.pathname}?ref=${encodeURIComponent(cust.referralCode)}`;
+      const waText = `Dhalua Kitchen-এ আমার রেফারেল কোড (${cust.referralCode}) দিয়ে ফ্রি VIP কুপন নাও: ${refUrl}`;
+
+      const box = document.getElementById("myCardResult");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="background:rgba(255,255,255,0.10);border-radius:20px;padding:15px;border:1px solid rgba(255,255,255,0.28);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:1.05rem;font-weight:900;">${cust.name}</div>
+              <div style="font-size:0.76rem;color:var(--muted);">রেফারেল কোড: <strong>${cust.referralCode}</strong></div>
+            </div>
+            <span style="background:var(--accent);color:#161d18;padding:4px 11px;border-radius:999px;font-size:0.74rem;font-weight:900;">${cust.tier === "VIP" ? "👑 VIP" : "⭐ MEMBER"}</span>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:10px;font-size:0.84rem;font-weight:800;">
+            <span>🏆 পয়েন্ট: ${cust.points}</span>
+            <span>🍽️ মোট ভিজিট: ${cust.visits}/${target}</span>
+          </div>
+          <div class="stamps-row">${stamps}</div>
+          <div style="font-size:0.74rem;color:var(--muted);text-align:center;">${target} ভিজিট পূর্ণ হলেই VIP ১৫% ডিসকাউন্ট রিওয়ার্ড!</div>
+        </div>
+        <h3 style="font-size:0.94rem;font-weight:900;margin:14px 0 6px;">🎟️ আপনার সক্রিয় কুপনসমূহ</h3>
+        ${couponsHtml}
+        <a class="secondary-btn wa-btn" style="margin-top:10px;" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">🤝 রেফারেল লিংক WhatsApp-এ শেয়ার করুন</a>
+      `;
+    } catch (err) {
+      errEl.textContent = err.message; errEl.classList.add("show");
+    } finally {
+      btn.disabled = false; btn.textContent = "🔍 আমার VIP স্ট্যাটাস দেখুন";
+    }
+  }
+</script>
+</body>
+</html>

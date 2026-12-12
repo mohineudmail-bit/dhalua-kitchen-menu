@@ -438,6 +438,16 @@
     .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #18221e; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; z-index: 140; opacity: 0; pointer-events: none; transition: all 0.25s; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .empty-box { text-align: center; padding: 38px 16px; color: var(--muted); }
+    .vip-fab {
+      position: fixed; right: 14px; bottom: 84px; z-index: 70;
+      background: linear-gradient(135deg, rgba(248, 193, 58, 0.92), rgba(234, 88, 12, 0.92));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #ffffff; text-decoration: none; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.81rem; font-weight: 900; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 12px 26px rgba(234, 88, 12, 0.36), inset 0 1.5px 0 rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.58);
+    }
+
   </style>
 </head>
 <body>
@@ -493,6 +503,7 @@
         <div class="hero-actions">
           <button class="h-btn h-btn-gold" id="heroBtnSearch" onclick="document.getElementById('searchInput').focus()">🍽️ খাবার খুঁজুন</button>
           <button class="h-btn h-btn-wa" id="heroBtnHall" onclick="switchTab('hallView')">🏛️ কনভেনশন হল বুকিং</button>
+          <a class="h-btn h-btn-gold" style="background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.42);backdrop-filter:blur(12px);" href="./vip.html">🎁 ফ্রি VIP কুপন</a>
           <a class="h-btn h-btn-glass" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook</a>
         </div>
       </div>
@@ -602,6 +613,8 @@
       </div>
     </section>
   </main>
+
+  <a class="vip-fab" href="./vip.html">🎁 VIP কুপন</a>
 
   <nav class="bottom-dock" aria-label="Main Navigation">
     <button class="dock-btn active" data-tab="menuView" onclick="switchTab('menuView')"><span class="d-ic">🍽️</span><span id="dockMenuLbl">মেনু</span></button>
