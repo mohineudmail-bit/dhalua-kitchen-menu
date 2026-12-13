@@ -567,8 +567,8 @@
     return Math.max(0, Math.round((target.getTime() - today.getTime()) / 86400000));
   }
 
-  // Auto-Remember Mini Coupon Strip
-  (function loadRememberedCoupon() {
+  // Auto-Remember Mini Coupon Strip (Live-Verified against Dashboard Server)
+  (async function loadRememberedCoupon() {
     try {
       const saved = JSON.parse(localStorage.getItem("dk_saved_vip_coupon") || "null");
       if (!saved || !saved.code || !saved.expiresAt) return;
@@ -577,6 +577,23 @@
       document.getElementById("remCode").textContent = saved.code;
       document.getElementById("remDays").textContent = `আর ${days} দিন বাকি`;
       document.getElementById("rememberStrip").classList.remove("hidden");
+
+      // Silently sync live status from server (handles Dashboard Redeem / Cancel / Validity Extension!)
+      try {
+        const live = await apiPost({ action: "quick_status_check", query: saved.code });
+        if (live && live.exactCoupon) {
+          const ec = live.exactCoupon;
+          if (ec.status !== "ACTIVE") {
+            localStorage.removeItem("dk_saved_vip_coupon");
+            document.getElementById("rememberStrip").classList.add("hidden");
+          } else if (ec.expiresAt) {
+            saved.expiresAt = ec.expiresAt;
+            saved.offer = ec.offer || saved.offer;
+            localStorage.setItem("dk_saved_vip_coupon", JSON.stringify(saved));
+            document.getElementById("remDays").textContent = `আর ${calcDaysRemaining(ec.expiresAt)} দিন বাকি`;
+          }
+        }
+      } catch (_netErr) {}
     } catch (e) {}
   })();
 
@@ -721,8 +738,16 @@
         document.getElementById("offerHeadline").textContent = hero.headline || data.welcomeOfferBn;
       }
       if (hero.subline) document.getElementById("offerSubline").textContent = hero.subline;
-      const condTxt = hero.minBill > 0 ? `সর্বনিম্ন বিল ৳${hero.minBill}` : (hero.condition || "কোনো শর্ত ছাড়াই");
-      document.getElementById("offerCondPill").textContent = "📌 " + condTxt;
+      const hc = hero.conditions || {};
+      const condParts = [];
+      if (hero.minBill > 0) condParts.push(`সর্বনিম্ন বিল ৳${hero.minBill}`);
+      else if (hero.condition) condParts.push(hero.condition);
+      if (hero.maxDiscount > 0) condParts.push(`সর্বোচ্চ ছাড় ৳${hero.maxDiscount}`);
+      if (hc.dineInOnly) condParts.push("শুধু Dine-in");
+      if (hc.noFriday) condParts.push("শুক্রবার বাদ");
+      if (hc.timeWindow) condParts.push(`সময়: ${hc.timeWindow}`);
+      if (hc.excludedItems) condParts.push(`বাদে: ${hc.excludedItems}`);
+      document.getElementById("offerCondPill").textContent = "📌 " + (condParts.length ? condParts.join(" • ") : "কোনো শর্ত ছাড়াই");
       document.getElementById("offerDaysPill").textContent = `⏳ মেয়াদ: ${hero.validDays || data.validDays || 14} দিন`;
 
       const offers = (data.liveOffers || []).filter(o => o.showOn === "ALL" || o.showOn === "VIP_PAGE");
@@ -745,6 +770,8 @@
           chip.classList.remove("hidden");
         }
         document.getElementById("liveOfferBanner").classList.remove("hidden");
+      } else {
+        document.getElementById("liveOfferBanner").classList.add("hidden");
       }
 
       // Render Live Loyalty Points Earning & Redemption Rules
