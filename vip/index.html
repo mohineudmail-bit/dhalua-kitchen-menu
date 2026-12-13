@@ -245,6 +245,15 @@
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 99;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    .loyalty-rules-card { border-radius: 22px; padding: 14px 16px; margin-bottom: 14px; }
+    .loyalty-rules-card h3 { font-size: 0.92rem; font-weight: 900; color: var(--accent); margin-bottom: 7px; }
+    .loy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .loy-pill {
+      padding: 8px 10px; border-radius: 13px; background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.16); font-size: 0.74rem; line-height: 1.35;
+    }
+    .loy-pill strong { color: #fde68a; display: block; font-size: 0.78rem; }
   </style>
 </head>
 <body>
@@ -425,6 +434,13 @@
           <a class="secondary-btn" href="../index.html">🍽️ ডিজিটাল মেনু দেখুন</a>
         </div>
       </div>
+    </section>
+
+    <!-- LIVE LOYALTY POINTS EARNING & REDEEM RULES (SYNCED FROM STAFF DESK) -->
+    <section id="loyaltyRulesCard" class="loyalty-rules-card glass hidden">
+      <h3>⭐ VIP লয়্যালটি পয়েন্ট ও রিওয়ার্ড নিয়মাবলি</h3>
+      <div class="loy-grid" id="loyaltyRulesGrid"></div>
+      <div id="loyaltyRedeemNote" style="font-size:0.74rem;color:#a7f3d0;font-weight:700;margin-top:8px;"></div>
     </section>
 
     <!-- SEPARATE UNCONDITIONAL OPTIONAL GOOGLE MAPS REVIEW CARD (ONLY PUBLIC REVIEW) -->
@@ -712,9 +728,15 @@
       const offers = (data.liveOffers || []).filter(o => o.showOn === "ALL" || o.showOn === "VIP_PAGE");
       if (offers.length > 0) {
         const top = offers[0];
+        const oc = top.conditions || {};
         document.getElementById("liveOfferTitle").textContent = `${top.title} — ${top.discountText}`;
         let sub = `মেয়াদ: ${top.validUntil} পর্যন্ত`;
         if (top.minBill > 0) sub += ` • সর্বনিম্ন বিল ৳${top.minBill}`;
+        if (top.maxDiscount > 0) sub += ` • সর্বোচ্চ ছাড় ৳${top.maxDiscount}`;
+        if (oc.dineInOnly) sub += ` • 🍽️ শুধু Dine-in`;
+        if (oc.noFriday) sub += ` • 🚫 শুক্রবার বাদ`;
+        if (oc.timeWindow) sub += ` • ⏰ ${oc.timeWindow}`;
+        if (oc.excludedItems) sub += ` • বাদে: ${oc.excludedItems}`;
         document.getElementById("liveOfferSub").textContent = sub;
         if (top.promoCode) {
           const chip = document.getElementById("livePromoChip");
@@ -723,6 +745,33 @@
           chip.classList.remove("hidden");
         }
         document.getElementById("liveOfferBanner").classList.remove("hidden");
+      }
+
+      // Render Live Loyalty Points Earning & Redemption Rules
+      const lr = data.loyaltyPublicRules;
+      if (lr) {
+        const items = [];
+        const earnTitle = lr.mode === "VISIT"
+          ? `প্রতি ভিজিটে +${lr.ptsPerVisit || 200} পয়েন্ট`
+          : `প্রতি ৳১০০ বিলে +${lr.ptsPer100 || 10} পয়েন্ট`;
+        items.push(["🍽️ খাবার বিল", earnTitle + (lr.minBill > 0 ? ` (ন্যূনতম ৳${lr.minBill})` : "")]);
+        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} ওয়েলকাম পয়েন্ট`]);
+        if (lr.referralBonus > 0) items.push(["🤝 বন্ধু রেফার", `+${lr.referralBonus} বোনাস পয়েন্ট`]);
+        if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
+        if (lr.hallBookBonus > 0) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
+        items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 1000} পয়েন্ট`]);
+
+        const grid = document.getElementById("loyaltyRulesGrid");
+        if (grid) {
+          grid.innerHTML = items.map(([k, v]) => `<div class="loy-pill"><strong>${k}</strong>${v}</div>`).join("");
+        }
+        const note = document.getElementById("loyaltyRedeemNote");
+        if (note) {
+          note.textContent = `💸 পয়েন্ট ভাঙানো: ১০০ পয়েন্ট = ৳${lr.redeemValuePer100 || 10} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 500} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300} ছাড়` +
+            (lr.allowWithCoupon ? "" : " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)");
+        }
+        const card = document.getElementById("loyaltyRulesCard");
+        if (card) card.classList.remove("hidden");
       }
     } catch (e) {}
   })();
