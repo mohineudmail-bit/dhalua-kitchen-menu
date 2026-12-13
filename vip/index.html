@@ -285,7 +285,7 @@
     </div>
 
     <!-- UNIFIED TOP QUICK STATUS CHECK (No Duplicate Tab!) -->
-    <section class="quick-check glass">
+    <section id="quickCheckSection" class="quick-check glass">
       <div class="quick-check-title">
         <span>🔍 কুপন, পয়েন্ট ও VIP স্ট্যাটাস চেক</span>
         <span style="font-size:0.68rem;color:var(--muted);font-weight:700;">নম্বর / ইমেইল / কোড</span>
@@ -310,6 +310,7 @@
 
     <!-- MAIN 10-SECOND VIP SIGNUP FORM (WITH 1-TAP GLASS CHIPS) -->
     <section id="joinSection" class="card glass">
+      <div id="vipSignupPausedMsg" class="hidden" style="text-align:center;padding:12px 6px;font-size:0.84rem;font-weight:800;color:#fde68a;">⏸️ বর্তমানে নতুন VIP কুপন রেজিস্ট্রেশন সাময়িকভাবে বন্ধ আছে। আপনার পুরোনো কুপন বা পয়েন্ট ওপরের বক্স থেকে চেক করতে পারবেন।</div>
       <div id="signupFormWrap">
         <div class="err-msg" id="formErr"></div>
 
@@ -774,19 +775,53 @@
         document.getElementById("liveOfferBanner").classList.add("hidden");
       }
 
-      // Render Live Loyalty Points Earning & Redemption Rules
+      // Apply 1-Tap Website Feature Switches
+      const sf = data.siteFeatures || {};
+      const qcSec = document.getElementById("quickCheckSection");
+      if (qcSec) qcSec.classList.toggle("hidden", sf.statusCheck === false);
+      const formWrap = document.getElementById("signupFormWrap");
+      const pausedBox = document.getElementById("vipSignupPausedMsg");
+      if (formWrap && pausedBox) {
+        const signupOff = sf.vipSignup === false;
+        formWrap.classList.toggle("hidden", signupOff);
+        pausedBox.classList.toggle("hidden", !signupOff);
+      }
+      if (sf.liveOffers === false) {
+        const lb = document.getElementById("liveOfferBanner");
+        if (lb) lb.classList.add("hidden");
+      }
+      if (sf.extraFields === false) {
+        const lbl = document.querySelector(".opt-chips-lbl");
+        const chips = document.querySelector(".opt-chips");
+        if (lbl) lbl.classList.add("hidden");
+        if (chips) chips.classList.add("hidden");
+        ["optPanelBday", "optPanelAnniv", "optPanelEvent", "optPanelRef"].forEach(pid => {
+          const el = document.getElementById(pid); if (el) el.classList.add("hidden");
+        });
+      } else if (sf.hall === false) {
+        const evChip = document.getElementById("chipEvent");
+        const evPanel = document.getElementById("optPanelEvent");
+        if (evChip) evChip.classList.add("hidden");
+        if (evPanel) evPanel.classList.add("hidden");
+      }
+
+      // Render Live Loyalty Points Earning & Redemption Rules (v4.1.7)
       const lr = data.loyaltyPublicRules;
-      if (lr) {
+      const loyCard = document.getElementById("loyaltyRulesCard");
+      if (lr && sf.loyalty !== false && lr.enabled !== false) {
         const items = [];
+        const bdtPerPt = lr.bdtPerPoint || 1;
         const earnTitle = lr.mode === "VISIT"
-          ? `প্রতি ভিজিটে +${lr.ptsPerVisit || 200} পয়েন্ট`
-          : `প্রতি ৳১০০ বিলে +${lr.ptsPer100 || 10} পয়েন্ট`;
+          ? `প্রতি ভিজিটে +${lr.ptsPerVisit || 10} পয়েন্ট`
+          : `প্রতি ৳১০০ বিলে +${lr.ptsPer100 || 5} পয়েন্ট`;
         items.push(["🍽️ খাবার বিল", earnTitle + (lr.minBill > 0 ? ` (ন্যূনতম ৳${lr.minBill})` : "")]);
-        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} ওয়েলকাম পয়েন্ট`]);
+        if (lr.shopVisitBonus > 0) items.push(["🏪 শপ ভিজিট", `+${lr.shopVisitBonus} পয়েন্ট`]);
+        if (lr.slabEnabled && lr.slab1Bonus > 0) items.push(["💎 বড় বিল বোনাস", `৳${lr.slab1Bill}+ এ +${lr.slab1Bonus} পয়েন্ট`]);
+        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট`]);
         if (lr.referralBonus > 0) items.push(["🤝 বন্ধু রেফার", `+${lr.referralBonus} বোনাস পয়েন্ট`]);
         if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
         if (lr.hallBookBonus > 0) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
-        items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 1000} পয়েন্ট`]);
+        items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 500} পয়েন্ট`]);
 
         const grid = document.getElementById("loyaltyRulesGrid");
         if (grid) {
@@ -794,11 +829,16 @@
         }
         const note = document.getElementById("loyaltyRedeemNote");
         if (note) {
-          note.textContent = `💸 পয়েন্ট ভাঙানো: ১০০ পয়েন্ট = ৳${lr.redeemValuePer100 || 10} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 500} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300} ছাড়` +
-            (lr.allowWithCoupon ? "" : " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)");
+          const discNote = lr.onDiscountedMode === "NET"
+            ? " • কুপন/পয়েন্ট রিডিমে ডিসকাউন্টেড নেট বিলে পুনরায় পয়েন্ট যোগ হবে"
+            : (lr.onDiscountedMode === "OFF" ? " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)" : "");
+          const expNote = lr.expiryDays > 0 ? ` • মেয়াদ: ${lr.expiryDays} দিন` : "";
+          const pctNote = lr.maxRedeemPct > 0 ? ` বা বিলের ${lr.maxRedeemPct}%` : "";
+          note.textContent = `💸 ১ পয়েন্ট = ৳${bdtPerPt} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 50} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300}${pctNote}${discNote}${expNote}`;
         }
-        const card = document.getElementById("loyaltyRulesCard");
-        if (card) card.classList.remove("hidden");
+        if (loyCard) loyCard.classList.remove("hidden");
+      } else if (loyCard) {
+        loyCard.classList.add("hidden");
       }
     } catch (e) {}
   })();
@@ -821,10 +861,17 @@
           <div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">মেয়াদ: ${escapeHtml(p.validUntil)}${p.minBill > 0 ? " • ন্যূনতম বিল ৳" + p.minBill : ""}</div>`;
       } else {
         const pct = Math.min(100, Math.round(((d.visits || 0) / (d.vipTarget || 5)) * 100));
+        const bdtVal = Math.floor((d.points || 0) * (d.bdtPerPoint || 1));
+        const ptsBadge = d.loyaltyEnabled === false
+          ? `${d.visits}/${d.vipTarget||5} ভিজিট`
+          : `⭐ ${d.points} পয়েন্ট (= ৳${bdtVal}) • ${d.visits}/${d.vipTarget||5} ভিজিট`;
+        const expHtml = (d.loyaltyEnabled !== false && d.points > 0 && d.pointsExpiryDaysLeft !== null && d.pointsExpiryDaysLeft !== undefined)
+          ? `<div style="font-size:0.71rem;color:#fde68a;margin-bottom:4px;">⏳ পয়েন্ট মেয়াদ: আর ${d.pointsExpiryDaysLeft} দিন বাকি</div>`
+          : "";
         let html = `<div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#fff;">👋 ${escapeHtml(d.firstName)} (${escapeHtml(d.tier)})</strong>
-          <span style="color:var(--accent);font-weight:900;">⭐ ${d.points} পয়েন্ট • ${d.visits}/${d.vipTarget||5} ভিজিট</span>
-        </div>
+          <span style="color:var(--accent);font-weight:900;">${ptsBadge}</span>
+        </div>${expHtml}
         <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin:7px 0;">
           <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#10b981,#f8c13a);"></div>
         </div>`;
