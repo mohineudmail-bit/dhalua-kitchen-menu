@@ -626,6 +626,20 @@
     .dk-emg-closed { background: linear-gradient(90deg, #991b1b, #dc2626); color: #fff; }
     .dk-emg-busy { background: linear-gradient(90deg, #92400e, #d97706); color: #fff; }
     .dk-emg-notice { background: linear-gradient(90deg, #065f46, #047857); color: #fef3c7; }
+    /* v4.1.7 Live Website Feature Switches (Controlled from Staff Dashboard) */
+    body.dk-cart-off .dock-cart-fab,
+    body.dk-cart-off .sheet-cta-bar,
+    body.dk-cart-off .grid-add-btn,
+    body.dk-cart-off .add-pill:not(.rev-copy-cta) { display: none !important; }
+    body.dk-addons-off .addons-header,
+    body.dk-addons-off #sheetAddonsRail { display: none !important; }
+    body.dk-reviews-off #homeReviewsSection,
+    body.dk-reviews-off #movableReviewFab,
+    body.dk-reviews-off #mapGoogleSummary,
+    body.dk-reviews-off #mapReviewsRail,
+    body.dk-reviews-off .review-box { display: none !important; }
+    body.dk-vip-off .compact-vip-pill,
+    body.dk-vip-off .dk-vip-link { display: none !important; }
   </style>
 </head>
 <body>
@@ -655,7 +669,7 @@
       <span style="font-size:0.72rem;font-weight:900;background:#10b981;color:#fff;padding:2px 8px;border-radius:999px;margin-right:6px;">🔥 LIVE OFFER</span>
       <strong id="dkLiveOfferText" style="font-size:0.90rem;"></strong>
     </div>
-    <a href="./vip/" style="padding:6px 14px;border-radius:999px;background:#f8c13a;color:#111;font-weight:900;font-size:0.78rem;text-decoration:none;">🎁 VIP কুপন নিন</a>
+    <a class="dk-vip-link" href="./vip/" style="padding:6px 14px;border-radius:999px;background:#f8c13a;color:#111;font-weight:900;font-size:0.78rem;text-decoration:none;">🎁 VIP কুপন নিন</a>
   </div>
 
   <main class="app-shell">
@@ -1569,6 +1583,27 @@
       } else {
         const ob = document.getElementById("dkLiveOfferBar");
         if (ob) ob.classList.remove("show");
+      }
+
+      // 6) Apply 1-Tap Website Feature ON/OFF Switches from Manager Dashboard
+      if (d.siteFeatures) {
+        const sf = d.siteFeatures;
+        document.body.classList.toggle("dk-vip-off", sf.vipSignup === false);
+        document.body.classList.toggle("dk-reviews-off", sf.reviews === false);
+        document.body.classList.toggle("dk-cart-off", sf.cart === false);
+        document.body.classList.toggle("dk-addons-off", sf.addons === false);
+        if (sf.liveOffers === false) {
+          const ob = document.getElementById("dkLiveOfferBar");
+          if (ob) ob.classList.remove("show");
+        }
+        const popWrap = document.getElementById("popularSectionWrap");
+        if (popWrap) popWrap.style.display = (sf.popular === false) ? "none" : "";
+        const hallViewEl = document.getElementById("hallView");
+        const hallTabBtn = document.querySelector('.dock-btn[data-tab="hallView"]');
+        if (hallTabBtn) hallTabBtn.style.display = (sf.hall === false) ? "none" : "";
+        if (sf.hall === false && hallViewEl && hallViewEl.classList.contains("active")) {
+          switchTab("menuView");
+        }
       }
     } catch (e) {}
   }
