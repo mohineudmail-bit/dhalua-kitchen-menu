@@ -1,66 +1,976 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>⭐ Dhalua Kitchen - ঢালুয়া কিচেন | Google Maps-এ আপনার অভিজ্ঞতা শেয়ার করুন</title>
-  <meta name="description" content="Dhalua Kitchen (Dhalua Bypass, Nangalkot, Cumilla)-এর খাবার ও পরিবেশ নিয়ে আপনার মূল্যবান মতামত ও ছবি Google Maps-এ শেয়ার করুন।" />
-  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>⭐ Dhalua Kitchen - ঢালুয়া কিচেন | স্মার্ট ১-ট্যাপ Google Maps রিভিউ</title>
+  <meta name="description" content="Dhalua Kitchen (Dhalua Bypass, Nangalkot, Cumilla)-এর খাবার ও পরিবেশ নিয়ে ১ ট্যাপে বাংলা বা ইংরেজিতে আপনার অভিজ্ঞতা Google Maps-এ শেয়ার করুন।" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#EAEFF5" id="metaThemeColor" />
+  <link rel="canonical" href="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/review/" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
 
   <!-- WhatsApp, Facebook & Messenger Rich Preview Card (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dhalua Kitchen - ঢালুয়া কিচেন" />
   <meta property="og:title" content="⭐ Dhalua Kitchen - ঢালুয়া কিচেন | Google Maps রিভিউ দিন" />
-  <meta property="og:description" content="আমাদের খাবার ও পরিবেশ কেমন লাগলো? এখানে ট্যাপ করে সরাসরি Google Maps-এ আপনার অভিজ্ঞতা ও ছবি শেয়ার করুন।" />
+  <meta property="og:description" content="আমাদের খাবার ও পরিবেশ কেমন লাগলো? ১ ট্যাপে বাংলা বা ইংরেজিতে রিভিউ কপি করে Google Maps-এ শেয়ার করুন।" />
   <meta property="og:url" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/review/" />
   <meta property="og:image" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/review/review-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="⭐ Dhalua Kitchen | Google Maps-এ রিভিউ দিন" />
-  <meta name="twitter:description" content="ট্যাপ করে সরাসরি Google Maps-এ আপনার অভিজ্ঞতা ও ছবি শেয়ার করুন।" />
+  <meta name="twitter:title" content="⭐ Dhalua Kitchen | স্মার্ট ১-ট্যাপ Google Maps রিভিউ" />
+  <meta name="twitter:description" content="১ ট্যাপে বাংলা বা ইংরেজিতে আপনার অভিজ্ঞতা Google Maps-এ শেয়ার করুন।" />
   <meta name="twitter:image" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/review/review-card.png" />
 
-  <!-- Instant 0-Second Redirect to Official Google Maps Write-a-Review Box -->
-  <meta http-equiv="refresh" content="0;url=https://g.page/r/CYReSQH0qNVNEBM/review" />
-  <script>
-    window.location.replace("https://g.page/r/CYReSQH0qNVNEBM/review");
-  </script>
-
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif; }
+    :root, [data-theme="emerald"] {
+      --bg: #EAEFF5;
+      --bg-ambient: radial-gradient(circle at 12% 8%, #F9FBFF 0%, #EAEFF5 48%, #DCE4EE 100%);
+      --surface: #EFF3F8;
+      --surface-grad: linear-gradient(145deg, #F8FBFE, #E3EAF2);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --line: rgba(255, 255, 255, 0.92);
+      --line-soft: rgba(148, 163, 184, 0.25);
+      --shadow-out: -7px -7px 16px rgba(255, 255, 255, 0.95), 8px 8px 18px rgba(163, 177, 198, 0.44);
+      --shadow-out-sm: -4px -4px 10px rgba(255, 255, 255, 0.92), 4px 4px 10px rgba(163, 177, 198, 0.36);
+      --shadow-in: inset 4px 4px 9px rgba(163, 177, 198, 0.46), inset -4px -4px 9px rgba(255, 255, 255, 0.94);
+      --ink: #1E293B;
+      --muted: #5B6B82;
+      --primary: #10B981;
+      --primary-grad: linear-gradient(135deg, #34D399 0%, #059669 100%);
+      --coral: #FA5238;
+      --coral-grad: linear-gradient(135deg, #FF8E53 0%, #FA5238 100%);
+      --gold: #A16B08;
+      --gold-grad: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
+      --blue-grad: linear-gradient(135deg, #2EA3F2 0%, #0F7AD9 100%);
+    }
+
+    [data-theme="midnight"] {
+      --bg: #0B1220;
+      --bg-ambient: radial-gradient(circle at 18% 0%, #162B4D 0%, #0B1220 55%, #070C16 100%);
+      --surface: #121D31;
+      --surface-grad: linear-gradient(145deg, #17253D, #0E1728);
+      --glass-bg: rgba(20, 32, 54, 0.78);
+      --line: rgba(148, 184, 255, 0.22);
+      --line-soft: rgba(148, 184, 255, 0.14);
+      --shadow-out: -5px -5px 14px rgba(32, 52, 86, 0.34), 8px 8px 20px rgba(3, 7, 16, 0.72);
+      --shadow-out-sm: -3px -3px 8px rgba(32, 52, 86, 0.28), 4px 4px 10px rgba(3, 7, 16, 0.62);
+      --shadow-in: inset 4px 4px 9px rgba(3, 7, 16, 0.72), inset -3px -3px 8px rgba(38, 62, 102, 0.26);
+      --ink: #F1F5F9;
+      --muted: #CBD5E1;
+      --primary: #34D399;
+      --gold: #FBBF24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; color: #f4f9f7;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(248, 193, 58, 0.25), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.3), transparent 45%),
-        linear-gradient(145deg, #0b241c 0%, #153c30 55%, #0e1726 100%);
+      min-height: 100vh; background: var(--bg); background-image: var(--bg-ambient); background-attachment: fixed;
+      color: var(--ink); padding: 12px 14px 104px; line-height: 1.5; overflow-x: hidden;
     }
-    .glass-card {
-      max-width: 420px; width: 100%; text-align: center; padding: 30px 22px; border-radius: 30px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
-      backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.34);
-      box-shadow: 0 22px 48px rgba(0,0,0,0.36), inset 0 1px 0 rgba(255,255,255,0.45);
+    .hidden { display: none !important; }
+    .wrap { max-width: 560px; margin: 0 auto; }
+
+    .topbar {
+      position: sticky; top: 8px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 999px; margin-bottom: 14px;
+      background: var(--glass-bg); border: 1px solid var(--line);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-out-sm);
     }
-    .stars { font-size: 1.65rem; color: #fbbf24; letter-spacing: 5px; margin-bottom: 10px; }
-    h1 { font-size: 1.35rem; font-weight: 900; color: #f8c13a; margin-bottom: 8px; }
-    p { font-size: 0.88rem; color: rgba(255,255,255,0.88); margin-bottom: 20px; line-height: 1.55; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-      padding: 14px 18px; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 0.94rem;
-      background: linear-gradient(135deg, #f8c13a, #f59e0b); color: #161d18;
-      box-shadow: 0 10px 26px rgba(248, 193, 58, 0.35), inset 0 1px 0 rgba(255,255,255,0.65);
+    .brand-pill {
+      display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
+      min-width: 0; flex-shrink: 1;
     }
+    .brand-pill img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid #F59E0B; background: #fff; flex-shrink: 0; }
+    .brand-name { font-size: 0.88rem; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.64rem; color: var(--muted); font-weight: 700; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .pill-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); text-decoration: none;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-out-sm);
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .pill-btn:active { transform: scale(0.95); box-shadow: var(--shadow-in); }
+    .pill-btn.active { background: var(--coral-grad); color: #fff; border-color: rgba(255, 215, 195, 0.7); }
+
+    .card {
+      border-radius: 26px; padding: 18px 16px; margin-bottom: 14px;
+      background: var(--surface-grad); border: 1px solid var(--line);
+      box-shadow: var(--shadow-out);
+    }
+    .hero-stars { font-size: 1.35rem; letter-spacing: 3px; margin-bottom: 6px; }
+    .hero-title { font-size: 1.24rem; font-weight: 900; color: var(--ink); line-height: 1.3; margin-bottom: 6px; }
+    .hero-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+
+    .lang-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 5px;
+      border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-in); margin-bottom: 12px;
+    }
+    .lang-btn {
+      padding: 9px 10px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: 0.16s;
+    }
+    .lang-btn.active { background: var(--surface-grad); color: var(--coral); box-shadow: var(--shadow-out-sm); }
+
+    .direct-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 12px 16px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 900;
+      background: var(--gold-grad); color: #2B2112; border: 1px solid rgba(255, 245, 210, 0.9);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+    .direct-cta:active { transform: scale(0.97); }
+
+    .chip-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .topic-chip {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: var(--shadow-out-sm);
+    }
+    .topic-chip.active { background: var(--coral-grad); color: #fff; border-color: rgba(255, 215, 195, 0.7); }
+
+    .sec-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 4px 2px 10px; flex-wrap: wrap;
+    }
+    .sec-bar h2 { font-size: 0.96rem; font-weight: 900; color: var(--ink); }
+    .fresh-pill {
+      font-size: 0.70rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface); box-shadow: var(--shadow-in); color: var(--primary);
+    }
+
+    .rev-card {
+      padding: 15px; border-radius: 22px; margin-bottom: 12px;
+      background: var(--surface-grad); border: 1px solid var(--line);
+      box-shadow: var(--shadow-out-sm); position: relative;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .rev-card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .rev-cat-tag {
+      font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface); box-shadow: var(--shadow-in); color: var(--gold);
+    }
+    .rev-edit-btn {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); font-size: 0.70rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-out-sm);
+    }
+    .rev-text {
+      font-size: 0.90rem; font-weight: 600; color: var(--ink); line-height: 1.58;
+      margin-bottom: 12px; white-space: pre-wrap;
+    }
+    .rev-edit-area {
+      width: 100%; min-height: 92px; padding: 11px 12px; border-radius: 14px;
+      background: var(--surface); box-shadow: var(--shadow-in); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--ink); font-size: 0.88rem; font-weight: 600; line-height: 1.5;
+      margin-bottom: 11px; outline: none; resize: vertical;
+    }
+    .rev-copy-btn {
+      width: 100%; padding: 12px 14px; border-radius: 999px; border: 1px solid rgba(167, 243, 208, 0.65);
+      background: var(--primary-grad); color: #fff; font-size: 0.85rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .rev-copy-btn:active { transform: scale(0.97); }
+
+    .shuffle-btn {
+      width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.84rem; font-weight: 900;
+      cursor: pointer; box-shadow: var(--shadow-out-sm); margin-top: 4px;
+    }
+    .shuffle-btn:active { transform: scale(0.97); box-shadow: var(--shadow-in); }
+
+    /* Floating Direct Google Maps Review Button */
+    .floating-rev-fab {
+      position: fixed; right: 14px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+      display: inline-flex; align-items: center; gap: 7px; padding: 12px 17px; border-radius: 999px;
+      background: var(--coral-grad); color: #fff; text-decoration: none;
+      font-size: 0.83rem; font-weight: 900; border: 1.5px solid rgba(255, 225, 205, 0.78);
+      box-shadow: 0 12px 28px rgba(250, 82, 56, 0.42);
+    }
+    .floating-rev-fab:active { transform: scale(0.94); }
+
+    /* Confirmation Modal (Auto-Detect Android vs iPhone / In-App Browser) */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 430px; border-radius: 26px; padding: 20px 18px;
+      background: var(--surface-grad); border: 1px solid var(--line);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36); text-align: center;
+    }
+    .mod-icon { font-size: 2.2rem; margin-bottom: 4px; }
+    .mod-title { font-size: 1.12rem; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+    .mod-msg { font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .mod-steps {
+      text-align: left; padding: 11px 13px; border-radius: 16px; margin-bottom: 12px;
+      background: var(--surface); box-shadow: var(--shadow-in); font-size: 0.79rem; font-weight: 700; color: var(--ink);
+    }
+    .mod-preview {
+      width: 100%; min-height: 76px; padding: 10px 12px; border-radius: 14px;
+      background: var(--surface); box-shadow: var(--shadow-in); border: 1px solid var(--line-soft);
+      color: var(--ink); font-size: 0.80rem; line-height: 1.45; margin-bottom: 12px; resize: none;
+    }
+    .mod-countdown {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 900;
+      background: rgba(16, 185, 129, 0.14); color: var(--primary); margin-bottom: 11px;
+    }
+    .mod-primary-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
+      padding: 13px 16px; border-radius: 999px; text-decoration: none; border: none;
+      background: var(--coral-grad); color: #fff; font-size: 0.90rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(250, 82, 56, 0.36); margin-bottom: 8px;
+    }
+    .mod-sec-row { display: flex; gap: 8px; }
+    .mod-sec-btn {
+      flex: 1; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-out-sm);
+    }
+
+    .footer-note {
+      text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 14px; line-height: 1.5;
+    }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: #1E293B; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 200;
+      max-width: 92%; text-align: center; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.34);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <div class="glass-card">
-    <div class="stars">★★★★★</div>
-    <h1>Dhalua Kitchen • ঢালুয়া কিচেন</h1>
-    <p>আপনাকে সরাসরি অফিশিয়াল Google Maps রিভিউ পেজে নিয়ে যাওয়া হচ্ছে... নিজে থেকে না খুললে নিচের বাটনে ট্যাপ করুন।</p>
-    <a class="btn" href="https://g.page/r/CYReSQH0qNVNEBM/review">⭐ Google Maps-এ রিভিউ দিন</a>
+  <div id="toast" class="toast"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand-pill" id="homeMenuLink" href="../index.html">
+        <img src="../icon-192.png" alt="Dhalua Kitchen" />
+        <div style="min-width:0;">
+          <div class="brand-name" id="hdrName">ঢালুয়া কিচেন</div>
+          <div class="brand-sub" id="hdrSub">১-ট্যাপ রিভিউ হাব</div>
+        </div>
+      </a>
+      <div class="top-actions">
+        <a class="pill-btn" id="hdrMenuBtn" href="../index.html">🍽️ মেনু</a>
+        <button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      </div>
+    </header>
+
+    <section class="card" style="text-align:center;">
+      <div class="hero-stars">⭐⭐⭐⭐⭐</div>
+      <h1 class="hero-title" id="heroTitle">আপনার মূল্যবান অভিজ্ঞতা Google Maps-এ শেয়ার করুন</h1>
+      <p class="hero-sub" id="heroSub">নিচের যেকোনো একটি ফ্রেশ ইউনিক রিভিউ ১ ট্যাপে কপি করে Google Maps-এ পেস্ট করে পোস্ট করুন — অথবা সরাসরি নিজে লিখুন।</p>
+
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" id="btnLangBn" onclick="setReviewLang('bn')">🇧🇩 বাংলা রিভিউ</button>
+        <button type="button" class="lang-btn" id="btnLangEn" onclick="setReviewLang('en')">🇬🇧 English Review</button>
+      </div>
+
+      <a class="direct-cta" id="topDirectMapsBtn" href="https://g.page/r/CYReSQH0qNVNEBM/review" rel="noopener">
+        ⚡ সরাসরি Google Maps-এ নিজে লিখুন →
+      </a>
+    </section>
+
+    <div class="chip-strip" id="topicChipStrip"></div>
+
+    <div class="sec-bar">
+      <h2 id="listHeading">✨ আপনার জন্য ইউনিক রিভিউ সাজেশন</h2>
+      <span class="fresh-pill" id="syncBadge">🔄 ইউনিক ফিল্টার চালু</span>
+    </div>
+
+    <div id="reviewSuggestionsList"></div>
+
+    <button type="button" class="shuffle-btn" id="btnShuffleReviews" onclick="refreshBatchSuggestions(true)">
+      🔄 নতুন আরও রিভিউ সাজেশন দেখুন
+    </button>
+
+    <p class="footer-note" id="footerInfo">
+      📍 ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 📞 01339-537338<br>
+      একবার কপি করা রিভিউ অটো ফিল্টার হয়ে যায় যাতে প্রতিটি অতিথির রিভিউ সবসময় ইউনিক থাকে।
+    </p>
   </div>
+
+  <!-- FLOATING DIRECT GOOGLE MAPS REVIEW BUTTON -->
+  <a class="floating-rev-fab" id="floatingMapsBtn" href="https://g.page/r/CYReSQH0qNVNEBM/review" rel="noopener">
+    ⭐ <span id="fabLabel">সরাসরি রিভিউ দিন</span>
+  </a>
+
+  <!-- SMART DEVICE AUTO-DETECT CONFIRMATION MODAL -->
+  <div class="modal-bg" id="reviewConfirmModal" onclick="if(event.target===this)closeConfirmModal()">
+    <div class="modal-box">
+      <div class="mod-icon" id="modIcon">✅</div>
+      <h3 class="mod-title" id="modTitle">রিভিউ কপি হয়েছে!</h3>
+      <p class="mod-msg" id="modMsg"></p>
+      <div class="mod-countdown hidden" id="modCountdown">⏳ ২ সেকেন্ডে Google Maps খুলছে...</div>
+      <div class="mod-steps" id="modSteps"></div>
+      <textarea id="modTextPreview" class="mod-preview" readonly></textarea>
+      <a class="mod-primary-btn" id="modGoMapsBtn" href="https://g.page/r/CYReSQH0qNVNEBM/review" rel="noopener" onclick="cancelAutoJump()">
+        ⭐ Google Maps রিভিউ ক্লিক করুন →
+      </a>
+      <div class="mod-sec-row">
+        <button type="button" class="mod-sec-btn" id="modCopyAgainBtn" onclick="copyModalPreviewAgain()">📋 আবার কপি</button>
+        <button type="button" class="mod-sec-btn" id="modCloseBtn" onclick="closeConfirmModal()">✕ বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec";
+  let DIRECT_GOOGLE_REVIEW_URL = "https://g.page/r/CYReSQH0qNVNEBM/review";
+
+  let revLang = (localStorage.getItem("dk_rev_lang") || "bn") === "en" ? "en" : "bn";
+  let activeTopic = "all";
+  let usedIdsSet = new Set();
+  let usedHashesSet = new Set();
+  let currentBatch = [];
+  let autoJumpTimer = null;
+  let autoJumpInterval = null;
+
+  const TOPICS = [
+    { id: "all", bn: "✨ সব অভিজ্ঞতা", en: "✨ All Experiences" },
+    { id: "biryani", bn: "🍛 কাচ্চি ও পোলাও", en: "🍛 Kacchi & Polao" },
+    { id: "khichuri", bn: "🍲 বিফ/তন্দুরি খিচুড়ি", en: "🍲 Beef & Tandoori Khichuri" },
+    { id: "platter", bn: "🍽️ ফ্যামিলি প্ল্যাটার", en: "🍽️ Family Platter" },
+    { id: "duck", bn: "🦆 হাঁস ভুনা ও বিফ", en: "🦆 Duck & Beef Bhuna" },
+    { id: "bbq", bn: "🔥 তন্দুরি ও কাবাব", en: "🔥 BBQ & Tandoori" },
+    { id: "cafe", bn: "☕ কফি ও লাচ্ছি", en: "☕ Coffee & Lassi" },
+    { id: "hall", bn: "🏛️ AC কনভেনশন হল", en: "🏛️ AC Convention Hall" },
+    { id: "delivery", bn: "🛵 হোম ডেলিভারি", en: "🛵 Home Delivery" }
+  ];
+
+  // 9,000+ Unique Natural Combinatorial Review Pools (Anti-Spam, Organic Local SEO)
+  const POOL = {
+    bn: {
+      openers: [
+        "ঢালুয়া বাইপাস ও নাঙ্গলকোটের মধ্যে Dhalua Kitchen সত্যিই চমৎকার একটি ফ্যামিলি রেস্টুরেন্ট।",
+        "পরিবার ও বন্ধুদের সাথে সময় কাটানোর জন্য ঢালুয়া কিচেন আমার খুব পছন্দের জায়গা।",
+        "নাঙ্গলকোট এলাকায় এত সুন্দর মানসম্মত ১০০% হালাল খাবার পাওয়া যাবে ভাবিনি।",
+        "গতকাল পরিবারসহ Dhalua Kitchen-এ গিয়েছিলাম, অভিজ্ঞতাটা দারুণ ছিল।",
+        "ঢালুয়া বাইপাসের পাশে Dhalua Kitchen-এর খাবারের মান ও স্বাদ দুটোই প্রশংসনীয়।",
+        "বন্ধুদের নিয়ে ঢালুয়া কিচেনে খেয়ে খুবই তৃপ্তি পেলাম।",
+        "কুমিল্লার নাঙ্গলকোট অঞ্চলে ভালো মানের রেস্টুরেন্ট খুঁজলে Dhalua Kitchen সেরা পছন্দ।",
+        "খাবার আর আতিথেয়তা—দুটোতেই ঢালুয়া কিচেন আমাদের মন জয় করেছে।",
+        "প্রথমবার Dhalua Kitchen-এ এলাম, এখানকার পরিবেশ আর খাবারের স্বাদ দারুণ লেগেছে।",
+        "নিয়মিতই ঢালুয়া কিচেনে আসি, প্রতিবারই খাবারের মান একরকম ভালো পাই।"
+      ],
+      dishes: {
+        biryani: [
+          "এখানকার মাটন কাচ্চি আর শাহী মোরগ পোলাও-এর স্বাদ ও সুগন্ধ এককথায় অসাধারণ।",
+          "গরম গরম কাচ্চি বিরিয়ানি আর পোলাও-এর মাংস খুব নরম ও মসলার ব্যালেন্স একদম ঠিক ছিল।",
+          "কাচ্চি বিরিয়ানি ও চিকেন রোস্ট দুটোই খুব টাটকা এবং পরিমাণও যথেষ্ট ভালো ছিল।",
+          "মোরগ পোলাও আর কাচ্চির স্বাদ কুমিল্লার বড় রেস্টুরেন্টগুলোর চেয়ে কোনো অংশে কম নয়।"
+        ],
+        khichuri: [
+          "এখানকার বিফ ভুনা খিচুড়ি আর তান্দুরি খিচুড়ির স্বাদ মুখে লেগে থাকার মতো।",
+          "গরম খিচুড়ির সাথে ভুনা মাংসের কম্বিনেশনটা সত্যিই দারুণ উপভোগ্য ছিল।",
+          "তান্দুরি খিচুড়ি ও চিকেন খিচুড়ি দুটোই খুব সুস্বাদু আর ফ্রেশ পরিবেশন করেছে।",
+          "নাঙ্গলকোটে সেরা বিফ খিচুড়ি খেতে চাইলে ঢালুয়া কিচেন অবশ্যই ট্রাই করা উচিত।"
+        ],
+        platter: [
+          "সাগরানা প্ল্যাটার ও ফ্যামিলি প্ল্যাটারের আইটেমগুলো দারুণ সাজানো এবং সবার মন ভরে গেছে।",
+          "ডিকে স্পেশাল ফ্যামিলি প্ল্যাটার নিয়েছিলাম—স্বাদ, মান ও পরিমাণ সবই দারুণ ছিল।",
+          "বন্ধুদের আড্ডা বা ফ্যামিলি ডিনারের জন্য এখানকার প্ল্যাটারগুলো একদম পারফেক্ট।",
+          "একই প্ল্যাটারে এতগুলো মজার আইটেম এত সাশ্রয়ী দামে পাওয়া সত্যিই দারুণ।"
+        ],
+        duck: [
+          "হাঁস ভুনা আর মেজবানি গরুর মাংসের ঝাল-মসলার স্বাদ অসাধারণ লেগেছে।",
+          "গরম ভাত বা খিচুড়ির সাথে এখানকার হাঁস ভুনা ও বিফ কালা ভুনা একদম জমে গেছে।",
+          "বিফ কালা ভুনা আর হাঁস ভুনার স্বাদটা একদম ঘরোয়া ও খাঁটি মনে হয়েছে।",
+          "মাংসের প্রতিটি পিস খুব সুন্দরভাবে রান্না করা ছিল, বিশেষ করে হাঁস ভুনাটা দারুণ।"
+        ],
+        bbq: [
+          "তান্দুরি চিকেন, নান আর জালি কাবাবের স্মোকি ফ্লেভার খুব দারুণ ছিল।",
+          "সিজলিং আর বারবিকিউ আইটেমগুলো গরম গরম পরিবেশন করেছে, স্বাদ দারুণ।",
+          "চিকেন তন্দুরি ও কাবাবের মান সত্যিই চমৎকার, মসলার ঘ্রাণ খুব ভালো লেগেছে।",
+          "রাতের ডিনারে নান আর তান্দুরি গ্রিল খেয়ে সবাই খুব প্রশংসা করেছে।"
+        ],
+        cafe: [
+          "এখানকার শাহী লাচ্ছি, কোল্ড কফি আর মোমো-বার্গার স্ন্যাকসগুলো দারুণ মজার।",
+          "বিকেলের আড্ডায় কফি, পাস্তা আর মোমো খেলাম—দাম ও স্বাদ দুটোই ভালো।",
+          "কফির ফ্লেভার আর ঠান্ডা লাচ্ছির স্বাদ সত্যিই রিফ্রেশিং ছিল।",
+          "চাইনিজ, স্যুপ, চাউমিন ও ফাস্ট ফুড আইটেমগুলো বাচ্চাদেরও খুব পছন্দ হয়েছে।"
+        ],
+        hall: [
+          "এদের ৩,৫০০ স্কয়ার ফিট AC কনভেনশন হলটি বেশ বড়, গোছানো ও অনুষ্ঠান আয়োজনের জন্য দারুণ।",
+          "পারিবারিক অনুষ্ঠান ও বৌভাত/জন্মদিনের জন্য এখানকার AC কনভেনশন হলের পরিবেশ খুব সুন্দর।",
+          "কনভেনশন হলের ডেকোরেশন, ক্যাটারিং খাবার আর লাইটিং সবকিছুই প্রশংসনীয় ছিল।",
+          "নাঙ্গলকোট এলাকায় এসি পার্টি সেন্টার ও কনভেনশন হল হিসেবে ঢালুয়া কিচেন দারুণ সুবিধা দিচ্ছে।"
+        ],
+        delivery: [
+          "বাসায় হোম ডেলিভারি অর্ডার করেছিলাম—সময়মতো গরম গরম খাবার আর ভালো প্যাকেজিং পেয়েছি।",
+          "অনলাইনে অর্ডার করার পর দ্রুত হোম ডেলিভারি পেয়ে খুব খুশি হয়েছি, খাবারের স্বাদ অটুট ছিল।",
+          "৬ কিমির মধ্যে এত সুন্দর হোম ডেলিভারি সার্ভিস ঢালুয়া ও নাঙ্গলকোটের জন্য বড় সুবিধা।",
+          "পার্সেল ও হোম ডেলিভারির প্যাকেজিং পরিচ্ছন্ন ছিল এবং খাবার একদম গরম অবস্থায় পৌঁছেছে।"
+        ]
+      },
+      envs: [
+        "সম্পূর্ণ শীতাতপ নিয়ন্ত্রিত (AC) পরিষ্কার ডাইনিং ও স্টাফদের ভদ্র ব্যবহার খুব ভালো লেগেছে।",
+        "পরিচ্ছন্ন বসার ব্যবস্থা, সুন্দর লাইটিং আর দ্রুত সার্ভিস পুরো অভিজ্ঞতাকে আরও সুন্দর করেছে।",
+        "স্টাফরা খুবই আন্তরিক এবং অর্ডার দেওয়ার পর বেশি অপেক্ষা করতে হয়নি।",
+        "পরিবার ও বাচ্চাদের নিয়ে আরামে বসার মতো নিরিবিলি ও পরিষ্কার পরিবেশ রয়েছে।",
+        "খাবারের মান অনুযায়ী দামটাও বেশ সাশ্রয়ী ও যুক্তিসংগত মনে হয়েছে।",
+        "রূফটপ আর AC ফ্যামিলি ডাইনিং—দুটো অংশই খুব পরিপাটি করে সাজানো।",
+        "হাইজিন ও পরিচ্ছন্নতার দিকে এদের বিশেষ খেয়াল চোখে পড়ার মতো।",
+        "অর্ডার সার্ভিস বেশ ফাস্ট ছিল এবং প্রতিটি খাবার ফ্রেশ গরম পরিবেশন করেছে।",
+        "শান্ত ফ্যামিলি পরিবেশ ও সুন্দর অভ্যর্থনায় সবাই বেশ স্বাচ্ছন্দ্য বোধ করেছি।",
+        "ডাইনিং এরিয়া খোলামেলা ও গোছানো, তাই ফ্যামিলি গেট-টুগেদারের জন্য দারুণ।"
+      ],
+      closers: [
+        "নাঙ্গলকোট ও ঢালুয়া বাইপাস দিয়ে গেলে অবশ্যই ঢালুয়া কিচেন ট্রাই করবেন!",
+        "ইনশাআল্লাহ পরিবার নিয়ে খুব শীঘ্রই আবার আসব। সবার জন্য রিকমেন্ডেড!",
+        "ভালো খাবার ও সুন্দর পরিবেশের জন্য Dhalua Kitchen-কে ৫ স্টার!",
+        "নাঙ্গলকোটে ফ্যামিলি ডাইনিংয়ের জন্য নিঃসন্দেহে সেরা জায়গা।",
+        "এমন মান ধরে রাখলে বারবার আসতে ইচ্ছে করবে—শুভকামনা রইলো।",
+        "বন্ধু ও পরিবারের সবার সাথে যাওয়ার জন্য হাইলি রিকমেন্ডেড।",
+        "স্বাদ, সার্ভিস ও পরিবেশ—সব মিলিয়ে ১০/১০ অভিজ্ঞতা!",
+        "আশা করি আগামীতেও একইরকম চমৎকার মান বজায় থাকবে।",
+        "যারা ভালো হালাল খাবার খুঁজছেন তাদের জন্য সেরা ঠিকানা।",
+        "দারুণ অভিজ্ঞতার জন্য Dhalua Kitchen টিমকে আন্তরিক ধন্যবাদ!"
+      ]
+    },
+    en: {
+      openers: [
+        "Dhalua Kitchen at Dhalua Bypass is easily one of the best family restaurants near Nangalkot.",
+        "Had a wonderful dining experience with my family at Dhalua Kitchen in Nangalkot, Cumilla.",
+        "If you are looking for 100% halal quality food near Nangalkot, Dhalua Kitchen is a top choice.",
+        "Visited Dhalua Kitchen with friends and everyone genuinely enjoyed the food and vibe.",
+        "Really impressed with the food quality and hospitality at Dhalua Kitchen.",
+        "One of the cleanest and most reliable family dining spots around Dhalua Bypass.",
+        "We stopped by Dhalua Kitchen for dinner and were pleasantly surprised by the taste.",
+        "A great addition to Nangalkot—Dhalua Kitchen delivers consistent flavor every visit.",
+        "Loved spending an evening at Dhalua Kitchen with great food and cozy AC seating.",
+        "Always a pleasure dining at Dhalua Kitchen—fresh dishes and warm service every time."
+      ],
+      dishes: {
+        biryani: [
+          "Their Mutton Kacchi Biryani and Shahi Morog Polao were aromatic, tender, and full of authentic flavor.",
+          "The Kacchi Biryani and Chicken Roast tasted super fresh with well-balanced spices.",
+          "Portion sizes for their Biryani and Polao dishes are generous and truly satisfying.",
+          "Easily some of the best Kacchi Biryani you can find in the Nangalkot and Cumilla area."
+        ],
+        khichuri: [
+          "The Beef Bhuna Khichuri and Tandoori Khichuri were piping hot and packed with rich taste.",
+          "Really loved their Khichuri paired with tender beef bhuna—comfort food done right.",
+          "Their Tandoori Khichuri has a unique smoky flavor that keeps you coming back.",
+          "Freshly cooked Khichuri with perfectly spiced meat—definitely worth ordering."
+        ],
+        platter: [
+          "We ordered the Sagrana Platter and Family Platter—great variety and delicious taste across every item.",
+          "Their DK Special Family Platter is ideal for groups and offers awesome value for money.",
+          "Every item in the platter was served hot, crispy, and nicely presented.",
+          "Sharing a family platter here with loved ones was a total delight."
+        ],
+        duck: [
+          "Their Duck Bhuna (Hash Bhuna) and Beef Kala Bhuna had rich, authentic traditional spices.",
+          "The Mezbani Beef and Duck Bhuna were cooked to perfection and tasted amazing.",
+          "Rich, flavorful Beef Kala Bhuna that pairs wonderfully with rice or khichuri.",
+          "Loved the tender meat and bold traditional Bangladeshi seasoning in their bhuna dishes."
+        ],
+        bbq: [
+          "The Tandoori Chicken, Naan, and Jali Kabab had a great smoky char and juicy texture.",
+          "Their Sizzling and BBQ items arrived steaming hot and tasted fantastic.",
+          "Tandoori grill and kababs here are super flavorful without being overly oily.",
+          "Great dinner combo with soft naan and freshly grilled tandoori chicken."
+        ],
+        cafe: [
+          "Their Shahi Lassi, Cold Coffee, Momo, and Burgers are awesome for an evening hangout.",
+          "Enjoyed freshly brewed coffee, pasta, and snacks with friends at very fair prices.",
+          "The Shahi Lassi was thick and refreshing, and the fast food tasted crisp and fresh.",
+          "Great selection of Chinese, soup, chowmein, and cafe drinks that kids also love."
+        ],
+        hall: [
+          "Their 3,500 sq ft AC Convention Hall is spacious, modern, and well-suited for family events.",
+          "Attended a program in their AC Convention Hall—clean setup, great catering, and comfortable seating.",
+          "A very convenient venue in Nangalkot for weddings, birthdays, and corporate meetings.",
+          "The hall ambiance, lighting, and food arrangement made our event smooth and memorable."
+        ],
+        delivery: [
+          "Ordered home delivery and received hot, neatly packed food right on time.",
+          "Super convenient 6km home delivery around Dhalua and Nangalkot with fresh taste intact.",
+          "Quick response, clean parcel packaging, and delicious food delivered right to our doorstep.",
+          "Very happy with their timely home delivery service and generous food portions."
+        ]
+      },
+      envs: [
+        "The AC family dining hall is spotless and the staff members are polite and attentive.",
+        "Clean seating, pleasant lighting, and quick table service made the visit super comfortable.",
+        "Prices are very reasonable considering the food quality and clean environment.",
+        "Friendly staff, short waiting time, and great attention to hygiene.",
+        "Comfortable seating for families and kids with a calm, welcoming atmosphere.",
+        "Both the AC dining space and rooftop setup look neat and well maintained.",
+        "Everything was served hot and fresh with courteous hospitality.",
+        "Well-organized service and a very hygienic dining space.",
+        "Great value for money with zero compromise on cleanliness or taste.",
+        "Relaxed ambiance that works equally well for family dinners and casual hangouts."
+      ],
+      closers: [
+        "Highly recommended whenever you are near Dhalua Bypass or Nangalkot!",
+        "Definitely coming back again with family—deserves a full 5 stars!",
+        "A must-visit restaurant in Nangalkot, Cumilla for quality halal food.",
+        "Keep up the great standard—thank you Dhalua Kitchen team!",
+        "Five stars for taste, cleanliness, and warm service!",
+        "Will surely recommend Dhalua Kitchen to friends and relatives.",
+        "10/10 experience overall—look forward to our next visit.",
+        "Hands down one of the nicest dining places in the area.",
+        "Thanks for a lovely meal and great hospitality!",
+        "Strongly recommended for family dinners and celebrations."
+      ]
+    }
+  };
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function safeHttpUrl(u, fallback) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : (fallback || "");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._revToastT);
+    window._revToastT = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  // Exact same deterministic 64-bit FNV-1a hash as Code.gs (hashReviewText_)!
+  function normalizeReviewFingerprint(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[\s!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~।,–—""''…]+/g, "")
+      .trim();
+  }
+  function hashReviewText(text) {
+    const clean = normalizeReviewFingerprint(text);
+    if (!clean) return "";
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 ^= (ch + (i & 0xff));
+      h2 = Math.imul(h2, 0x01000193) >>> 0;
+    }
+    return ("00000000" + h1.toString(16)).slice(-8) + ("00000000" + h2.toString(16)).slice(-4);
+  }
+
+  // Device & Browser Auto-Detection (Android Standard vs iPhone/iOS/In-App WebViews)
+  function detectDeviceBehavior() {
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isInApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|imo|Messenger|Snapchat|Twitter|MicroMessenger|; wv\)/i.test(ua);
+    const isAndroid = /Android/i.test(ua) && !isIOS;
+    const canAutoJump = isAndroid && !isInApp;
+    return { isIOS, isInApp, isAndroid, canAutoJump };
+  }
+
+  // Local Claimed Persistence (so even offline or instant reload never repeats a copied review)
+  function loadLocalClaimed() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("dk_claimed_reviews_v1") || "{}");
+      if (Array.isArray(raw.ids)) raw.ids.forEach(x => usedIdsSet.add(String(x).toUpperCase()));
+      if (Array.isArray(raw.hashes)) raw.hashes.forEach(x => usedHashesSet.add(String(x).toLowerCase()));
+    } catch (e) {}
+  }
+  function saveLocalClaimed(id, hash) {
+    if (id) usedIdsSet.add(String(id).toUpperCase());
+    if (hash) usedHashesSet.add(String(hash).toLowerCase());
+    try {
+      localStorage.setItem("dk_claimed_reviews_v1", JSON.stringify({
+        ids: Array.from(usedIdsSet).slice(-1200),
+        hashes: Array.from(usedHashesSet).slice(-1200)
+      }));
+    } catch (e) {}
+  }
+
+  // Theme Sync (matches main site)
+  function applyTheme(t) {
+    const isDark = t === "midnight";
+    document.documentElement.setAttribute("data-theme", isDark ? "midnight" : "emerald");
+    document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    const meta = document.getElementById("metaThemeColor");
+    if (meta) meta.setAttribute("content", isDark ? "#0B1220" : "#EAEFF5");
+    try { localStorage.setItem("dk_theme", isDark ? "midnight" : "emerald"); } catch (e) {}
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "emerald";
+    applyTheme(cur === "midnight" ? "emerald" : "midnight");
+  }
+
+  function applyUiStrings() {
+    const isEn = revLang === "en";
+    document.getElementById("btnLangBn").classList.toggle("active", !isEn);
+    document.getElementById("btnLangEn").classList.toggle("active", isEn);
+    document.getElementById("hdrName").textContent = isEn ? "Dhalua Kitchen" : "ঢালুয়া কিচেন";
+    document.getElementById("hdrSub").textContent = isEn ? "1-Tap Review Hub" : "১-ট্যাপ রিভিউ হাব";
+    document.getElementById("hdrMenuBtn").textContent = isEn ? "🍽️ Menu" : "🍽️ মেনু";
+    document.getElementById("heroTitle").textContent = isEn
+      ? "Share Your Experience on Google Maps"
+      : "আপনার মূল্যবান অভিজ্ঞতা Google Maps-এ শেয়ার করুন";
+    document.getElementById("heroSub").textContent = isEn
+      ? "Tap any unique review below to copy & paste on Google Maps in 1 step — or write your own directly."
+      : "নিচের যেকোনো একটি ফ্রেশ ইউনিক রিভিউ ১ ট্যাপে কপি করে Google Maps-এ পেস্ট করে পোস্ট করুন — অথবা সরাসরি নিজে লিখুন।";
+    document.getElementById("topDirectMapsBtn").textContent = isEn
+      ? "⚡ Write Directly on Google Maps →"
+      : "⚡ সরাসরি Google Maps-এ নিজে লিখুন →";
+    document.getElementById("listHeading").textContent = isEn
+      ? "✨ Fresh Unique Review Suggestions"
+      : "✨ আপনার জন্য ইউনিক রিভিউ সাজেশন";
+    document.getElementById("btnShuffleReviews").textContent = isEn
+      ? "🔄 Show More Fresh Suggestions"
+      : "🔄 নতুন আরও রিভিউ সাজেশন দেখুন";
+    document.getElementById("fabLabel").textContent = isEn ? "Direct Review" : "সরাসরি রিভিউ দিন";
+    renderTopicChips();
+  }
+
+  function setReviewLang(lang) {
+    revLang = lang === "en" ? "en" : "bn";
+    try { localStorage.setItem("dk_rev_lang", revLang); } catch (e) {}
+    applyUiStrings();
+    refreshBatchSuggestions(false);
+  }
+
+  function renderTopicChips() {
+    const strip = document.getElementById("topicChipStrip");
+    strip.innerHTML = TOPICS.map(tp =>
+      `<button type="button" class="topic-chip ${activeTopic === tp.id ? 'active' : ''}" onclick="selectTopic('${tp.id}')">${escapeHtml(revLang === "en" ? tp.en : tp.bn)}</button>`
+    ).join("");
+  }
+
+  function selectTopic(topicId) {
+    activeTopic = topicId;
+    renderTopicChips();
+    refreshBatchSuggestions(false);
+  }
+
+  function generateSingleUniqueSuggestion(excludeLocalIds) {
+    const langKey = revLang;
+    const p = POOL[langKey];
+    const dishCats = activeTopic === "all" ? Object.keys(p.dishes) : [activeTopic];
+    const prefix = langKey.toUpperCase();
+
+    for (let attempt = 0; attempt < 90; attempt++) {
+      const cat = dishCats[Math.floor(Math.random() * dishCats.length)];
+      const dishList = p.dishes[cat] || p.dishes.biryani;
+      const oIdx = Math.floor(Math.random() * p.openers.length);
+      const dIdx = Math.floor(Math.random() * dishList.length);
+      const eIdx = Math.floor(Math.random() * p.envs.length);
+      const cIdx = Math.floor(Math.random() * p.closers.length);
+
+      const id = `${prefix}-${cat.slice(0, 3).toUpperCase()}-${oIdx}-${dIdx}-${eIdx}-${cIdx}`;
+      if (usedIdsSet.has(id) || (excludeLocalIds && excludeLocalIds.has(id))) continue;
+
+      const text = `${p.openers[oIdx]} ${dishList[dIdx]} ${p.envs[eIdx]} ${p.closers[cIdx]}`;
+      const hash = hashReviewText(text);
+      if (usedHashesSet.has(hash)) continue;
+
+      const topicObj = TOPICS.find(t => t.id === cat) || TOPICS[0];
+      return {
+        id: id,
+        hash: hash,
+        cat: cat,
+        catLabel: revLang === "en" ? topicObj.en : topicObj.bn,
+        text: text,
+        editing: false
+      };
+    }
+    return null;
+  }
+
+  function refreshBatchSuggestions(showFeedback) {
+    const picked = [];
+    const seenBatch = new Set();
+    for (let i = 0; i < 5; i++) {
+      const item = generateSingleUniqueSuggestion(seenBatch);
+      if (item) {
+        seenBatch.add(item.id);
+        picked.push(item);
+      }
+    }
+    currentBatch = picked;
+    renderSuggestionCards();
+    if (showFeedback) {
+      showToast(revLang === "en" ? "✨ Fresh unique suggestions loaded!" : "✨ নতুন ইউনিক রিভিউ সাজেশন লোড হয়েছে!");
+    }
+  }
+
+  function renderSuggestionCards() {
+    const wrap = document.getElementById("reviewSuggestionsList");
+    const isEn = revLang === "en";
+    if (!currentBatch.length) {
+      wrap.innerHTML = `<div class="rev-card" style="text-align:center;">
+        <p class="rev-text">${isEn ? "Tap below to write your own review directly on Google Maps." : "নিচের বাটনে চাপ দিয়ে সরাসরি Google Maps-এ আপনার নিজের রিভিউ লিখুন।"}</p>
+        <a class="direct-cta" href="${escapeHtml(DIRECT_GOOGLE_REVIEW_URL)}" rel="noopener">⭐ Google Maps →</a>
+      </div>`;
+      return;
+    }
+    wrap.innerHTML = currentBatch.map((item, idx) => `
+      <article class="rev-card" id="revCard_${idx}">
+        <div class="rev-card-top">
+          <span class="rev-cat-tag">${escapeHtml(item.catLabel)}</span>
+          <button type="button" class="rev-edit-btn" onclick="toggleCardEdit(${idx})">${item.editing ? (isEn ? "✓ Done" : "✓ ঠিক আছে") : (isEn ? "✏️ Edit" : "✏️ এডিট")}</button>
+        </div>
+        ${item.editing
+          ? `<textarea class="rev-edit-area" id="revEdit_${idx}" oninput="updateCardText(${idx}, this.value)">${escapeHtml(item.text)}</textarea>`
+          : `<p class="rev-text">${escapeHtml(item.text)}</p>`}
+        <button type="button" class="rev-copy-btn" onclick="claimCopyAndReview(${idx})">
+          📋 ${isEn ? "Copy & Open Google Maps Review →" : "কপি ও Google Maps-এ রিভিউ দিন →"}
+        </button>
+      </article>
+    `).join("");
+  }
+
+  function toggleCardEdit(idx) {
+    if (!currentBatch[idx]) return;
+    currentBatch[idx].editing = !currentBatch[idx].editing;
+    renderSuggestionCards();
+    if (currentBatch[idx].editing) {
+      const ta = document.getElementById("revEdit_" + idx);
+      if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
+  }
+
+  function updateCardText(idx, val) {
+    if (currentBatch[idx]) currentBatch[idx].text = val;
+  }
+
+  async function tryCopyToClipboard(text) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function sendClaimToBackend(templateId, textHash, reviewText) {
+    const payload = JSON.stringify({
+      action: "claim_review_template",
+      templateId: templateId,
+      textHash: textHash,
+      reviewText: reviewText
+    });
+    try {
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: "text/plain;charset=utf-8" });
+          navigator.sendBeacon(API_URL, blob);
+        }
+      } catch (_be) {}
+    }
+  }
+
+  async function claimCopyAndReview(idx) {
+    const item = currentBatch[idx];
+    if (!item) return;
+    const finalText = String(item.text || "").trim();
+    if (!finalText) return;
+    const finalHash = hashReviewText(finalText);
+
+    // 1) Copy to clipboard
+    const copiedOk = await tryCopyToClipboard(finalText);
+
+    // 2) Claim & Burn permanently (local + server) so this review NEVER appears again!
+    saveLocalClaimed(item.id, finalHash);
+    saveLocalClaimed(item.id, item.hash);
+    sendClaimToBackend(item.id, finalHash, finalText);
+
+    // Replace this claimed card immediately with a fresh unseen suggestion
+    const usedNow = new Set(currentBatch.map(x => x.id));
+    const replacement = generateSingleUniqueSuggestion(usedNow);
+    if (replacement) currentBatch[idx] = replacement;
+    else currentBatch.splice(idx, 1);
+    renderSuggestionCards();
+
+    // 3) Smart Device Auto-Detect Confirmation Box
+    openConfirmModal(finalText, copiedOk);
+  }
+
+  function cancelAutoJump() {
+    clearTimeout(autoJumpTimer);
+    clearInterval(autoJumpInterval);
+    autoJumpTimer = null;
+    autoJumpInterval = null;
+  }
+
+  function openConfirmModal(text, copiedOk) {
+    cancelAutoJump();
+    const dev = detectDeviceBehavior();
+    const isEn = revLang === "en";
+
+    const modIcon = document.getElementById("modIcon");
+    const modTitle = document.getElementById("modTitle");
+    const modMsg = document.getElementById("modMsg");
+    const modSteps = document.getElementById("modSteps");
+    const modCd = document.getElementById("modCountdown");
+    const modPrev = document.getElementById("modTextPreview");
+    const modGo = document.getElementById("modGoMapsBtn");
+
+    modPrev.value = text;
+    modGo.href = DIRECT_GOOGLE_REVIEW_URL;
+    document.getElementById("modCopyAgainBtn").textContent = isEn ? "📋 Copy Again" : "📋 আবার কপি";
+    document.getElementById("modCloseBtn").textContent = isEn ? "✕ Close" : "✕ বন্ধ করুন";
+
+    if (copiedOk && dev.canAutoJump) {
+      // Case A: Android Chrome / Edge / Samsung standard browser -> Auto-open Google Maps after 1.5s!
+      modIcon.textContent = "✅";
+      modTitle.textContent = isEn ? "Review Copied!" : "কপি হয়েছে! এখন লেখাটি পেস্ট করবেন";
+      modMsg.textContent = isEn
+        ? "Opening Google Maps automatically — tap the review box, Paste & Post!"
+        : "আপনার অ্যান্ড্রয়েড ফোনে অটোমেটিক Google Maps খুলছে — রিভিউ বক্সে চেপে ধরে Paste (পেস্ট) করে Post করুন।";
+      modSteps.innerHTML = isEn
+        ? "1. Tap ⭐ 5 stars in Google Maps<br>2. Tap the text box & press <strong>Paste</strong><br>3. Tap <strong>Post</strong> — Thank you!"
+        : "১. Google Maps খুললে ⭐ স্টার সিলেক্ট করুন<br>২. লেখার বক্সে চাপ দিয়ে ধরে <strong>Paste (পেস্ট)</strong> করুন<br>৩. <strong>Post</strong> বাটনে চাপুন — ধন্যবাদ!";
+      modGo.textContent = isEn ? "⭐ Open Google Maps Now →" : "⭐ এখনই Google Maps খুলুন →";
+      modCd.classList.remove("hidden");
+      let secs = 2;
+      modCd.textContent = isEn ? `⏳ Opening Google Maps in ${secs}s...` : `⏳ ${secs} সেকেন্ডে অটো Google Maps খুলছে...`;
+      autoJumpInterval = setInterval(() => {
+        secs--;
+        if (secs > 0) {
+          modCd.textContent = isEn ? `⏳ Opening Google Maps in ${secs}s...` : `⏳ ${secs} সেকেন্ডে অটো Google Maps খুলছে...`;
+        } else {
+          clearInterval(autoJumpInterval);
+          modCd.textContent = isEn ? "🚀 Opening Google Maps..." : "🚀 Google Maps খুলছে...";
+        }
+      }, 800);
+      autoJumpTimer = setTimeout(() => {
+        cancelAutoJump();
+        window.location.href = DIRECT_GOOGLE_REVIEW_URL;
+      }, 1550);
+    } else if (copiedOk) {
+      // Case B: iPhone (Safari) / In-App Browser (FB, Messenger, WhatsApp, imo) / Desktop -> Clear manual tap button!
+      modIcon.textContent = "✅";
+      modTitle.textContent = isEn ? "Review Copied! Tap Review Below" : "কপি হয়েছে! রিভিউ ক্লিক করুন";
+      modMsg.textContent = isEn
+        ? "Tap the 'Google Maps Review' button below and Paste your copied review into the box."
+        : "নিচের '⭐ Google Maps রিভিউ ক্লিক করুন' বাটনে চাপ দিন এবং রিভিউ বক্সে লেখাটি Paste (পেস্ট) করে পোস্ট করুন।";
+      modSteps.innerHTML = isEn
+        ? "1. Tap <strong>⭐ Click Google Maps Review</strong> below<br>2. Select stars & tap <strong>Paste</strong> inside the box<br>3. Tap <strong>Post</strong>!"
+        : "১. নিচের <strong>⭐ Google Maps রিভিউ ক্লিক করুন</strong> বাটনে চাপুন<br>২. স্টার দিয়ে লেখার বক্সে <strong>Paste (পেস্ট)</strong> করুন<br>৩. <strong>Post</strong> চাপুন — ধন্যবাদ!";
+      modGo.textContent = isEn ? "⭐ Click Google Maps Review →" : "⭐ Google Maps রিভিউ ক্লিক করুন →";
+      modCd.classList.add("hidden");
+    } else {
+      // Case C: Clipboard blocked on restricted browser -> Pre-selected textarea + tap button
+      modIcon.textContent = "📋";
+      modTitle.textContent = isEn ? "Copy & Click Google Review" : "কপি করে রিভিউ ক্লিক করুন";
+      modMsg.textContent = isEn
+        ? "Your browser blocked auto-copy. Tap 'Copy Again' or copy the selected text below, then tap the Review button."
+        : "এই ব্রাউজারে অটো-কপি সীমিত — নিচের সিলেক্ট করা লেখাটি কপি করে '⭐ Google Maps রিভিউ ক্লিক করুন' বাটনে চাপুন এবং পেস্ট করুন।";
+      modSteps.innerHTML = isEn
+        ? "1. Copy the text below<br>2. Tap <strong>⭐ Click Google Maps Review</strong><br>3. <strong>Paste & Post</strong> on Google Maps!"
+        : "১. নিচের বক্স থেকে লেখাটি কপি করুন<br>২. <strong>⭐ Google Maps রিভিউ ক্লিক করুন</strong> বাটনে চাপুন<br>৩. রিভিউ বক্সে <strong>Paste</strong> করে পোস্ট করুন!";
+      modGo.textContent = isEn ? "⭐ Google Maps Review →" : "⭐ Google Maps রিভিউ ক্লিক করুন →";
+      modCd.classList.add("hidden");
+    }
+
+    document.getElementById("reviewConfirmModal").classList.add("open");
+    if (!copiedOk) {
+      setTimeout(() => { try { modPrev.focus(); modPrev.select(); } catch (e) {} }, 120);
+    }
+  }
+
+  async function copyModalPreviewAgain() {
+    const txt = document.getElementById("modTextPreview").value;
+    const ok = await tryCopyToClipboard(txt);
+    showToast(ok
+      ? (revLang === "en" ? "✅ Copied! Now tap Review & Paste" : "✅ কপি হয়েছে! এখন রিভিউ বাটনে চেপে পেস্ট করুন")
+      : (revLang === "en" ? "Please select & copy text manually" : "অনুগ্রহ করে লেখাটি সিলেক্ট করে কপি করুন"));
+  }
+
+  function closeConfirmModal() {
+    cancelAutoJump();
+    document.getElementById("reviewConfirmModal").classList.remove("open");
+  }
+
+  async function syncServerReviewState() {
+    const bdg = document.getElementById("syncBadge");
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_review_helper_state" })
+      });
+      const d = await res.json();
+      if (!d || !d.ok) return;
+
+      if (d.directGoogleReviewUrl && /^https?:\/\//i.test(d.directGoogleReviewUrl)) {
+        DIRECT_GOOGLE_REVIEW_URL = d.directGoogleReviewUrl;
+        ["topDirectMapsBtn", "floatingMapsBtn", "modGoMapsBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = DIRECT_GOOGLE_REVIEW_URL;
+        });
+      }
+      if (d.menuHomeUrl && /^https?:\/\//i.test(d.menuHomeUrl)) {
+        const m1 = document.getElementById("homeMenuLink"), m2 = document.getElementById("hdrMenuBtn");
+        if (m1) m1.href = safeHttpUrl(d.menuHomeUrl, "../index.html");
+        if (m2) m2.href = safeHttpUrl(d.menuHomeUrl, "../index.html");
+      }
+      if (Array.isArray(d.usedIds)) d.usedIds.forEach(x => usedIdsSet.add(String(x).toUpperCase()));
+      if (Array.isArray(d.usedHashes)) d.usedHashes.forEach(x => usedHashesSet.add(String(x).toLowerCase()));
+
+      // Re-filter current cards if any just-fetched server hash/id collided
+      const hasCollision = currentBatch.some(c => usedIdsSet.has(c.id) || usedHashesSet.has(c.hash));
+      if (hasCollision) refreshBatchSuggestions(false);
+      if (bdg) {
+        const filteredCnt = usedIdsSet.size + usedHashesSet.size;
+        bdg.textContent = revLang === "en"
+          ? `✅ 100% Unique (${filteredCnt} filtered)`
+          : `✅ ১০০% ইউনিক (${filteredCnt}টি ফিল্টার্ড)`;
+      }
+    } catch (e) {
+      if (bdg) bdg.textContent = revLang === "en" ? "✅ Unique Mode Active" : "✅ ইউনিক মোড চালু";
+    }
+  }
+
+  // Boot immediately (0ms initial render + async server filter sync!)
+  applyTheme(localStorage.getItem("dk_theme") || "emerald");
+  loadLocalClaimed();
+  applyUiStrings();
+  refreshBatchSuggestions(false);
+  syncServerReviewState();
+</script>
 </body>
 </html>
