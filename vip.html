@@ -481,6 +481,8 @@
   <div class="toast" id="toast"></div>
 
 <script>
+  let VIP_RESTAURANT_FOOTER = "ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 01339-537338";
+  let VIP_RESTAURANT_TITLE = "DHALUA KITCHEN";
   const CRM_API_URL = "https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec";
   const CLEAN_VIP_URL = "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/vip/";
 
@@ -528,7 +530,7 @@
       ctx.fillStyle = "#e2f5ee"; ctx.font = "600 18px sans-serif";
       ctx.fillText("আপনার ইউনিক কুপন কোড ও QR নিচে দেওয়া হয়েছে", 360, 358);
       ctx.fillStyle = "#a7f3d0"; ctx.font = "700 17px sans-serif";
-      ctx.fillText("ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 01339-537338", 360, 396);
+      ctx.fillText(VIP_RESTAURANT_FOOTER, 360, 396);
       return c.toDataURL("image/jpeg", 0.78);
     } catch (e) {
       return "";
@@ -760,6 +762,13 @@
   (async function loadPublicConfig() {
     try {
       const data = await apiPost({ action: "get_public_config" });
+      if (data.restaurantInfo) {
+        const ri = data.restaurantInfo;
+        const addr = ri.addressBn || "ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা";
+        const ph = ri.phone || "01339-537338";
+        VIP_RESTAURANT_FOOTER = `${addr} • ${ph}`;
+        if (ri.nameEn) VIP_RESTAURANT_TITLE = String(ri.nameEn).toUpperCase();
+      }
       const hero = data.vipHeroOffer || {};
       if (hero.headline || data.welcomeOfferBn) {
         document.getElementById("offerHeadline").textContent = hero.headline || data.welcomeOfferBn;
@@ -1051,7 +1060,7 @@ ${cleanRef}`;
       ctx.fillStyle = "#f8c13a"; ctx.font = "800 27px sans-serif";
       ctx.fillText(`মেয়াদ: ${c.expiresAt} পর্যন্ত`, 450, 926);
       ctx.fillStyle = "#d1fae5"; ctx.font = "600 21px sans-serif";
-      ctx.fillText("ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 01339-537338", 450, 982);
+      ctx.fillText(VIP_RESTAURANT_FOOTER, 450, 982);
       ctx.fillText("বিল করার সময় কাউন্টারে এই QR কার্ড দেখান", 450, 1018);
 
       const fileName = `DK-VIP-${c.code}.jpg`;

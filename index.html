@@ -749,8 +749,8 @@
     .hero-clean-title { font-size: 1.16rem; font-weight: 900; line-height: 1.25; color: var(--ink); margin-bottom: 4px; }
     .hero-clean-title span { color: var(--coral); }
     .hero-clean-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.42; margin-bottom: 12px; }
-    .hero-clean-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .hero-act-btn {
+    .hero-clean-actions { display: flex; gap: 9px; }
+    .hero-act-btn { flex: 1;
       padding: 11px 10px; border-radius: 999px; border: 1px solid var(--line);
       font-size: 0.80rem; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -962,6 +962,92 @@
     .trk-step.curr {
       background: var(--coral-grad); color: #FFFFFF; opacity: 1;
       box-shadow: 0 6px 14px rgba(250, 82, 56, 0.30);
+    }
+
+    /* ==================== v4.2.4 COMPLETE ON/OFF GUARDRAILS & 3D TACTILE MENU ITEM CARDS ==================== */
+    body.dk-popular-off #popularSectionWrap { display: none !important; }
+    body.dk-cart-off #heroActDelBtn,
+    body.dk-cart-off #dkReorderBar,
+    body.dk-cart-off .qty-stepper,
+    body.dk-cart-off .sheet-qty { display: none !important; }
+    body.dk-addons-off #cartUpsellWrap { display: none !important; }
+
+    /* True Layered 3D Menu Item Cards (Grid, List & Popular Cards) */
+    .dish-card, .grid-card, .pop-card {
+      background: var(--surface-grad) !important;
+      border: 1.5px solid var(--line) !important;
+      border-radius: 24px !important;
+      box-shadow:
+        -6px -6px 14px rgba(255, 255, 255, 0.94),
+        0 14px 26px rgba(136, 152, 178, 0.34),
+        0 3px 6px rgba(15, 23, 42, 0.08),
+        inset 0 2px 2px rgba(255, 255, 255, 0.96),
+        inset 0 -3px 6px rgba(148, 163, 184, 0.16) !important;
+      transform: translateY(0) translateZ(0);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease !important;
+      position: relative;
+    }
+    [data-theme="midnight"] .dish-card,
+    [data-theme="midnight"] .grid-card,
+    [data-theme="midnight"] .pop-card {
+      box-shadow:
+        -4px -4px 12px rgba(38, 62, 102, 0.30),
+        0 16px 30px rgba(2, 6, 16, 0.72),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.45) !important;
+    }
+    .dish-card:hover, .grid-card:hover, .pop-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        -8px -8px 18px rgba(255, 255, 255, 0.96),
+        0 20px 34px rgba(130, 148, 178, 0.42),
+        inset 0 2px 3px rgba(255, 255, 255, 0.98) !important;
+    }
+    .dish-card:active, .grid-card:active, .pop-card:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: var(--shadow-in) !important;
+    }
+
+    /* 3D Floating Inset Food Frame inside Grid Cards */
+    .dish-card.grid-card { padding: 8px 8px 10px !important; overflow: visible !important; }
+    .dish-card.grid-card > div:first-child {
+      border-radius: 18px; overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+      background: var(--surface-soft);
+    }
+    [data-theme="midnight"] .dish-card.grid-card > div:first-child {
+      border-color: rgba(148, 184, 255, 0.22);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.58);
+    }
+    .grid-card-media { border-radius: 16px; }
+    .grid-card-body { padding: 10px 4px 2px !important; }
+
+    /* 3D Floating Glass Portion Pill & Raised Price Pill */
+    .grid-portion-pill {
+      background: rgba(15, 23, 42, 0.68) !important;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .grid-card-price, .dish-price {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface); box-shadow: var(--shadow-in);
+      color: var(--coral) !important; font-weight: 900 !important;
+    }
+    .grid-add-btn {
+      width: 34px !important; height: 34px !important;
+      box-shadow: 0 7px 15px rgba(250, 82, 56, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.55) !important;
+    }
+    .pop-media {
+      box-shadow: 0 12px 22px rgba(15, 23, 42, 0.24), inset 0 2px 4px rgba(255, 255, 255, 0.8) !important;
+      border: 3px solid var(--line) !important;
+    }
+    .dish-media {
+      border-radius: 18px !important;
+      border: 1.5px solid var(--line) !important;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18) !important;
     }
   </style>
 </head>
@@ -1939,8 +2025,13 @@
           if (hs && lang === "bn") hs.textContent = r.taglineBn;
         }
         if (r.hallInfoBn) {
+          I18N.bn.hallSub = r.hallInfoBn;
           const hSub = document.getElementById("hallHeroSub");
           if (hSub && lang === "bn") hSub.textContent = r.hallInfoBn;
+        }
+        if (r.addressEn && lang === "en") {
+          const locEl = document.getElementById("hdrLocLabel");
+          if (locEl) locEl.textContent = I18N.en.hdrLoc;
         }
         updateOpenStatus();
         renderMapOverlayInfo();
@@ -1996,8 +2087,7 @@
           const ob = document.getElementById("dkLiveOfferBar");
           if (ob) ob.classList.remove("show");
         }
-        const popWrap = document.getElementById("popularSectionWrap");
-        if (popWrap) popWrap.style.display = (sf.popular === false) ? "none" : "";
+        document.body.classList.toggle("dk-popular-off", sf.popular === false);
         const hallViewEl = document.getElementById("hallView");
         const hallTabBtn = document.querySelector('.dock-btn[data-tab="hallView"]');
         if (hallTabBtn) hallTabBtn.style.display = (sf.hall === false) ? "none" : "";
@@ -2839,136 +2929,6 @@
       activeCartOrderType = "PICKUP";
     }
     populateDeliveryControls();
-
-  // ==================== v4.2.3 AUTO-SAVED ADDRESS, 1-TAP RE-ORDER & LIVE ORDER TRACKER ====================
-  function restoreSavedDeliveryProfile() {
-    try {
-      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
-      if (!saved) return;
-      const setV = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
-      setV("customerName", saved.name);
-      setV("customerPhone", saved.phone);
-      if (saved.zoneId && document.getElementById("delZoneSelect")) {
-        document.getElementById("delZoneSelect").value = saved.zoneId;
-        populateVillageDropdown();
-      }
-      setV("delVillageSelect", saved.village);
-      setV("delAddressNote", saved.addressNote);
-      if (saved.payMode) activeDelPayMode = saved.payMode;
-    } catch (e) {}
-  }
-
-  function saveCustomerDeliveryProfile(name, phone, zoneId, village, addressNote, payMode, orderId, itemsArr) {
-    try {
-      localStorage.setItem("dk_saved_customer_v423", JSON.stringify({
-        name, phone, zoneId, village, addressNote, payMode, lastOrderId: orderId || ""
-      }));
-      if (Array.isArray(itemsArr) && itemsArr.length) {
-        localStorage.setItem("dk_last_order_v423", JSON.stringify({
-          orderId: orderId || "",
-          items: itemsArr.map(i => ({ id: i.id, nameEn: i.nameEn, nameBn: i.nameBn, price: i.price, qty: i.qty, notes: i.notes || "" }))
-        }));
-      }
-      renderReorderBanner();
-    } catch (e) {}
-  }
-
-  function renderReorderBanner() {
-    const bar = document.getElementById("dkReorderBar");
-    const sub = document.getElementById("dkReorderSub");
-    const ttl = document.getElementById("dkReorderTitle");
-    const btn = document.getElementById("dkReorderBtn");
-    if (!bar || !sub) return;
-    try {
-      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
-      if (!last || !Array.isArray(last.items) || !last.items.length) { bar.classList.remove("show"); return; }
-      const preview = last.items.slice(0, 2).map(x => `${lang === "en" ? x.nameEn : (x.nameBn || x.nameEn)} ×${x.qty}`).join(", ");
-      const more = last.items.length > 2 ? ` +${last.items.length - 2}` : "";
-      if (ttl) ttl.textContent = lang === "en" ? "🔁 Repeat Last Order" : "🔁 আপনার আগের অর্ডার";
-      if (btn) btn.textContent = lang === "en" ? "1-Tap Add" : "১-ট্যাপে যোগ";
-      sub.textContent = preview + more + (last.orderId ? ` • ${last.orderId}` : "");
-      bar.classList.add("show");
-    } catch (e) { bar.classList.remove("show"); }
-  }
-
-  function quickReorderLast() {
-    try {
-      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
-      if (!last || !Array.isArray(last.items) || !last.items.length) return;
-      last.items.forEach(it => {
-        const live = menuItems.find(m => m.id === it.id);
-        const price = live ? live.price : it.price;
-        if (cart[it.id]) cart[it.id].qty += (it.qty || 1);
-        else cart[it.id] = { id: it.id, nameEn: it.nameEn, nameBn: it.nameBn, price: price, qty: it.qty || 1, notes: it.notes || "" };
-      });
-      saveCart(); updateCartUI(); renderMenu(); openCartModal();
-      showToast(lang === "en" ? "✅ Previous order added to cart!" : "✅ আগের অর্ডারের খাবার কার্টে যোগ হয়েছে!");
-    } catch (e) {}
-  }
-
-  function openOrderTrackerModal() {
-    const bg = document.getElementById("orderTrackerSheetBg");
-    const inp = document.getElementById("trkQueryInput");
-    if (bg) bg.classList.add("open");
-    try {
-      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
-      if (inp && !inp.value.trim() && saved && (saved.lastOrderId || saved.phone)) {
-        inp.value = saved.lastOrderId || saved.phone;
-        runTrackOrder();
-      }
-    } catch (e) {}
-  }
-  function closeOrderTrackerModal() {
-    const bg = document.getElementById("orderTrackerSheetBg");
-    if (bg) bg.classList.remove("open");
-  }
-
-  async function runTrackOrder() {
-    const q = (document.getElementById("trkQueryInput")?.value || "").trim();
-    const box = document.getElementById("trkResultBox");
-    const btn = document.getElementById("btnRunTrack");
-    if (!q || !box) { showToast(lang === "en" ? "Enter Order ID or phone" : "অর্ডার কোড বা মোবাইল নম্বর লিখুন"); return; }
-    if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
-    box.innerHTML = `<div class="empty-box" style="padding:14px;">${lang === "en" ? "Checking live order status..." : "লাইভ স্ট্যাটাস চেক হচ্ছে..."}</div>`;
-    try {
-      const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "track_delivery_order", query: q })
-      });
-      const d = await res.json();
-      if (!d.ok || !d.order) {
-        box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ${escapeHtml(d.error || "অর্ডার পাওয়া যায়নি")}</div>`;
-        return;
-      }
-      const o = d.order;
-      const step = o.stepIndex || 0;
-      const stepsDef = lang === "en"
-        ? [[1,"🆕","Received"],[2,"🍳","Preparing"],[3,"🛵","On Way"],[4,"🎉","Delivered"]]
-        : [[1,"🆕","রিসিভ"],[2,"🍳","রান্না হচ্ছে"],[3,"🛵","পথে আছে"],[4,"🎉","ডেলিভার্ড"]];
-      const stepsHtml = o.status === "CANCELLED"
-        ? `<div class="del-gps-status err" style="display:block;margin:8px 0;">❌ ${lang === "en" ? o.statusLabelEn : o.statusLabelBn}</div>`
-        : `<div class="trk-steps">${stepsDef.map(([n, ic, lb]) => {
-            const cls = step > n ? "done" : (step === n ? "curr" : "");
-            return `<div class="trk-step ${cls}"><div style="font-size:1rem;">${ic}</div><div>${lb}</div></div>`;
-          }).join("")}</div>`;
-
-      box.innerHTML = `<div class="cart-summary-box" style="margin-top:4px;">
-        <div class="cart-summary-line"><strong>${escapeHtml(o.orderId)} • ${escapeHtml(o.firstName)}</strong><strong style="color:var(--coral);">${escapeHtml(lang === "en" ? o.statusLabelEn : o.statusLabelBn)}</strong></div>
-        ${stepsHtml}
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:5px;">📍 ${escapeHtml(o.villageArea || o.zoneName || "—")}${o.distanceKm ? " (" + escapeHtml(o.distanceKm) + " কিমি)" : ""} • ⏰ ETA: ${escapeHtml(o.etaBn || "৩০–৪৫ মি.")}</div>
-        <div style="font-size:0.76rem;color:var(--ink);margin-bottom:6px;">🍽️ ${escapeHtml(o.itemsSummary)}</div>
-        <div class="cart-summary-line total"><span>${lang === "en" ? "Total" : "মোট বিল"} (${escapeHtml(o.paymentMode)})</span><strong>${fmtPrice(o.netTotal)}</strong></div>
-      </div>`;
-    } catch (e) {
-      box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ইন্টারনেট সংযোগ চেক করুন।</div>`;
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = lang === "en" ? "🔍 Check" : "🔍 দেখুন"; }
-    }
-  }
-
-  restoreSavedDeliveryProfile();
-  renderReorderBanner();
     if (document.getElementById("cartSheetBg").classList.contains("open")) renderCartModal();
   }
 
@@ -2994,8 +2954,7 @@
     const vSel = document.getElementById("delVillageSelect");
     if (!zSel || !vSel) return;
     const zObj = (deliveryConfigState.zones || []).find(z => z.id === zSel.value) || (deliveryConfigState.zones || [])[0];
-    const vList = String((zObj && zObj.villages) || "").split(/[,।
-]/).map(s => s.trim()).filter(Boolean);
+    const vList = String((zObj && zObj.villages) || "").split(/[,।\n]/).map(s => s.trim()).filter(Boolean);
     const prevV = vSel.value;
     vSel.innerHTML = `<option value="">🏘️ আপনার গ্রাম / এলাকা বেছে নিন...</option>` +
       vList.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("") +
@@ -3168,7 +3127,6 @@
     const delFee = isDel ? ((freeAbove > 0 && subtotal >= freeAbove) ? 0 : (zone.fee || 0)) : 0;
     const grandTotal = subtotal + delFee;
 
-    // Free delivery progress bar update
     const fbTxt = document.getElementById("delFreeBarText");
     const fbFill = document.getElementById("delFreeBarFill");
     if (isDel && fbTxt && fbFill) {
@@ -3233,7 +3191,6 @@
     const btn = document.getElementById("cartConfirmBtn");
     if (btn) { btn.disabled = true; btn.textContent = "⏳ অর্ডার পাঠানো হচ্ছে..."; }
 
-    // 1) Save order to Google Sheet & trigger Staff Desk Bangla Voice Notification!
     let orderId = "";
     if (rawPhone.length >= 10) {
       try {
@@ -3269,47 +3226,166 @@
 
     if (btn) { btn.disabled = false; btn.textContent = "✅ অর্ডার কনফার্ম (WhatsApp)"; }
 
-    // 2) Build rich WhatsApp Order Slip & open WhatsApp
     const typeLabel = isDel ? "🛵 হোম ডেলিভারি" : (activeCartOrderType === "PICKUP" ? "🛍️ পার্সেল / পিকআপ" : "🍽️ ডাইন-ইন");
-    let msg = `আসসালামু আলাইকুম! *Dhalua Kitchen*-এ নতুন অর্ডার${orderId ? " (`" + orderId + "`)" : ""}:
-
-` + itemLines.join("
-");
-    msg += `
-
-*খাবারের বিল:* ${fmtPrice(subtotal)}`;
-    if (isDel) msg += `
-*ডেলিভারি চার্জ (${zone.name}):* ${delFee > 0 ? fmtPrice(delFee) : "🎉 ফ্রি"}`;
-    msg += `
-*সর্বমোট বিল:* *${fmtPrice(grandTotal)}*
-*ধরন:* ${typeLabel}`;
-    msg += `
-*নাম:* ${cname}`;
-    if (rawPhone) msg += `
-*মোবাইল:* ${rawPhone}`;
+    const msgLines = [
+      `আসসালামু আলাইকুম! *Dhalua Kitchen*-এ নতুন অর্ডার${orderId ? " (`" + orderId + "`)" : ""}:`,
+      "",
+      ...itemLines,
+      "",
+      `*খাবারের বিল:* ${fmtPrice(subtotal)}`
+    ];
+    if (isDel) msgLines.push(`*ডেলিভারি চার্জ (${zone.name}):* ${delFee > 0 ? fmtPrice(delFee) : "🎉 ফ্রি"}`);
+    msgLines.push(`*সর্বমোট বিল:* *${fmtPrice(grandTotal)}*`);
+    msgLines.push(`*ধরন:* ${typeLabel}`);
+    msgLines.push(`*নাম:* ${cname}`);
+    if (rawPhone) msgLines.push(`*মোবাইল:* ${rawPhone}`);
     if (isDel) {
-      if (village) msg += `
-*গ্রাম/এলাকা:* ${village}`;
-      if (addrNote) msg += `
-*ঠিকানা:* ${addrNote}`;
-      if (userGpsState.distKm) msg += `
-*দূরত্ব:* ~${userGpsState.distKm} কিমি`;
-      if (userGpsState.link) msg += `
-*GPS পিন:* ${userGpsState.link}`;
-      msg += `
-*পেমেন্ট:* ${activeDelPayMode}
-*সময়:* ${schedule}`;
+      if (village) msgLines.push(`*গ্রাম/এলাকা:* ${village}`);
+      if (addrNote) msgLines.push(`*ঠিকানা:* ${addrNote}`);
+      if (userGpsState.distKm) msgLines.push(`*দূরত্ব:* ~${userGpsState.distKm} কিমি`);
+      if (userGpsState.link) msgLines.push(`*GPS পিন:* ${userGpsState.link}`);
+      msgLines.push(`*পেমেন্ট:* ${activeDelPayMode}`);
+      msgLines.push(`*সময়:* ${schedule}`);
     } else if (addrNote) {
-      msg += `
-*নোট/টেবিল:* ${addrNote}`;
+      msgLines.push(`*নোট/টেবিল:* ${addrNote}`);
     }
 
+    const msg = msgLines.join("\n");
     saveCustomerDeliveryProfile(cname, rawPhone, isDel ? zone.id : "", isDel ? village : "", addrNote, isDel ? activeDelPayMode : "Counter", orderId, items);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     showToast(orderId ? `✅ অর্ডার ${orderId} কনফার্ম হয়েছে!` : "✅ WhatsApp-এ অর্ডার ওপেন হয়েছে!");
   }
 
+  // ==================== v4.2.4 TOP-LEVEL AUTO-SAVED ADDRESS, 1-TAP RE-ORDER & LIVE ORDER TRACKER ====================
+  function restoreSavedDeliveryProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
+      if (!saved) return;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+      setV("customerName", saved.name);
+      setV("customerPhone", saved.phone);
+      if (saved.zoneId && document.getElementById("delZoneSelect")) {
+        document.getElementById("delZoneSelect").value = saved.zoneId;
+        populateVillageDropdown();
+      }
+      setV("delVillageSelect", saved.village);
+      setV("delAddressNote", saved.addressNote);
+      if (saved.payMode) activeDelPayMode = saved.payMode;
+    } catch (e) {}
+  }
+
+  function saveCustomerDeliveryProfile(name, phone, zoneId, village, addressNote, payMode, orderId, itemsArr) {
+    try {
+      localStorage.setItem("dk_saved_customer_v423", JSON.stringify({
+        name, phone, zoneId, village, addressNote, payMode, lastOrderId: orderId || ""
+      }));
+      if (Array.isArray(itemsArr) && itemsArr.length) {
+        localStorage.setItem("dk_last_order_v423", JSON.stringify({
+          orderId: orderId || "",
+          items: itemsArr.map(i => ({ id: i.id, nameEn: i.nameEn, nameBn: i.nameBn, price: i.price, qty: i.qty, notes: i.notes || "" }))
+        }));
+      }
+      renderReorderBanner();
+    } catch (e) {}
+  }
+
+  function renderReorderBanner() {
+    const bar = document.getElementById("dkReorderBar");
+    const sub = document.getElementById("dkReorderSub");
+    const ttl = document.getElementById("dkReorderTitle");
+    const btn = document.getElementById("dkReorderBtn");
+    if (!bar || !sub) return;
+    try {
+      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
+      if (!last || !Array.isArray(last.items) || !last.items.length) { bar.classList.remove("show"); return; }
+      const preview = last.items.slice(0, 2).map(x => `${lang === "en" ? x.nameEn : (x.nameBn || x.nameEn)} ×${x.qty}`).join(", ");
+      const more = last.items.length > 2 ? ` +${last.items.length - 2}` : "";
+      if (ttl) ttl.textContent = lang === "en" ? "🔁 Repeat Last Order" : "🔁 আপনার আগের অর্ডার";
+      if (btn) btn.textContent = lang === "en" ? "1-Tap Add" : "১-ট্যাপে যোগ";
+      sub.textContent = preview + more + (last.orderId ? ` • ${last.orderId}` : "");
+      bar.classList.add("show");
+    } catch (e) { bar.classList.remove("show"); }
+  }
+
+  function quickReorderLast() {
+    try {
+      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
+      if (!last || !Array.isArray(last.items) || !last.items.length) return;
+      last.items.forEach(it => {
+        const live = menuItems.find(m => m.id === it.id);
+        const price = live ? live.price : it.price;
+        if (cart[it.id]) cart[it.id].qty += (it.qty || 1);
+        else cart[it.id] = { id: it.id, nameEn: it.nameEn, nameBn: it.nameBn, price: price, qty: it.qty || 1, notes: it.notes || "" };
+      });
+      saveCart(); updateCartUI(); renderMenu(); openCartModal();
+      showToast(lang === "en" ? "✅ Previous order added to cart!" : "✅ আগের অর্ডারের খাবার কার্টে যোগ হয়েছে!");
+    } catch (e) {}
+  }
+
+  function openOrderTrackerModal() {
+    const bg = document.getElementById("orderTrackerSheetBg");
+    const inp = document.getElementById("trkQueryInput");
+    if (bg) bg.classList.add("open");
+    try {
+      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
+      if (inp && !inp.value.trim() && saved && (saved.lastOrderId || saved.phone)) {
+        inp.value = saved.lastOrderId || saved.phone;
+        runTrackOrder();
+      }
+    } catch (e) {}
+  }
+  function closeOrderTrackerModal() {
+    const bg = document.getElementById("orderTrackerSheetBg");
+    if (bg) bg.classList.remove("open");
+  }
+
+  async function runTrackOrder() {
+    const q = (document.getElementById("trkQueryInput")?.value || "").trim();
+    const box = document.getElementById("trkResultBox");
+    const btn = document.getElementById("btnRunTrack");
+    if (!q || !box) { showToast(lang === "en" ? "Enter Order ID or phone" : "অর্ডার কোড বা মোবাইল নম্বর লিখুন"); return; }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
+    box.innerHTML = `<div class="empty-box" style="padding:14px;">${lang === "en" ? "Checking live order status..." : "লাইভ স্ট্যাটাস চেক হচ্ছে..."}</div>`;
+    try {
+      const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "track_delivery_order", query: q })
+      });
+      const d = await res.json();
+      if (!d.ok || !d.order) {
+        box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ${escapeHtml(d.error || "অর্ডার পাওয়া যায়নি")}</div>`;
+        return;
+      }
+      const o = d.order;
+      const step = o.stepIndex || 0;
+      const stepsDef = lang === "en"
+        ? [[1,"🆕","Received"],[2,"🍳","Preparing"],[3,"🛵","On Way"],[4,"🎉","Delivered"]]
+        : [[1,"🆕","রিসিভ"],[2,"🍳","রান্না হচ্ছে"],[3,"🛵","পথে আছে"],[4,"🎉","ডেলিভার্ড"]];
+      const stepsHtml = o.status === "CANCELLED"
+        ? `<div class="del-gps-status err" style="display:block;margin:8px 0;">❌ ${lang === "en" ? o.statusLabelEn : o.statusLabelBn}</div>`
+        : `<div class="trk-steps">${stepsDef.map(([n, ic, lb]) => {
+            const cls = step > n ? "done" : (step === n ? "curr" : "");
+            return `<div class="trk-step ${cls}"><div style="font-size:1rem;">${ic}</div><div>${lb}</div></div>`;
+          }).join("")}</div>`;
+
+      box.innerHTML = `<div class="cart-summary-box" style="margin-top:4px;">
+        <div class="cart-summary-line"><strong>${escapeHtml(o.orderId)} • ${escapeHtml(o.firstName)}</strong><strong style="color:var(--coral);">${escapeHtml(lang === "en" ? o.statusLabelEn : o.statusLabelBn)}</strong></div>
+        ${stepsHtml}
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:5px;">📍 ${escapeHtml(o.villageArea || o.zoneName || "—")}${o.distanceKm ? " (" + escapeHtml(o.distanceKm) + " কিমি)" : ""} • ⏰ ETA: ${escapeHtml(o.etaBn || "৩০–৪৫ মি.")}</div>
+        <div style="font-size:0.76rem;color:var(--ink);margin-bottom:6px;">🍽️ ${escapeHtml(o.itemsSummary)}</div>
+        <div class="cart-summary-line total"><span>${lang === "en" ? "Total" : "মোট বিল"} (${escapeHtml(o.paymentMode)})</span><strong>${fmtPrice(o.netTotal)}</strong></div>
+      </div>`;
+    } catch (e) {
+      box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ইন্টারনেট সংযোগ চেক করুন।</div>`;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = lang === "en" ? "🔍 Check" : "🔍 দেখুন"; }
+    }
+  }
+
   populateDeliveryControls();
+  restoreSavedDeliveryProfile();
+  renderReorderBanner();
 
   function sendHallBooking() {
     const ev = document.getElementById("hallEventType").value;
