@@ -640,6 +640,329 @@
     body.dk-reviews-off .review-box { display: none !important; }
     body.dk-vip-off .compact-vip-pill,
     body.dk-vip-off .dk-vip-link { display: none !important; }
+
+    /* ==================== v4.2.3 FRIENDS SOMITY NEOGLASS UI, CLEAN HERO, PAGINATION & TRACKER ==================== */
+    :root, [data-theme="emerald"] {
+      --bg: #EAEFF5;
+      --bg-ambient: radial-gradient(circle at 12% 8%, #F9FBFF 0%, #EAEFF5 48%, #DCE4EE 100%);
+      --surface: #EFF3F8;
+      --surface-grad: linear-gradient(145deg, #F8FBFE, #E3EAF2);
+      --surface-soft: #E6ECF4;
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --line: rgba(255, 255, 255, 0.90);
+      --ink: #1E293B;
+      --muted: #5B6B82;
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --coral: #FA5238;
+      --coral-grad: linear-gradient(135deg, #FF8E53 0%, #FA5238 100%);
+      --gold-grad: linear-gradient(135deg, rgba(242, 217, 168, 0.94) 0%, rgba(217, 184, 120, 0.82) 100%);
+      --shadow-out: -6px -6px 14px rgba(255, 255, 255, 0.94), 7px 7px 16px rgba(163, 177, 198, 0.42);
+      --shadow-out-sm: -4px -4px 9px rgba(255, 255, 255, 0.92), 4px 4px 10px rgba(163, 177, 198, 0.36);
+      --shadow-in: inset 3.5px 3.5px 8px rgba(163, 177, 198, 0.45), inset -3.5px -3.5px 8px rgba(255, 255, 255, 0.94);
+      --card-shadow: var(--shadow-out);
+      --dock-bg: rgba(255, 255, 255, 0.72);
+      --dock-ink: #1E293B;
+    }
+    [data-theme="midnight"] {
+      --bg: #0B1220;
+      --bg-ambient: radial-gradient(circle at 18% 0%, #162B4D 0%, #0B1220 55%, #070C16 100%);
+      --surface: #121D31;
+      --surface-grad: linear-gradient(145deg, #17253D, #0E1728);
+      --surface-soft: #0E1728;
+      --glass-bg: rgba(24, 38, 63, 0.70);
+      --line: rgba(148, 184, 255, 0.22);
+      --ink: #F1F5F9;
+      --muted: #CBD5E1;
+      --primary: #34D399;
+      --shadow-out: -5px -5px 14px rgba(32, 52, 86, 0.35), 8px 8px 20px rgba(3, 7, 16, 0.72);
+      --shadow-out-sm: -3px -3px 8px rgba(32, 52, 86, 0.30), 4px 4px 10px rgba(3, 7, 16, 0.65);
+      --shadow-in: inset 4px 4px 9px rgba(3, 7, 16, 0.72), inset -3px -3px 8px rgba(38, 62, 102, 0.28);
+      --card-shadow: var(--shadow-out);
+      --dock-bg: rgba(18, 29, 49, 0.84);
+      --dock-ink: #F1F5F9;
+    }
+    [data-theme="saffron"] {
+      --bg: #F6F1EA;
+      --bg-ambient: radial-gradient(circle at 12% 8%, #FFFDF9 0%, #F6F1EA 52%, #EAE0D2 100%);
+      --surface: #FAF6F0;
+      --surface-grad: linear-gradient(145deg, #FFFDF9, #EFE6D9);
+      --surface-soft: #EFE7DB;
+      --glass-bg: rgba(255, 252, 247, 0.72);
+      --line: rgba(255, 255, 255, 0.92);
+      --ink: #2B1F14;
+      --muted: #6E5844;
+      --primary: #D97706;
+      --shadow-out: -6px -6px 14px rgba(255, 255, 255, 0.92), 7px 7px 16px rgba(180, 148, 112, 0.28);
+      --shadow-out-sm: -3px -3px 8px rgba(255, 255, 255, 0.90), 4px 4px 10px rgba(180, 148, 112, 0.24);
+      --shadow-in: inset 3.5px 3.5px 8px rgba(180, 148, 112, 0.30), inset -3.5px -3.5px 8px rgba(255, 255, 255, 0.92);
+      --card-shadow: var(--shadow-out);
+      --dock-bg: rgba(255, 252, 247, 0.80);
+    }
+
+    body { background: var(--bg); background-image: var(--bg-ambient); background-attachment: fixed; color: var(--ink); }
+
+    /* Fix Top Bar & Brand Avatar (Zero Clipping / Zero Broken Alt Text!) */
+    .top-bar {
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(130, 148, 175, 0.16);
+    }
+    .brand-left { min-width: 0; flex: 1; gap: 9px !important; }
+    .brand-meta { min-width: 0; }
+    .loc-main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.92rem !important; }
+    .loc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.70rem !important; }
+    .brand-avatar-img {
+      width: 38px !important; height: 38px !important; border-radius: 12px !important;
+      object-fit: cover; display: block; overflow: hidden; font-size: 0; color: transparent;
+      border: 1.5px solid var(--line) !important; background: linear-gradient(135deg, #0F4C37, #176D4F) !important;
+      box-shadow: var(--shadow-out-sm); flex-shrink: 0;
+    }
+    .lang-pill, .icon-pill-btn {
+      background: var(--surface-grad) !important; color: var(--ink) !important;
+      border: 1px solid var(--line) !important; box-shadow: var(--shadow-out-sm) !important;
+      border-radius: 999px !important;
+    }
+
+    /* Clean Uncluttered NeoGlass Hero Card (1 Status Line + Title + 2 Clear Actions) */
+    .hero-clean-card {
+      border-radius: 26px; padding: 15px 15px 14px; margin-bottom: 13px;
+      background: var(--surface-grad); border: 1px solid var(--line);
+      box-shadow: var(--shadow-out); position: relative;
+    }
+    .hero-clean-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      flex-wrap: wrap; margin-bottom: 9px;
+    }
+    .hero-status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-in);
+      font-size: 0.71rem; font-weight: 800; color: var(--ink);
+    }
+    .hero-track-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--surface-grad);
+      box-shadow: var(--shadow-out-sm); color: var(--coral); font-size: 0.71rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .hero-clean-title { font-size: 1.16rem; font-weight: 900; line-height: 1.25; color: var(--ink); margin-bottom: 4px; }
+    .hero-clean-title span { color: var(--coral); }
+    .hero-clean-sub { font-size: 0.76rem; color: var(--muted); line-height: 1.42; margin-bottom: 12px; }
+    .hero-clean-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .hero-act-btn {
+      padding: 11px 10px; border-radius: 999px; border: 1px solid var(--line);
+      font-size: 0.80rem; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease;
+    }
+    .hero-act-btn:active { transform: scale(0.96); }
+    .hero-act-primary {
+      background: var(--coral-grad); color: #FFFFFF; border-color: rgba(255,210,190,0.55);
+      box-shadow: 0 8px 18px rgba(250, 82, 56, 0.30);
+    }
+    .hero-act-gold {
+      background: var(--gold-grad); color: #2B2112; border-color: rgba(255,245,220,0.90);
+      box-shadow: var(--shadow-out-sm);
+    }
+
+    /* High-Contrast Search Bar & Readable Filter Button (Fixes Unreadable Filter Text!) */
+    .search-input-box {
+      background: var(--surface) !important; box-shadow: var(--shadow-in) !important;
+      border: 1px solid transparent !important; border-radius: 999px !important;
+    }
+    .filter-trigger {
+      background: var(--surface-grad) !important; color: var(--ink) !important;
+      border: 1px solid var(--line) !important; box-shadow: var(--shadow-out-sm) !important;
+      border-radius: 999px !important; white-space: nowrap; flex-shrink: 0;
+    }
+    .tool-pill, .cat-pill, .close-x {
+      border-radius: 999px !important; background: var(--surface-grad) !important; color: var(--ink) !important;
+      border: 1px solid var(--line) !important; box-shadow: var(--shadow-out-sm) !important;
+    }
+    .cat-pill.active, .del-pay-chip.active {
+      background: var(--coral-grad) !important; color: #FFFFFF !important;
+      border-color: rgba(255,210,190,0.6) !important; box-shadow: 0 6px 14px rgba(250,82,56,0.28) !important;
+    }
+
+    /* 1-Tap Mood & Budget Chips Strip */
+    .mood-chips-rail {
+      display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 10px;
+      scrollbar-width: none;
+    }
+    .mood-chips-rail::-webkit-scrollbar { display: none; }
+    .mood-chip {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.74rem; font-weight: 800;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer; box-shadow: var(--shadow-out-sm);
+    }
+    .mood-chip.active {
+      background: var(--coral-grad); color: #FFFFFF; border-color: rgba(255,210,190,0.6);
+      box-shadow: 0 6px 14px rgba(250, 82, 56, 0.28);
+    }
+
+    /* 1-Tap Re-Order Banner */
+    .reorder-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 13px; border-radius: 18px; margin-bottom: 11px;
+      background: var(--surface-grad); border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: var(--shadow-out-sm); font-size: 0.76rem;
+    }
+    .reorder-bar.show { display: flex; }
+    .reorder-btn {
+      padding: 6px 12px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #34D399, #10B981); color: #FFFFFF;
+      font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+    }
+
+    /* NeoGlass Food Cards, Steppers & Skeleton Shimmer */
+    .dish-card, .grid-card, .pop-card, .info-card, .booking-panel, .g-rev-card, .g-summary-card, .seo-footer-card {
+      background: var(--surface-grad) !important;
+      border: 1px solid var(--line) !important; box-shadow: var(--shadow-out-sm) !important;
+      border-radius: 22px !important;
+    }
+    .grid-add-btn, .add-pill {
+      border-radius: 999px !important;
+      background: var(--coral-grad) !important; color: #FFFFFF !important;
+      border: 1px solid rgba(255,210,190,0.55) !important;
+      box-shadow: 0 6px 14px rgba(250, 82, 56, 0.26) !important;
+    }
+    .qty-stepper, .sheet-qty {
+      border-radius: 999px !important; background: var(--surface) !important;
+      box-shadow: var(--shadow-in) !important; border: 1px solid transparent !important;
+      padding: 2px 4px !important;
+    }
+    .qty-stepper button, .sheet-qty button { background: transparent !important; color: var(--ink) !important; font-weight: 900 !important; }
+
+    /* Shimmer Glass Skeleton Cards */
+    .skel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 6px 0 14px; }
+    .skel-card {
+      height: 180px; border-radius: 22px; background: var(--surface-grad);
+      border: 1px solid var(--line); box-shadow: var(--shadow-out-sm);
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; position: relative;
+    }
+    .skel-box { border-radius: 14px; background: rgba(148, 163, 184, 0.22); animation: dkPulseSkel 1.4s ease-in-out infinite; }
+    @keyframes dkPulseSkel { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.90; } }
+
+    /* Clean Hybrid Pagination Bar (← আগের | পেজ X / Y | পরের → + আরও দেখুন) */
+    .menu-pg-wrap {
+      margin: 14px 0 18px; display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .menu-pg-bar {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-in);
+    }
+    .menu-pg-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.75rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-out-sm);
+    }
+    .menu-pg-btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+    .menu-pg-info { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .menu-loadmore-btn {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--gold-grad); color: #2B2112; font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-out-sm);
+    }
+
+    /* Bottom Sheets & Inputs */
+    .sheet-backdrop { background: rgba(15, 23, 42, 0.46) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .bottom-sheet {
+      background: var(--surface-grad) !important;
+      border-top: 1px solid var(--line); box-shadow: 0 -14px 36px rgba(15, 23, 42, 0.22);
+    }
+    .field-input {
+      background: var(--surface) !important; border: 1px solid transparent !important;
+      border-radius: 14px !important; box-shadow: var(--shadow-in) !important; color: var(--ink) !important;
+    }
+    .field-input:focus { border-color: rgba(250, 82, 56, 0.45) !important; outline: none; }
+
+    /* Floating Friends Somity Bottom Dock (Pressed-In Coral Active Well!) */
+    .bottom-dock {
+      padding: 7px 10px !important; border-radius: 24px !important;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
+      border: 1px solid var(--line) !important; box-shadow: var(--shadow-out) !important;
+    }
+    .bottom-dock .dock-btn {
+      padding: 7px 6px !important; border-radius: 16px !important;
+      color: var(--muted) !important; border: none !important; transition: all 0.18s ease;
+    }
+    .bottom-dock .dock-btn .d-ic { display: flex; align-items: center; justify-content: center; height: 22px; }
+    .bottom-dock .dock-btn .d-ic svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .bottom-dock .dock-btn.active {
+      background: var(--surface) !important; color: var(--coral) !important;
+      box-shadow: var(--shadow-in) !important; font-weight: 800;
+    }
+    .dock-cart-fab {
+      background: var(--gold-grad) !important; border: 1px solid rgba(255, 245, 220, 0.92) !important;
+      box-shadow: var(--shadow-out-sm) !important;
+    }
+    .dock-cart-fab svg { width: 22px; height: 22px; stroke: #2B2112; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Floating Mini Cart Bar */
+    .dk-float-cart-bar {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 26px); max-width: 510px; z-index: 55;
+      padding: 10px 15px; border-radius: 999px; cursor: pointer;
+      background: var(--coral-grad); color: #FFFFFF;
+      border: 1px solid rgba(255,210,190,0.65);
+      box-shadow: 0 12px 26px rgba(250, 82, 56, 0.34);
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.82rem; font-weight: 800;
+    }
+    .dk-float-cart-bar.show { display: flex; }
+    body.dk-cart-off .dk-float-cart-bar { display: none !important; }
+    body.dk-delivery-off .dk-del-only { display: none !important; }
+
+    /* 6km Smart Delivery Controls & 4-Step Live Order Tracker */
+    .del-mode-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px;
+      border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-in); margin-bottom: 11px;
+    }
+    .del-mode-btn {
+      padding: 8px 4px; border-radius: 999px; border: none;
+      background: transparent; color: var(--muted); font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .del-mode-btn.active {
+      background: var(--surface-grad); color: var(--coral); box-shadow: var(--shadow-out-sm);
+    }
+    .del-free-bar {
+      padding: 9px 12px; border-radius: 16px; margin-bottom: 10px;
+      background: var(--surface); box-shadow: var(--shadow-in);
+      font-size: 0.75rem; font-weight: 800; color: var(--primary);
+    }
+    .del-prog-track { height: 6px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden; margin-top: 6px; }
+    .del-prog-fill { height: 100%; border-radius: 999px; background: var(--coral-grad); transition: width 0.25s; }
+    .del-gps-btn {
+      width: 100%; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+      background: var(--surface-grad); border: 1px solid var(--line); box-shadow: var(--shadow-out-sm);
+      color: #0284C7; font-size: 0.78rem; font-weight: 800;
+    }
+    [data-theme="midnight"] .del-gps-btn { color: #7DD3FC; }
+    .del-gps-status { font-size: 0.73rem; font-weight: 800; padding: 7px 10px; border-radius: 12px; margin-top: 5px; display: none; }
+    .del-gps-status.ok { display: block; background: rgba(16,185,129,0.14); color: var(--primary); border: 1px solid rgba(16,185,129,0.40); }
+    .del-gps-status.err { display: block; background: rgba(239,68,68,0.14); color: #DC2626; border: 1px solid rgba(239,68,68,0.40); }
+    .del-pay-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .del-pay-chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-grad); color: var(--ink); font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      box-shadow: var(--shadow-out-sm);
+    }
+    .trk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+    .trk-step {
+      padding: 8px 4px; border-radius: 14px; text-align: center;
+      background: var(--surface); box-shadow: var(--shadow-in);
+      font-size: 0.67rem; font-weight: 700; color: var(--muted); opacity: 0.6;
+    }
+    .trk-step.done {
+      background: var(--surface-grad); box-shadow: var(--shadow-out-sm);
+      color: var(--primary); opacity: 1; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .trk-step.curr {
+      background: var(--coral-grad); color: #FFFFFF; opacity: 1;
+      box-shadow: 0 6px 14px rgba(250, 82, 56, 0.30);
+    }
   </style>
 </head>
 <body>
@@ -650,7 +973,7 @@
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand-left">
-        <img src="./icon-192.png" alt="Dhalua Kitchen" class="brand-avatar-img" />
+        <img src="./icon-192.png" alt="" class="brand-avatar-img" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230F4C37%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 fill=%22%23F8C13A%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2224%22>DK</text></svg>'" />
         <div class="brand-meta">
           <div class="loc-label" id="hdrLocLabel">📍 ঢালুয়া বাইপাস, নাঙ্গলকোট</div>
           <div class="loc-main" id="hdrBrandMain">Dhalua Kitchen • ঢালুয়া কিচেন</div>
@@ -676,15 +999,27 @@
     <!-- TAB 1: MENU & HOME -->
     <section id="menuView" class="tab-view active">
 
-      <div class="compact-hero">
-        <div class="compact-hero-top">
-          <div class="status-chip" id="liveStatus" style="font-size:0.71rem;padding:3px 9px;"><span class="pulse-dot"></span> <span>খোলা • ১২:০০ – ১১:৫৯</span></div>
-          <div class="status-chip" id="heroHalalChip" style="font-size:0.71rem;padding:3px 9px;">⭐ ১০০% হালাল • AC ও রুফটপ</div>
+      <div class="hero-clean-card">
+        <div class="hero-clean-top">
+          <div class="hero-status-pill" id="liveStatus"><span class="pulse-dot"></span> <span>খোলা • ১২:০০ – ১১:৫৯</span></div>
+          <div class="hero-status-pill dk-del-only" id="heroDeliveryChip" style="color:var(--coral);">🛵 ৬ কিমি ডেলিভারি</div>
+          <button type="button" class="hero-track-pill dk-del-only" id="btnHeroTrack" onclick="openOrderTrackerModal()">📦 অর্ডার ট্র্যাক</button>
         </div>
-        <div class="compact-hero-bottom">
-          <div class="compact-tagline" id="heroSub">১০০% হালাল • এসি ফ্যামিলি ডাইনিং ও ৩,৫০০ স্কয়ার ফিট কনভেনশন হল</div>
-          <a class="compact-vip-pill" href="./vip/">🎁 ফ্রি VIP কুপন</a>
+        <h1 class="hero-clean-title" id="heroTitle">ঢালুয়া কিচেন • <span>স্বাদের আসল আয়োজন</span></h1>
+        <div class="hero-clean-sub" id="heroSub">১০০% হালাল • এসি ফ্যামিলি ডাইনিং ও ৩,৫০০ স্কয়ার ফিট কনভেনশন হল</div>
+        <div class="hero-clean-actions">
+          <button type="button" class="hero-act-btn hero-act-primary dk-del-only" id="heroActDelBtn" onclick="openDeliveryCartDirect()">🛵 ডেলিভারি অর্ডার</button>
+          <a class="hero-act-btn hero-act-gold compact-vip-pill" id="heroActVipBtn" href="./vip/">🎁 ফ্রি VIP কুপন</a>
         </div>
+      </div>
+
+      <!-- 1-Tap Quick Re-Order Bar (Auto-shows if customer ordered before) -->
+      <div id="dkReorderBar" class="reorder-bar">
+        <div style="min-width:0;">
+          <strong id="dkReorderTitle" style="display:block;color:var(--ink);">🔁 আপনার আগের অর্ডার</strong>
+          <span id="dkReorderSub" style="font-size:0.70rem;color:var(--muted);"></span>
+        </div>
+        <button type="button" class="reorder-btn" id="dkReorderBtn" onclick="quickReorderLast()">১-ট্যাপে যোগ</button>
       </div>
 
       <div class="search-bar-wrap">
@@ -694,6 +1029,15 @@
           <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()">✕</button>
         </div>
         <button class="filter-trigger" id="filterTriggerBtn" onclick="openFilterModal()">⚙️ ফিল্টার</button>
+      </div>
+
+      <!-- 1-Tap Mood & Budget Chips (Controlled live by Manager's siteUxConfig) -->
+      <div class="mood-chips-rail" id="moodChipsRail">
+        <button type="button" class="mood-chip active" data-mood="all" onclick="applyMoodChip('all')">✨ সব</button>
+        <button type="button" class="mood-chip" data-mood="budget" id="moodBudgetChip" onclick="applyMoodChip('budget')">💸 ৳২৫০-এর মধ্যে</button>
+        <button type="button" class="mood-chip" data-mood="platter" onclick="applyMoodChip('platter')">🍛 প্ল্যাটার</button>
+        <button type="button" class="mood-chip" data-mood="drinks" onclick="applyMoodChip('drinks')">🥤 ড্রিংকস ও কফি</button>
+        <button type="button" class="mood-chip" data-mood="fav" onclick="applyMoodChip('fav')">❤️ পছন্দ</button>
       </div>
 
       <div class="sticky-cat-bar" id="stickyCatBar">
@@ -719,7 +1063,12 @@
       </div>
 
       <div id="menuContainer">
-        <div class="empty-box" id="menuLoadingMsg">লাইভ মেনু লোড হচ্ছে...</div>
+        <div class="skel-grid" id="menuLoadingMsg">
+          <div class="skel-card"><div class="skel-box" style="height:92px;"></div><div class="skel-box" style="height:14px;width:78%;"></div><div class="skel-box" style="height:12px;width:48%;"></div></div>
+          <div class="skel-card"><div class="skel-box" style="height:92px;"></div><div class="skel-box" style="height:14px;width:72%;"></div><div class="skel-box" style="height:12px;width:54%;"></div></div>
+          <div class="skel-card"><div class="skel-box" style="height:92px;"></div><div class="skel-box" style="height:14px;width:82%;"></div><div class="skel-box" style="height:12px;width:44%;"></div></div>
+          <div class="skel-card"><div class="skel-box" style="height:92px;"></div><div class="skel-box" style="height:14px;width:68%;"></div><div class="skel-box" style="height:12px;width:50%;"></div></div>
+        </div>
       </div>
 
       <section class="g-rev-section" id="homeReviewsSection">
@@ -814,12 +1163,18 @@
     </div>
   </div>
 
+  <!-- FLOATING LIQUID GLASS MINI CART BAR -->
+  <div id="dkFloatCartBar" class="dk-float-cart-bar" onclick="openCartModal()">
+    <span id="dkFloatCartTxt">🛒 ০টি আইটেম • ৳০</span>
+    <span style="background:rgba(255,255,255,0.22);padding:4px 11px;border-radius:999px;">অর্ডার করুন →</span>
+  </div>
+
   <nav class="bottom-dock" aria-label="Main Navigation">
-    <button class="dock-btn active" data-tab="menuView" onclick="switchTab('menuView')"><span class="d-ic">🍽️</span><span id="dockMenuLbl">মেনু</span></button>
-    <button class="dock-btn" data-tab="hallView" onclick="switchTab('hallView')"><span class="d-ic">🏛️</span><span id="dockHallLbl">হল বুকিং</span></button>
-    <button class="dock-cart-fab" onclick="openCartModal()" aria-label="Open Cart">🛒<span class="cart-badge-num" id="dockCartBadge">0</span></button>
-    <button class="dock-btn" data-tab="mapView" onclick="switchTab('mapView')"><span class="d-ic">📍</span><span id="dockMapLbl">লোকেশন</span></button>
-    <button class="dock-btn" onclick="openFilterModal()"><span class="d-ic">🎨</span><span id="dockSetLbl">থিম/সেটিং</span></button>
+    <button class="dock-btn active" data-tab="menuView" onclick="switchTab('menuView')"><span class="d-ic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span id="dockMenuLbl">মেনু</span></button>
+    <button class="dock-btn" data-tab="hallView" onclick="switchTab('hallView')"><span class="d-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M4 10h16"/></svg></span><span id="dockHallLbl">হল বুকিং</span></button>
+    <button class="dock-cart-fab" onclick="openCartModal()" aria-label="Open Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge-num" id="dockCartBadge">0</span></button>
+    <button class="dock-btn" data-tab="mapView" onclick="switchTab('mapView')"><span class="d-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10.5a6 6 0 1 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span><span id="dockMapLbl">লোকেশন</span></button>
+    <button class="dock-btn" onclick="openFilterModal()"><span class="d-ic"><svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg></span><span id="dockSetLbl">থিম/সেটিং</span></button>
   </nav>
 
   <!-- DISH DETAIL + SMART ADD-ON SHEET -->
@@ -887,17 +1242,72 @@
         <div class="addons-rail" id="cartUpsellRail"></div>
       </div>
       <div id="cartCheckoutArea" style="display:none;">
-        <div class="cart-summary-box" id="cartSummaryBox"></div>
-        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
-          <select id="orderMode" class="field-input"></select>
-          <input type="text" id="customerName" class="field-input" placeholder="আপনার নাম (ঐচ্ছিক)" />
-          <input type="text" id="orderNoteInput" class="field-input" placeholder="টেবিল নম্বর অথবা ডেলিভারি ঠিকানা লিখুন..." />
+        <!-- 3-Mode Tactile Order Switch (Delivery | Pickup | Dine-in) -->
+        <div class="del-mode-bar" id="cartOrderTypeBar">
+          <button type="button" class="del-mode-btn active dk-del-only" id="btnOrdTypeDel" onclick="setCartOrderType('DELIVERY')">🛵 হোম ডেলিভারি</button>
+          <button type="button" class="del-mode-btn" id="btnOrdTypePick" onclick="setCartOrderType('PICKUP')">🛍️ পার্সেল</button>
+          <button type="button" class="del-mode-btn" id="btnOrdTypeDine" onclick="setCartOrderType('DINEIN')">🍽️ ডাইন-ইন</button>
         </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div id="delFreeBarWrap" class="del-free-bar">
+          <div id="delFreeBarText">🛵 ৬ কিমির মধ্যে হোম ডেলিভারি চালু আছে</div>
+          <div class="del-prog-track"><div class="del-prog-fill" id="delFreeBarFill" style="width:0%;"></div></div>
+        </div>
+
+        <div class="cart-summary-box" id="cartSummaryBox"></div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="text" id="customerName" class="field-input" placeholder="আপনার নাম *" />
+            <input type="tel" id="customerPhone" class="field-input" inputmode="numeric" placeholder="মোবাইল (01XXXXXXXXX) *" />
+          </div>
+
+          <!-- Home Delivery Specific Controls (6km GPS + Manager Village/Zone List) -->
+          <div id="delFieldsWrap" style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <button type="button" class="del-gps-btn" id="btnDetectGps" onclick="detectDeliveryGps()">📍 আমার লোকেশন দিন (অটো দূরত্ব ও চার্জ মাপুন)</button>
+              <div id="delGpsStatus" class="del-gps-status"></div>
+            </div>
+            <select id="delZoneSelect" class="field-input" onchange="onDelZoneChange()"></select>
+            <select id="delVillageSelect" class="field-input" onchange="onDelVillageChange()"></select>
+            <input type="text" id="delAddressNote" class="field-input" placeholder="বাড়ি/দোকানের নাম, রোড বা চেনার সহজ ঠিকানা লিখুন *" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <select id="delScheduleSel" class="field-input">
+                <option value="এখনই (৩০–৪৫ মিনিট)">⚡ এখনই (৩০–৪৫ মি.)</option>
+                <option value="১ ঘণ্টা পর">🕒 ১ ঘণ্টা পর</option>
+                <option value="আজ সন্ধ্যায়">🌆 আজ সন্ধ্যায়</option>
+                <option value="আজ রাতে">🌙 আজ রাতে</option>
+              </select>
+              <div class="del-pay-chips" id="delPayChips"></div>
+            </div>
+          </div>
+
+          <!-- Pickup / Dine-in Note -->
+          <input type="text" id="orderNoteInput" class="field-input" style="display:none;" placeholder="টেবিল নম্বর বা বিশেষ নোট লিখুন..." />
+        </div>
+
         <div style="display:flex;gap:8px;">
           <button class="close-x" id="cartClearBtn" style="width:auto;padding:0 14px;border-radius:14px;font-size:0.8rem;" onclick="clearCart()">মুছুন</button>
-          <button class="sheet-add-main" id="cartConfirmBtn" style="background:var(--wa);color:#062311;" onclick="sendWhatsAppOrder()">💬 WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+          <button class="sheet-add-main" id="cartConfirmBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;" onclick="sendWhatsAppOrder()">✅ অর্ডার কনফার্ম (WhatsApp)</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- LIVE DELIVERY ORDER TRACKER DRAWER (ORD-xxxx OR PHONE) -->
+  <div class="sheet-backdrop" id="orderTrackerSheetBg" onclick="if(event.target===this)closeOrderTrackerModal()">
+    <div class="bottom-sheet modal-pad">
+      <div class="modal-title-row">
+        <h3 id="trkModalTitle">📦 লাইভ অর্ডার ট্র্যাকার</h3>
+        <button class="close-x" onclick="closeOrderTrackerModal()">✕</button>
+      </div>
+      <p id="trkModalHint" style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">আপনার অর্ডার কোড (যেমন: ORD-...) অথবা অর্ডারের মোবাইল নম্বর লিখুন:</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="text" id="trkQueryInput" class="field-input" style="flex:1;" placeholder="ORD-... বা 01XXXXXXXXX" />
+        <button type="button" class="hero-act-btn hero-act-primary" style="padding:0 16px;" id="btnRunTrack" onclick="runTrackOrder()">🔍 দেখুন</button>
+      </div>
+      <div id="trkResultBox"></div>
     </div>
   </div>
 
@@ -931,7 +1341,7 @@
       <p id="lblQfSec" style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">⚡ দ্রুত ফিল্টার (Quick Filter)</p>
       <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;" id="quickFilters">
         <button class="qf-chip active" data-qf="all" onclick="setQuickFilter('all')">✨ সব খাবার</button>
-        <button class="qf-chip" data-qf="under300" onclick="setQuickFilter('under300')">💸 ৳৩০০-এর নিচে</button>
+        <button class="qf-chip" data-qf="under300" onclick="setQuickFilter('under300')">💸 ৳২৫০-এর মধ্যে</button>
         <button class="qf-chip" data-qf="platter" onclick="setQuickFilter('platter')">🍛 ঢালা প্ল্যাটার</button>
         <button class="qf-chip" data-qf="family" onclick="setQuickFilter('family')">👨‍👩‍👧‍👦 ফ্যামিলি (1:4)</button>
         <button class="qf-chip" data-qf="drinks" onclick="setQuickFilter('drinks')">🥤 ড্রিংকস ও কফি</button>
@@ -984,12 +1394,10 @@
       heroHalal: "⭐ ১০০% হালাল • এসি ও রুফটপ",
       heroTitle: "আজ কী খেতে চান? <span>Dhalua Kitchen</span>",
       heroSub: "নাঙ্গলকোট ও ঢালুয়ার সেরা ফ্যামিলি রেস্টুরেন্ট ও ৩,৫০০ স্কয়ার ফিট এসি কনভেনশন হল — লাইভ ডিজিটাল মেনু থেকে এক ক্লিকে অর্ডার করুন।",
-      heroBtnSearch: "🍽️ খাবার খুঁজুন",
-      heroBtnHall: "🏛️ কনভেনশন হল বুকিং",
       searchPh: "খাবার খুঁজুন... (Biryani, Platter, খিচুড়ি, Momo, Lassi)",
       filterBtn: "⚙️ ফিল্টার",
       qfAll: "✨ সব খাবার",
-      qfUnder300: "💸 ৳৩০০-এর নিচে",
+      qfUnder300: "💸 ৳২৫০-এর মধ্যে",
       qfPlatter: "🍛 ঢালা প্ল্যাটার",
       qfFamily: "👨‍👩‍👧‍👦 ফ্যামিলি (1:4)",
       qfDrinks: "🥤 ড্রিংকস ও কফি",
@@ -1025,11 +1433,6 @@
       serviceCharge: "সার্ভিস চার্জ",
       freeText: "ফ্রি",
       grandTotal: "সর্বমোট বিল",
-      orderModes: [
-        "Dine-In (রেস্টুরেন্টে বসে খাবো)",
-        "Takeaway (পার্সেল নেবো)",
-        "Home Delivery (হোম ডেলিভারি)"
-      ],
       namePh: "আপনার নাম (ঐচ্ছিক)",
       addrPh: "টেবিল নম্বর অথবা ডেলিভারি ঠিকানা লিখুন...",
       clearBtn: "মুছুন",
@@ -1107,12 +1510,10 @@
       heroHalal: "⭐ 100% Halal • AC & Rooftop",
       heroTitle: "What's Your Craving? <span>Dhalua Kitchen</span>",
       heroSub: "Best family restaurant & 3,500 sq ft AC Convention Hall in Nangalkot & Dhalua — browse our live menu and order in one tap.",
-      heroBtnSearch: "🍽️ Explore Menu",
-      heroBtnHall: "🏛️ Book Convention Hall",
       searchPh: "Search dishes... (Biryani, Platter, Khichuri, Momo, Lassi)",
       filterBtn: "⚙️ Filter",
       qfAll: "✨ All Dishes",
-      qfUnder300: "💸 Under ৳300",
+      qfUnder300: "💸 Under ৳250",
       qfPlatter: "🍛 Dhala Platters",
       qfFamily: "👨‍👩‍👧‍👦 Family (1:4)",
       qfDrinks: "🥤 Drinks & Coffee",
@@ -1148,11 +1549,6 @@
       serviceCharge: "Service Charge",
       freeText: "Free",
       grandTotal: "Grand Total",
-      orderModes: [
-        "Dine-In (At Restaurant)",
-        "Takeaway (Parcel)",
-        "Home Delivery"
-      ],
       namePh: "Your Name (Optional)",
       addrPh: "Enter Table Number or Delivery Address...",
       clearBtn: "Clear",
@@ -1299,11 +1695,17 @@
     document.getElementById("hdrLocLabel").textContent = L.hdrLoc;
     document.getElementById("hdrCallLbl").textContent = L.hdrCall;
     document.getElementById("langToggleBtn").textContent = lang === "bn" ? "🌐 EN" : "🌐 বাং";
-    const _elH = document.getElementById("heroHalalChip"); if (_elH) _elH.textContent = L.heroHalal;
     const _elT = document.getElementById("heroTitle"); if (_elT) _elT.innerHTML = L.heroTitle;
     const _elS = document.getElementById("heroSub"); if (_elS && !window._customTaglineBn) _elS.textContent = L.heroSub;
-    const _elBs = document.getElementById("heroBtnSearch"); if (_elBs) _elBs.textContent = L.heroBtnSearch;
-    const _elBh = document.getElementById("heroBtnHall"); if (_elBh) _elBh.textContent = L.heroBtnHall;
+    const _elDelB = document.getElementById("heroActDelBtn"); if (_elDelB) _elDelB.textContent = lang === "en" ? "🛵 Home Delivery" : "🛵 ডেলিভারি অর্ডার";
+    const _elVipB = document.getElementById("heroActVipBtn"); if (_elVipB) _elVipB.textContent = lang === "en" ? "🎁 Free VIP Coupon" : "🎁 ফ্রি VIP কুপন";
+    const _elTrkB = document.getElementById("btnHeroTrack"); if (_elTrkB) _elTrkB.textContent = lang === "en" ? "📦 Track Order" : "📦 অর্ডার ট্র্যাক";
+    const _elODel = document.getElementById("btnOrdTypeDel"); if (_elODel) _elODel.textContent = lang === "en" ? "🛵 Delivery" : "🛵 হোম ডেলিভারি";
+    const _elOPick = document.getElementById("btnOrdTypePick"); if (_elOPick) _elOPick.textContent = lang === "en" ? "🛍️ Pickup" : "🛍️ পার্সেল";
+    const _elODine = document.getElementById("btnOrdTypeDine"); if (_elODine) _elODine.textContent = lang === "en" ? "🍽️ Dine-in" : "🍽️ ডাইন-ইন";
+    const _elTrkT = document.getElementById("trkModalTitle"); if (_elTrkT) _elTrkT.textContent = lang === "en" ? "📦 Live Order Tracker" : "📦 লাইভ অর্ডার ট্র্যাকার";
+    const _elTrkH = document.getElementById("trkModalHint"); if (_elTrkH) _elTrkH.textContent = lang === "en" ? "Enter your Order ID (e.g. ORD-...) or phone number:" : "আপনার অর্ডার কোড (যেমন: ORD-...) অথবা অর্ডারের মোবাইল নম্বর লিখুন:";
+    updateMoodChipsLabels();
     document.getElementById("searchInput").placeholder = L.searchPh;
     document.getElementById("filterTriggerBtn").textContent = L.filterBtn;
     const _catIdxBtn = document.getElementById("catIndexBtn");
@@ -1311,7 +1713,9 @@
     const _catIdxTtl = document.getElementById("catIndexModalTitle");
     if (_catIdxTtl) _catIdxTtl.textContent = lang === "en" ? "📖 Menu Categories" : "📖 সব ক্যাটাগরি সূচি";
 
-    const qfLabels = { all: L.qfAll, under300: L.qfUnder300, platter: L.qfPlatter, family: L.qfFamily, drinks: L.qfDrinks, fav: L.qfFav };
+    const _dynCap = (typeof siteUxConfigState !== "undefined" && siteUxConfigState.budgetCap) || 250;
+    const _dynBudgetLbl = lang === "en" ? `💸 Under ৳${_dynCap}` : `💸 ৳${_dynCap}-এর মধ্যে`;
+    const qfLabels = { all: L.qfAll, under300: _dynBudgetLbl, platter: L.qfPlatter, family: L.qfFamily, drinks: L.qfDrinks, fav: L.qfFav };
     document.querySelectorAll(".qf-chip[data-qf]").forEach(btn => {
       if (qfLabels[btn.dataset.qf]) btn.textContent = qfLabels[btn.dataset.qf];
     });
@@ -1347,11 +1751,7 @@
 
     document.getElementById("cartModalTitle").textContent = L.cartTitle;
     document.getElementById("cartUpsellTitle").textContent = L.cartUpsell;
-    const prevModeIdx = document.getElementById("orderMode").selectedIndex;
-    document.getElementById("orderMode").innerHTML = L.orderModes.map((m, idx) =>
-      `<option value="${escapeHtml(m)}">${["🍽️ ","🛍️ ","🛵 "][idx] || ""}${escapeHtml(m)}</option>`
-    ).join("");
-    if (prevModeIdx >= 0) document.getElementById("orderMode").selectedIndex = prevModeIdx;
+
     document.getElementById("customerName").placeholder = L.namePh;
     document.getElementById("orderNoteInput").placeholder = L.addrPh;
     document.getElementById("cartClearBtn").textContent = L.clearBtn;
@@ -1408,7 +1808,7 @@
   }
 
   function setSortMode(mode) {
-    sortMode = mode;
+    sortMode = mode; resetPublicMenuPage();
     updateFilterUI();
     renderMenu();
   }
@@ -1604,6 +2004,16 @@
         if (sf.hall === false && hallViewEl && hallViewEl.classList.contains("active")) {
           switchTab("menuView");
         }
+        document.body.classList.toggle("dk-delivery-off", sf.delivery === false);
+        if (sf.delivery === false && activeCartOrderType === "DELIVERY") {
+          setCartOrderType("PICKUP");
+        }
+      }
+      if (d.deliveryConfig) {
+        applyDeliveryConfigPublic(d.deliveryConfig);
+      }
+      if (d.siteUxConfig) {
+        applySiteUxConfigPublic(d.siteUxConfig);
       }
     } catch (e) {}
   }
@@ -1917,7 +2327,7 @@
   }
 
   function setQuickFilter(qf) {
-    quickFilter = qf;
+    quickFilter = qf; resetPublicMenuPage();
     document.querySelectorAll(".qf-chip[data-qf]").forEach(b => b.classList.toggle("active", b.dataset.qf === qf));
     const pill = document.getElementById("activeQfPill");
     if (pill) {
@@ -1933,7 +2343,7 @@
   }
 
   function selectCategory(catName, scrollToTop) {
-    activeCat = catName || "All";
+    activeCat = catName || "All"; resetPublicMenuPage();
     renderCategoryCapsules();
     renderMenu();
     if (scrollToTop) {
@@ -1979,16 +2389,97 @@
     renderMenu();
   }
 
+  let siteUxConfigState = { itemsPerPage: 10, budgetCap: 250, moodChipsEnabled: true };
+  let pubMenuPage = 1;
+  let pubMenuExtraLoaded = 0;
+
+  function resetPublicMenuPage() {
+    pubMenuPage = 1;
+    pubMenuExtraLoaded = 0;
+  }
+
+  function applySiteUxConfigPublic(ux) {
+    if (!ux) return;
+    siteUxConfigState = {
+      itemsPerPage: Math.max(6, Math.min(24, parseInt(ux.itemsPerPage || 10, 10) || 10)),
+      budgetCap: Math.max(100, Math.min(2000, parseInt(ux.budgetCap || 250, 10) || 250)),
+      moodChipsEnabled: ux.moodChipsEnabled !== false
+    };
+    const rail = document.getElementById("moodChipsRail");
+    if (rail) rail.style.display = siteUxConfigState.moodChipsEnabled ? "flex" : "none";
+    updateMoodChipsLabels();
+    resetPublicMenuPage();
+    if (menuItems.length) renderMenu();
+  }
+
+  function updateMoodChipsLabels() {
+    const cap = siteUxConfigState.budgetCap || 250;
+    const budgetLbl = lang === "en" ? `💸 Under ৳${cap}` : `💸 ৳${cap}-এর মধ্যে`;
+    const bChip = document.getElementById("moodBudgetChip");
+    if (bChip) bChip.textContent = budgetLbl;
+    document.querySelectorAll('.qf-chip[data-qf="under300"]').forEach(btn => { btn.textContent = budgetLbl; });
+    const pill = document.getElementById("activeQfPill");
+    if (pill && quickFilter === "under300") pill.textContent = "✕ " + budgetLbl;
+    const map = lang === "en"
+      ? { all: "✨ All", platter: "🍛 Platters", drinks: "🥤 Drinks", fav: "❤️ Favorites" }
+      : { all: "✨ সব", platter: "🍛 প্ল্যাটার", drinks: "🥤 ড্রিংকস ও কফি", fav: "❤️ পছন্দ" };
+    document.querySelectorAll("#moodChipsRail .mood-chip[data-mood]").forEach(btn => {
+      if (map[btn.dataset.mood]) btn.textContent = map[btn.dataset.mood];
+    });
+  }
+
+  function applyMoodChip(mood) {
+    document.querySelectorAll("#moodChipsRail .mood-chip").forEach(b => b.classList.toggle("active", b.dataset.mood === mood));
+    const qfMap = { all: "all", budget: "under300", platter: "platter", drinks: "drinks", fav: "fav" };
+    setQuickFilter(qfMap[mood] || "all");
+  }
+
+  function goPublicMenuPage(nextPage) {
+    pubMenuPage = Math.max(1, nextPage);
+    pubMenuExtraLoaded = 0;
+    renderMenu();
+    const bar = document.getElementById("stickyCatBar");
+    if (bar) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function loadMorePublicMenu() {
+    pubMenuExtraLoaded += (siteUxConfigState.itemsPerPage || 10);
+    renderMenu();
+  }
+
+  function renderPublicPagerHtml(totalItems, shownEnd, page, totalPages, perPage) {
+    if (totalItems <= perPage && totalPages <= 1) return "";
+    const remaining = Math.max(0, totalItems - shownEnd);
+    const loadNextCnt = Math.min(perPage, remaining);
+    const prevLbl = lang === "en" ? "← Prev" : "← আগের";
+    const nextLbl = lang === "en" ? "Next →" : "পরের →";
+    const pageInfo = lang === "en"
+      ? `Page ${page} / ${totalPages} (${totalItems} items)`
+      : `পেজ ${page} / ${totalPages} (মোট ${totalItems}টি)`;
+    const loadMoreBtn = remaining > 0
+      ? `<button type="button" class="menu-loadmore-btn" onclick="loadMorePublicMenu()">${lang === "en" ? `+ Load ${loadNextCnt} More` : `⬇️ আরও ${loadNextCnt}টি দেখুন`}</button>`
+      : "";
+    return `<div class="menu-pg-wrap">
+      ${loadMoreBtn}
+      <div class="menu-pg-bar">
+        <button type="button" class="menu-pg-btn" ${page <= 1 ? "disabled" : ""} onclick="goPublicMenuPage(${page - 1})">${prevLbl}</button>
+        <span class="menu-pg-info">${pageInfo}</span>
+        <button type="button" class="menu-pg-btn" ${page >= totalPages ? "disabled" : ""} onclick="goPublicMenuPage(${page + 1})">${nextLbl}</button>
+      </div>
+    </div>`;
+  }
+
   function renderMenu() {
     const q = document.getElementById("searchInput").value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").style.display = q ? "block" : "none";
-    document.getElementById("popularSectionWrap").style.display = (q || activeCat !== "All" || quickFilter !== "all") ? "none" : "block";
+    document.getElementById("popularSectionWrap").style.display = (q || activeCat !== "All" || quickFilter !== "all" || pubMenuPage > 1) ? "none" : "block";
 
+    const budgetLimit = siteUxConfigState.budgetCap || 250;
     let filtered = menuItems.filter(i => {
       if (activeCat !== "All" && i.category !== activeCat) return false;
       const tex = `${i.nameEn} ${i.nameBn} ${i.desc} ${i.category}`.toLowerCase();
       if (q && !tex.includes(q)) return false;
-      if (quickFilter === "under300" && !(i.price > 0 && i.price <= 300)) return false;
+      if (quickFilter === "under300" && !(i.price > 0 && i.price <= budgetLimit)) return false;
       if (quickFilter === "platter" && !tex.includes("platter") && !tex.includes("ঢালা")) return false;
       if (quickFilter === "family" && !tex.includes("family") && !tex.includes("1:4")) return false;
       if (quickFilter === "drinks" && !/(drink|dessert|coffee|lassi|shake|faluda|lemon)/.test(tex)) return false;
@@ -2005,42 +2496,48 @@
       return;
     }
 
+    const perPage = siteUxConfigState.itemsPerPage || 10;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (pubMenuPage > totalPages) pubMenuPage = totalPages;
+    const startIdx = (pubMenuPage - 1) * perPage;
+    const endIdx = Math.min(filtered.length, startIdx + perPage + pubMenuExtraLoaded);
+    const pageSlice = filtered.slice(startIdx, endIdx);
+
     const gridCls = menuViewMode === "list" ? "dish-grid mode-list" : "dish-grid mode-grid";
+    const pagerHtml = renderPublicPagerHtml(filtered.length, endIdx, pubMenuPage, totalPages, perPage);
 
     if (sortMode !== "default") {
       container.innerHTML = `
         <div class="sec-head">
           <h2>${sortMode === "low" ? t().sortLowTitle : t().sortHighTitle}</h2>
-          <span class="sec-count">${filtered.length}${t().itemsSuffix}</span>
+          <span class="sec-count">${startIdx + 1}–${endIdx} / ${filtered.length}${t().itemsSuffix}</span>
         </div>
-        <div class="${gridCls}">${filtered.map(renderDishCard).join("")}</div>
+        <div class="${gridCls}">${pageSlice.map(renderDishCard).join("")}</div>
+        ${pagerHtml}
       `;
       return;
     }
 
     const groups = {};
-    filtered.forEach(item => {
+    pageSlice.forEach(item => {
       if (!groups[item.category]) groups[item.category] = [];
       groups[item.category].push(item);
     });
 
-    // Smart "সব মেনু" Preview: show Top 4 per category + "সব দেখুন (N) →" so home screen stays clean & organized!
-    const isAllPreview = (activeCat === "All" && !q && quickFilter === "all");
-
     container.innerHTML = Object.entries(groups).map(([cat, items]) => {
-      const showItems = (isAllPreview && items.length > 4) ? items.slice(0, 4) : items;
       const safeCat = escapeHtml(cat);
-      const rightCtrl = (isAllPreview && items.length > 4)
-        ? `<button class="sec-see-all" onclick="selectCategory('${safeCat}', true)">${lang === "en" ? `See All (${items.length}) →` : `সব দেখুন (${items.length}) →`}</button>`
-        : `<span class="sec-count">${items.length}${t().itemsSuffix}</span>`;
+      const totalInCat = filtered.filter(x => x.category === cat).length;
+      const rightCtrl = (activeCat === "All" && totalInCat > items.length)
+        ? `<button class="sec-see-all" onclick="selectCategory('${safeCat}', true)">${lang === "en" ? `All (${totalInCat}) →` : `সব (${totalInCat}) →`}</button>`
+        : `<span class="sec-count">${totalInCat}${t().itemsSuffix}</span>`;
       return `
         <div class="sec-head">
           <h2>${getCategoryEmoji(cat)} ${safeCat}</h2>
           ${rightCtrl}
         </div>
-        <div class="${gridCls}">${showItems.map(renderDishCard).join("")}</div>
+        <div class="${gridCls}">${items.map(renderDishCard).join("")}</div>
       `;
-    }).join("");
+    }).join("") + pagerHtml;
   }
 
   function renderDishCard(item) {
@@ -2316,14 +2813,313 @@
   function saveCart() { safeSetJSON("dk_cart_v2", cart); }
   function clearCart() { cart = {}; saveCart(); updateCartUI(); renderMenu(); renderCartModal(); showToast(t().toastCartClear); }
 
-  function updateCartUI() {
-    const totalCount = Object.values(cart).reduce((sum, i) => sum + i.qty, 0);
-    const badge = document.getElementById("dockCartBadge");
-    badge.textContent = totalCount;
-    badge.style.display = totalCount > 0 ? "flex" : "none";
+  // ==================== v4.2.0 6KM SMART HOME DELIVERY STATE & HELPERS ====================
+  let deliveryConfigState = {
+    enabled: true, maxKm: 6, shopLat: 23.1252283, shopLng: 91.2381515,
+    minOrder: 300, freeAbove: 1000, hoursBn: "১২:০০ – ১০:৩০", etaBn: "৩০–৪৫ মিনিট",
+    noteBn: "ঢালুয়া ও নাঙ্গলকোটের ৬ কিমির মধ্যে হোম ডেলিভারি চালু আছে",
+    payments: ["Cash on Delivery", "bKash", "Nagad"],
+    zones: [
+      { id: "Z1", name: "জোন ১ (০–২ কিমি)", maxKm: 2, fee: 30, minOrder: 300, villages: "ঢালুয়া বাইপাস, ঢালুয়া বাজার, তেলপাই, ঢালুয়া পূর্ব পাড়া, ঢালুয়া পশ্চিম পাড়া" },
+      { id: "Z2", name: "জোন ২ (২–৪ কিমি)", maxKm: 4, fee: 50, minOrder: 400, villages: "বাঙ্গড্ডা রোড, চিলপাড়া, কিনারা, মন্তলী, ঘোড়াশাল, আশেপাশের গ্রাম (২–৪ কিমি)" },
+      { id: "Z3", name: "জোন ৩ (৪–৬ কিমি)", maxKm: 6, fee: 80, minOrder: 500, villages: "নাঙ্গলকোট সদর, নাঙ্গলকোট বাজার, হাসানপুর রোড, বক্সগঞ্জ রোড, আশেপাশের গ্রাম (৪–৬ কিমি)" }
+    ]
+  };
+  let activeCartOrderType = "DELIVERY";
+  let activeDelPayMode = "Cash on Delivery";
+  let userGpsState = { lat: null, lng: null, distKm: null, outOfRange: false, link: "" };
+
+  function applyDeliveryConfigPublic(cfg) {
+    if (!cfg) return;
+    deliveryConfigState = Object.assign({}, deliveryConfigState, cfg);
+    document.body.classList.toggle("dk-delivery-off", deliveryConfigState.enabled === false);
+    const chip = document.getElementById("heroDeliveryChip");
+    if (chip) chip.textContent = `🛵 ${deliveryConfigState.maxKm || 6} কিমি হোম ডেলিভারি • ${deliveryConfigState.etaBn || "৩০–৪৫ মি."}`;
+    if (deliveryConfigState.enabled === false && activeCartOrderType === "DELIVERY") {
+      activeCartOrderType = "PICKUP";
+    }
+    populateDeliveryControls();
+
+  // ==================== v4.2.3 AUTO-SAVED ADDRESS, 1-TAP RE-ORDER & LIVE ORDER TRACKER ====================
+  function restoreSavedDeliveryProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
+      if (!saved) return;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+      setV("customerName", saved.name);
+      setV("customerPhone", saved.phone);
+      if (saved.zoneId && document.getElementById("delZoneSelect")) {
+        document.getElementById("delZoneSelect").value = saved.zoneId;
+        populateVillageDropdown();
+      }
+      setV("delVillageSelect", saved.village);
+      setV("delAddressNote", saved.addressNote);
+      if (saved.payMode) activeDelPayMode = saved.payMode;
+    } catch (e) {}
   }
 
-  function openCartModal() { renderCartModal(); document.getElementById("cartSheetBg").classList.add("open"); }
+  function saveCustomerDeliveryProfile(name, phone, zoneId, village, addressNote, payMode, orderId, itemsArr) {
+    try {
+      localStorage.setItem("dk_saved_customer_v423", JSON.stringify({
+        name, phone, zoneId, village, addressNote, payMode, lastOrderId: orderId || ""
+      }));
+      if (Array.isArray(itemsArr) && itemsArr.length) {
+        localStorage.setItem("dk_last_order_v423", JSON.stringify({
+          orderId: orderId || "",
+          items: itemsArr.map(i => ({ id: i.id, nameEn: i.nameEn, nameBn: i.nameBn, price: i.price, qty: i.qty, notes: i.notes || "" }))
+        }));
+      }
+      renderReorderBanner();
+    } catch (e) {}
+  }
+
+  function renderReorderBanner() {
+    const bar = document.getElementById("dkReorderBar");
+    const sub = document.getElementById("dkReorderSub");
+    const ttl = document.getElementById("dkReorderTitle");
+    const btn = document.getElementById("dkReorderBtn");
+    if (!bar || !sub) return;
+    try {
+      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
+      if (!last || !Array.isArray(last.items) || !last.items.length) { bar.classList.remove("show"); return; }
+      const preview = last.items.slice(0, 2).map(x => `${lang === "en" ? x.nameEn : (x.nameBn || x.nameEn)} ×${x.qty}`).join(", ");
+      const more = last.items.length > 2 ? ` +${last.items.length - 2}` : "";
+      if (ttl) ttl.textContent = lang === "en" ? "🔁 Repeat Last Order" : "🔁 আপনার আগের অর্ডার";
+      if (btn) btn.textContent = lang === "en" ? "1-Tap Add" : "১-ট্যাপে যোগ";
+      sub.textContent = preview + more + (last.orderId ? ` • ${last.orderId}` : "");
+      bar.classList.add("show");
+    } catch (e) { bar.classList.remove("show"); }
+  }
+
+  function quickReorderLast() {
+    try {
+      const last = JSON.parse(localStorage.getItem("dk_last_order_v423") || "null");
+      if (!last || !Array.isArray(last.items) || !last.items.length) return;
+      last.items.forEach(it => {
+        const live = menuItems.find(m => m.id === it.id);
+        const price = live ? live.price : it.price;
+        if (cart[it.id]) cart[it.id].qty += (it.qty || 1);
+        else cart[it.id] = { id: it.id, nameEn: it.nameEn, nameBn: it.nameBn, price: price, qty: it.qty || 1, notes: it.notes || "" };
+      });
+      saveCart(); updateCartUI(); renderMenu(); openCartModal();
+      showToast(lang === "en" ? "✅ Previous order added to cart!" : "✅ আগের অর্ডারের খাবার কার্টে যোগ হয়েছে!");
+    } catch (e) {}
+  }
+
+  function openOrderTrackerModal() {
+    const bg = document.getElementById("orderTrackerSheetBg");
+    const inp = document.getElementById("trkQueryInput");
+    if (bg) bg.classList.add("open");
+    try {
+      const saved = JSON.parse(localStorage.getItem("dk_saved_customer_v423") || "null");
+      if (inp && !inp.value.trim() && saved && (saved.lastOrderId || saved.phone)) {
+        inp.value = saved.lastOrderId || saved.phone;
+        runTrackOrder();
+      }
+    } catch (e) {}
+  }
+  function closeOrderTrackerModal() {
+    const bg = document.getElementById("orderTrackerSheetBg");
+    if (bg) bg.classList.remove("open");
+  }
+
+  async function runTrackOrder() {
+    const q = (document.getElementById("trkQueryInput")?.value || "").trim();
+    const box = document.getElementById("trkResultBox");
+    const btn = document.getElementById("btnRunTrack");
+    if (!q || !box) { showToast(lang === "en" ? "Enter Order ID or phone" : "অর্ডার কোড বা মোবাইল নম্বর লিখুন"); return; }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
+    box.innerHTML = `<div class="empty-box" style="padding:14px;">${lang === "en" ? "Checking live order status..." : "লাইভ স্ট্যাটাস চেক হচ্ছে..."}</div>`;
+    try {
+      const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "track_delivery_order", query: q })
+      });
+      const d = await res.json();
+      if (!d.ok || !d.order) {
+        box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ${escapeHtml(d.error || "অর্ডার পাওয়া যায়নি")}</div>`;
+        return;
+      }
+      const o = d.order;
+      const step = o.stepIndex || 0;
+      const stepsDef = lang === "en"
+        ? [[1,"🆕","Received"],[2,"🍳","Preparing"],[3,"🛵","On Way"],[4,"🎉","Delivered"]]
+        : [[1,"🆕","রিসিভ"],[2,"🍳","রান্না হচ্ছে"],[3,"🛵","পথে আছে"],[4,"🎉","ডেলিভার্ড"]];
+      const stepsHtml = o.status === "CANCELLED"
+        ? `<div class="del-gps-status err" style="display:block;margin:8px 0;">❌ ${lang === "en" ? o.statusLabelEn : o.statusLabelBn}</div>`
+        : `<div class="trk-steps">${stepsDef.map(([n, ic, lb]) => {
+            const cls = step > n ? "done" : (step === n ? "curr" : "");
+            return `<div class="trk-step ${cls}"><div style="font-size:1rem;">${ic}</div><div>${lb}</div></div>`;
+          }).join("")}</div>`;
+
+      box.innerHTML = `<div class="cart-summary-box" style="margin-top:4px;">
+        <div class="cart-summary-line"><strong>${escapeHtml(o.orderId)} • ${escapeHtml(o.firstName)}</strong><strong style="color:var(--coral);">${escapeHtml(lang === "en" ? o.statusLabelEn : o.statusLabelBn)}</strong></div>
+        ${stepsHtml}
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:5px;">📍 ${escapeHtml(o.villageArea || o.zoneName || "—")}${o.distanceKm ? " (" + escapeHtml(o.distanceKm) + " কিমি)" : ""} • ⏰ ETA: ${escapeHtml(o.etaBn || "৩০–৪৫ মি.")}</div>
+        <div style="font-size:0.76rem;color:var(--ink);margin-bottom:6px;">🍽️ ${escapeHtml(o.itemsSummary)}</div>
+        <div class="cart-summary-line total"><span>${lang === "en" ? "Total" : "মোট বিল"} (${escapeHtml(o.paymentMode)})</span><strong>${fmtPrice(o.netTotal)}</strong></div>
+      </div>`;
+    } catch (e) {
+      box.innerHTML = `<div class="del-gps-status err" style="display:block;">⚠️ ইন্টারনেট সংযোগ চেক করুন।</div>`;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = lang === "en" ? "🔍 Check" : "🔍 দেখুন"; }
+    }
+  }
+
+  restoreSavedDeliveryProfile();
+  renderReorderBanner();
+    if (document.getElementById("cartSheetBg").classList.contains("open")) renderCartModal();
+  }
+
+  function populateDeliveryControls() {
+    const zSel = document.getElementById("delZoneSelect");
+    const payWrap = document.getElementById("delPayChips");
+    const zones = deliveryConfigState.zones || [];
+    if (zSel && zones.length) {
+      const prevZ = zSel.value;
+      zSel.innerHTML = zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.name)} — চার্জ ৳${z.fee} (ন্যূনতম ৳${z.minOrder})</option>`).join("");
+      if (prevZ && zones.some(z => z.id === prevZ)) zSel.value = prevZ;
+    }
+    populateVillageDropdown();
+    if (payWrap) {
+      const pays = deliveryConfigState.payments || ["Cash on Delivery", "bKash", "Nagad"];
+      if (pays.indexOf(activeDelPayMode) === -1) activeDelPayMode = pays[0];
+      payWrap.innerHTML = pays.map(p => `<button type="button" class="del-pay-chip ${p === activeDelPayMode ? 'active' : ''}" onclick="selectDelPayMode('${escapeHtml(p)}', this)">${escapeHtml(p)}</button>`).join("");
+    }
+  }
+
+  function populateVillageDropdown() {
+    const zSel = document.getElementById("delZoneSelect");
+    const vSel = document.getElementById("delVillageSelect");
+    if (!zSel || !vSel) return;
+    const zObj = (deliveryConfigState.zones || []).find(z => z.id === zSel.value) || (deliveryConfigState.zones || [])[0];
+    const vList = String((zObj && zObj.villages) || "").split(/[,।
+]/).map(s => s.trim()).filter(Boolean);
+    const prevV = vSel.value;
+    vSel.innerHTML = `<option value="">🏘️ আপনার গ্রাম / এলাকা বেছে নিন...</option>` +
+      vList.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("") +
+      `<option value="অন্যান্য (৬ কিমির মধ্যে)">📍 অন্যান্য গ্রাম (${deliveryConfigState.maxKm || 6} কিমির মধ্যে)</option>`;
+    if (prevV && vList.indexOf(prevV) > -1) vSel.value = prevV;
+  }
+
+  function onDelZoneChange() {
+    populateVillageDropdown();
+    renderCartModal();
+  }
+  function onDelVillageChange() { renderCartModal(); }
+
+  function selectDelPayMode(mode, btn) {
+    activeDelPayMode = mode;
+    document.querySelectorAll("#delPayChips .del-pay-chip").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+  }
+
+  function setCartOrderType(type) {
+    if (type === "DELIVERY" && deliveryConfigState.enabled === false) {
+      showToast("বর্তমানে হোম ডেলিভারি সাময়িকভাবে বন্ধ আছে");
+      type = "PICKUP";
+    }
+    activeCartOrderType = type;
+    const isDel = type === "DELIVERY", isPick = type === "PICKUP", isDine = type === "DINEIN";
+    const b1 = document.getElementById("btnOrdTypeDel"), b2 = document.getElementById("btnOrdTypePick"), b3 = document.getElementById("btnOrdTypeDine");
+    if (b1) b1.classList.toggle("active", isDel);
+    if (b2) b2.classList.toggle("active", isPick);
+    if (b3) b3.classList.toggle("active", isDine);
+    const delWrap = document.getElementById("delFieldsWrap");
+    const freeBar = document.getElementById("delFreeBarWrap");
+    const noteIn = document.getElementById("orderNoteInput");
+    if (delWrap) delWrap.style.display = isDel ? "flex" : "none";
+    if (freeBar) freeBar.style.display = isDel ? "block" : "none";
+    if (noteIn) {
+      noteIn.style.display = isDel ? "none" : "block";
+      noteIn.placeholder = isDine ? "টেবিল নম্বর বা বিশেষ নোট লিখুন..." : "কখন এসে পার্সেল নেবেন (যেমন: ২০ মিনিট পর)...";
+    }
+    renderCartModal();
+  }
+
+  function openDeliveryCartDirect() {
+    setCartOrderType("DELIVERY");
+    if (Object.keys(cart).length === 0) {
+      showToast(`🛵 ${deliveryConfigState.maxKm || 6} কিমির মধ্যে হোম ডেলিভারি! আগে মেনু থেকে খাবার যোগ করুন।`);
+      const mEl = document.getElementById("menuContainer");
+      if (mEl) mEl.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    openCartModal();
+  }
+
+  function calcHaversineKmClient(lat1, lng1, lat2, lng2) {
+    const toR = d => (d * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toR(lat2 - lat1), dLng = toR(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toR(lat1)) * Math.cos(toR(lat2)) * Math.sin(dLng / 2) ** 2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+  }
+
+  function detectDeliveryGps() {
+    const stEl = document.getElementById("delGpsStatus");
+    const btn = document.getElementById("btnDetectGps");
+    if (!navigator.geolocation) {
+      if (stEl) { stEl.className = "del-gps-status err"; stEl.textContent = "⚠️ এই ব্রাউজারে GPS নেই — নিচ থেকে গ্রাম বেছে নিন।"; }
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ লোকেশন মাপা হচ্ছে..."; }
+    navigator.geolocation.getCurrentPosition((pos) => {
+      if (btn) { btn.disabled = false; btn.textContent = "📍 লোকেশন আপডেট করুন"; }
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      const dist = calcHaversineKmClient(deliveryConfigState.shopLat || 23.1252283, deliveryConfigState.shopLng || 91.2381515, lat, lng);
+      const maxKm = deliveryConfigState.maxKm || 6;
+      userGpsState = { lat, lng, distKm: dist, outOfRange: dist > maxKm, link: `https://maps.google.com/?q=${lat},${lng}` };
+      if (dist > maxKm) {
+        if (stEl) { stEl.className = "del-gps-status err"; stEl.textContent = `❌ আপনার দূরত্ব ~${dist} কিমি (সর্বোচ্চ ডেলিভারি সীমা ${maxKm} কিমি)। পার্সেল অর্ডার করতে পারেন।`; }
+      } else {
+        const zones = deliveryConfigState.zones || [];
+        const matched = zones.find(z => dist <= z.maxKm) || zones[zones.length - 1];
+        if (matched && document.getElementById("delZoneSelect")) {
+          document.getElementById("delZoneSelect").value = matched.id;
+          populateVillageDropdown();
+        }
+        if (stEl) { stEl.className = "del-gps-status ok"; stEl.textContent = `✅ লোকেশন পাওয়া গেছে (~${dist} কিমি) • ${matched ? matched.name : ""} নির্বাচিত!`; }
+      }
+      renderCartModal();
+    }, () => {
+      if (btn) { btn.disabled = false; btn.textContent = "📍 আমার লোকেশন দিন (অটো দূরত্ব ও চার্জ)"; }
+      if (stEl) { stEl.className = "del-gps-status err"; stEl.textContent = "⚠️ লোকেশন পারমিশন পাওয়া যায়নি — নিচের তালিকা থেকে গ্রাম বেছে নিন।"; }
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  }
+
+  function getSelectedDeliveryZone() {
+    const zSel = document.getElementById("delZoneSelect");
+    const zones = deliveryConfigState.zones || [];
+    return zones.find(z => zSel && z.id === zSel.value) || zones[0] || { id: "Z1", name: "ঢালুয়া জোন", maxKm: 6, fee: 30, minOrder: 300 };
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+    const totalAmt = items.reduce((sum, i) => sum + ((i.price || 0) * i.qty), 0);
+    const badge = document.getElementById("dockCartBadge");
+    if (badge) {
+      badge.textContent = totalCount;
+      badge.style.display = totalCount > 0 ? "flex" : "none";
+    }
+    const fBar = document.getElementById("dkFloatCartBar");
+    const fTxt = document.getElementById("dkFloatCartTxt");
+    if (fBar && fTxt) {
+      fBar.classList.toggle("show", totalCount > 0);
+      fTxt.textContent = lang === "en"
+        ? `🛒 ${totalCount} item(s) • ${fmtPrice(totalAmt)}`
+        : `🛒 ${totalCount}টি আইটেম • ${fmtPrice(totalAmt)}`;
+    }
+  }
+
+  function openCartModal() {
+    populateDeliveryControls();
+    restoreSavedDeliveryProfile();
+    setCartOrderType(deliveryConfigState.enabled === false && activeCartOrderType === "DELIVERY" ? "PICKUP" : activeCartOrderType);
+    document.getElementById("cartSheetBg").classList.add("open");
+  }
   function closeCartModal() { document.getElementById("cartSheetBg").classList.remove("open"); }
 
   function renderCartModal() {
@@ -2365,43 +3161,155 @@
     renderAddonsRail("cartUpsellRail", buildSmartAddonsFor(null));
 
     const totalQty = items.reduce((s, i) => s + i.qty, 0);
+    const isDel = activeCartOrderType === "DELIVERY";
+    const zone = getSelectedDeliveryZone();
+    const freeAbove = deliveryConfigState.freeAbove || 0;
+    const minReq = isDel ? Math.max(deliveryConfigState.minOrder || 0, zone.minOrder || 0) : 0;
+    const delFee = isDel ? ((freeAbove > 0 && subtotal >= freeAbove) ? 0 : (zone.fee || 0)) : 0;
+    const grandTotal = subtotal + delFee;
+
+    // Free delivery progress bar update
+    const fbTxt = document.getElementById("delFreeBarText");
+    const fbFill = document.getElementById("delFreeBarFill");
+    if (isDel && fbTxt && fbFill) {
+      if (freeAbove > 0 && subtotal >= freeAbove) {
+        fbTxt.textContent = `🎉 অভিনন্দন! ৳${freeAbove}+ অর্ডারে আপনি ফ্রি হোম ডেলিভারি পাচ্ছেন!`;
+        fbFill.style.width = "100%";
+      } else if (freeAbove > 0) {
+        const rem = Math.max(0, freeAbove - subtotal);
+        fbTxt.textContent = `🛵 আর ৳${rem} যোগ করলে ফ্রি ডেলিভারি! (সময়: ${deliveryConfigState.hoursBn || "১২:০০–১০:৩০"})`;
+        fbFill.style.width = Math.min(100, Math.round((subtotal / freeAbove) * 100)) + "%";
+      } else {
+        fbTxt.textContent = `🛵 ${deliveryConfigState.noteBn || "৬ কিমির মধ্যে হোম ডেলিভারি"} (${deliveryConfigState.etaBn || "৩০–৪৫ মি."})`;
+        fbFill.style.width = "100%";
+      }
+    }
+
+    const minWarnHtml = (isDel && minReq > 0 && subtotal < minReq)
+      ? `<div style="font-size:0.74rem;color:#b91c1c;font-weight:800;margin-top:6px;">⚠️ এই জোনে হোম ডেলিভারির ন্যূনতম অর্ডার ৳${minReq} (আর ৳${minReq - subtotal} যোগ করুন)।</div>`
+      : "";
+
     document.getElementById("cartSummaryBox").innerHTML = `
       <div class="cart-summary-line"><span>${L.totalItems}</span><strong>${totalQty}</strong></div>
-      <div class="cart-summary-line"><span>${L.serviceCharge}</span><strong>${L.freeText}</strong></div>
-      <div class="cart-summary-line total"><span>${L.grandTotal}</span><span>${fmtPrice(subtotal)}</span></div>
+      <div class="cart-summary-line"><span>খাবারের বিল</span><strong>${fmtPrice(subtotal)}</strong></div>
+      <div class="cart-summary-line"><span>${isDel ? "🛵 ডেলিভারি চার্জ (" + escapeHtml(zone.name) + ")" : L.serviceCharge}</span><strong>${delFee > 0 ? fmtPrice(delFee) : L.freeText}</strong></div>
+      <div class="cart-summary-line total"><span>${L.grandTotal}</span><strong>${fmtPrice(grandTotal)}</strong></div>
+      ${minWarnHtml}
     `;
     checkoutEl.style.display = "block";
   }
 
-  function sendWhatsAppOrder() {
+  async function sendWhatsAppOrder() {
     const items = Object.values(cart);
     if (!items.length) return;
-    const mode = document.getElementById("orderMode").value;
-    const cname = document.getElementById("customerName").value.trim();
-    const note = document.getElementById("orderNoteInput").value.trim();
+    const isDel = activeCartOrderType === "DELIVERY";
+    const cname = (document.getElementById("customerName")?.value || "").trim();
+    const rawPhone = (document.getElementById("customerPhone")?.value || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^\d]/g, "");
+    const zone = getSelectedDeliveryZone();
+    const village = (document.getElementById("delVillageSelect")?.value || "").trim();
+    const addrNote = isDel ? (document.getElementById("delAddressNote")?.value || "").trim() : (document.getElementById("orderNoteInput")?.value || "").trim();
+    const schedule = isDel ? (document.getElementById("delScheduleSel")?.value || "এখনই") : "";
 
-    let msg = lang === "en"
-      ? `Assalamu Alaikum! New Order from *Dhalua Kitchen*:\n\n`
-      : `আসসালামু আলাইকুম! *Dhalua Kitchen* থেকে নতুন অর্ডার:\n\n`;
-    let total = 0;
+    let subtotal = 0;
+    const itemLines = [];
     items.forEach((i, idx) => {
       const sub = (i.price || 0) * i.qty;
-      total += sub;
-      msg += `${idx + 1}. ${i.nameEn}${i.nameBn ? " (" + i.nameBn + ")" : ""} × ${i.qty} = ${fmtPrice(sub)}`;
-      if (i.notes) msg += ` [${i.notes}]`;
-      msg += `\n`;
+      subtotal += sub;
+      itemLines.push(`${idx + 1}. ${i.nameBn || i.nameEn} × ${i.qty} = ${fmtPrice(sub)}${i.notes ? " [" + i.notes + "]" : ""}`);
     });
-    if (lang === "en") {
-      msg += `\n*Grand Total:* ${fmtPrice(total)}\n*Order Type:* ${mode}`;
-      if (cname) msg += `\n*Customer:* ${cname}`;
-      if (note) msg += `\n*Table/Address:* ${note}`;
-    } else {
-      msg += `\n*সর্বমোট বিল:* ${fmtPrice(total)}\n*অর্ডার ধরন:* ${mode}`;
-      if (cname) msg += `\n*নাম:* ${cname}`;
-      if (note) msg += `\n*টেবিল/ঠিকানা:* ${note}`;
+
+    if (!cname) { showToast("অনুগ্রহ করে আপনার নাম লিখুন"); return; }
+    if (isDel) {
+      if (rawPhone.length < 10) { showToast("ডেলিভারির জন্য সঠিক মোবাইল নম্বর দিন"); return; }
+      if (userGpsState.outOfRange) { showToast(`আপনার লোকেশন ${deliveryConfigState.maxKm || 6} কিমির বাইরে — পার্সেল সিলেক্ট করুন`); return; }
+      if (!village && !addrNote && !userGpsState.link) { showToast("আপনার গ্রাম বা ঠিকানা দিন"); return; }
+      const minReq = Math.max(deliveryConfigState.minOrder || 0, zone.minOrder || 0);
+      if (minReq > 0 && subtotal < minReq) { showToast(`এই এলাকায় ন্যূনতম ৳${minReq} অর্ডার প্রয়োজন`); return; }
     }
+
+    const freeAbove = deliveryConfigState.freeAbove || 0;
+    const delFee = isDel ? ((freeAbove > 0 && subtotal >= freeAbove) ? 0 : (zone.fee || 0)) : 0;
+    const grandTotal = subtotal + delFee;
+    const btn = document.getElementById("cartConfirmBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ অর্ডার পাঠানো হচ্ছে..."; }
+
+    // 1) Save order to Google Sheet & trigger Staff Desk Bangla Voice Notification!
+    let orderId = "";
+    if (rawPhone.length >= 10) {
+      try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "submit_delivery_order",
+            orderType: activeCartOrderType,
+            name: cname,
+            phone: rawPhone,
+            zoneId: isDel ? zone.id : "",
+            villageArea: isDel ? village : "",
+            addressNote: addrNote,
+            lat: userGpsState.lat,
+            lng: userGpsState.lng,
+            itemsSummary: itemLines.join(" | "),
+            subtotal: subtotal,
+            paymentMode: isDel ? activeDelPayMode : "Counter",
+            scheduleText: schedule
+          })
+        });
+        const d = await res.json();
+        if (d.ok && d.orderId) {
+          orderId = d.orderId;
+        } else if (d.error) {
+          showToast("⚠️ " + d.error);
+          if (btn) { btn.disabled = false; btn.textContent = "✅ অর্ডার কনফার্ম (WhatsApp)"; }
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (btn) { btn.disabled = false; btn.textContent = "✅ অর্ডার কনফার্ম (WhatsApp)"; }
+
+    // 2) Build rich WhatsApp Order Slip & open WhatsApp
+    const typeLabel = isDel ? "🛵 হোম ডেলিভারি" : (activeCartOrderType === "PICKUP" ? "🛍️ পার্সেল / পিকআপ" : "🍽️ ডাইন-ইন");
+    let msg = `আসসালামু আলাইকুম! *Dhalua Kitchen*-এ নতুন অর্ডার${orderId ? " (`" + orderId + "`)" : ""}:
+
+` + itemLines.join("
+");
+    msg += `
+
+*খাবারের বিল:* ${fmtPrice(subtotal)}`;
+    if (isDel) msg += `
+*ডেলিভারি চার্জ (${zone.name}):* ${delFee > 0 ? fmtPrice(delFee) : "🎉 ফ্রি"}`;
+    msg += `
+*সর্বমোট বিল:* *${fmtPrice(grandTotal)}*
+*ধরন:* ${typeLabel}`;
+    msg += `
+*নাম:* ${cname}`;
+    if (rawPhone) msg += `
+*মোবাইল:* ${rawPhone}`;
+    if (isDel) {
+      if (village) msg += `
+*গ্রাম/এলাকা:* ${village}`;
+      if (addrNote) msg += `
+*ঠিকানা:* ${addrNote}`;
+      if (userGpsState.distKm) msg += `
+*দূরত্ব:* ~${userGpsState.distKm} কিমি`;
+      if (userGpsState.link) msg += `
+*GPS পিন:* ${userGpsState.link}`;
+      msg += `
+*পেমেন্ট:* ${activeDelPayMode}
+*সময়:* ${schedule}`;
+    } else if (addrNote) {
+      msg += `
+*নোট/টেবিল:* ${addrNote}`;
+    }
+
+    saveCustomerDeliveryProfile(cname, rawPhone, isDel ? zone.id : "", isDel ? village : "", addrNote, isDel ? activeDelPayMode : "Counter", orderId, items);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    showToast(orderId ? `✅ অর্ডার ${orderId} কনফার্ম হয়েছে!` : "✅ WhatsApp-এ অর্ডার ওপেন হয়েছে!");
   }
+
+  populateDeliveryControls();
 
   function sendHallBooking() {
     const ev = document.getElementById("hallEventType").value;
@@ -2686,7 +3594,7 @@
     });
   }
 
-  document.getElementById("searchInput").addEventListener("input", renderMenu);
+  document.getElementById("searchInput").addEventListener("input", () => { resetPublicMenuPage(); renderMenu(); });
   applyTheme(localStorage.getItem("dk_theme") || "emerald", false);
   // Initialize Grid/List toggle state
   setMenuViewMode(menuViewMode);
