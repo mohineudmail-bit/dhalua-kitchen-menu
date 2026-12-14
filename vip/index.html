@@ -280,6 +280,12 @@
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 8px 18px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.42);
     }
+    .fb-follow-vip-btn {
+      background: linear-gradient(135deg, #1877F2 0%, #0C5AC6 100%) !important;
+      color: #FFFFFF !important; border: 1px solid rgba(191, 219, 254, 0.55) !important;
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.30) !important;
+    }
+    body.dk-fb-follow-off .dk-fb-follow-only { display: none !important; }
   </style>
 </head>
 <body>
@@ -441,6 +447,25 @@
       <!-- INSTANT COUPON CARD RESULT WITH WEB SHARE API -->
       <div id="couponResultWrap" class="hidden">
         <div class="ok-pill" id="resStatusBanner">✅ অভিনন্দন! আপনার কুপন তৈরি হয়ে গেছে।</div>
+
+        <!-- 🔒 PRIVACY-LOCKED VIEW FOR EXISTING NUMBER: SHOWS LAST NAME ONLY -> UNLOCK WITH FIRST NAME -->
+        <div id="dupLockedCard" class="coupon-box hidden">
+          <div style="font-size:0.72rem;font-weight:800;color:#fde68a;letter-spacing:1px;">🔒 প্রাইভেসি সুরক্ষা চালু</div>
+          <div style="font-size:1.05rem;font-weight:900;color:#fff;margin:8px 0 4px;" id="dupLockedName">***</div>
+          <div class="coupon-code" id="dupLockedCode" style="font-size:1.55rem;">****-0000</div>
+          <div style="font-size:0.80rem;color:var(--muted);margin:4px 0 8px;" id="dupLockedOffer"></div>
+          <div class="days-badge" id="dupLockedExpiry" style="margin-bottom:12px;">মেয়াদ</div>
+          <div style="text-align:left;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:11px;">
+            <label for="dupUnlockFirstName" style="display:block;font-size:0.76rem;font-weight:800;color:#a7f3d0;margin-bottom:6px;">🔓 পুরো কুপন, QR, পয়েন্ট ও রেফারেল দেখতে আপনার প্রথম নাম (First Name) লিখুন:</label>
+            <div style="display:flex;gap:7px;">
+              <input type="text" id="dupUnlockFirstName" placeholder="প্রথম নাম লিখুন..." style="flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.12);color:#fff;font-size:0.86rem;font-weight:700;outline:none;" />
+              <button type="button" class="copy-chip" id="btnDupUnlock" onclick="unlockDuplicateSignupByFirstName()" style="padding:10px 14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;">🔓 আনলক</button>
+            </div>
+            <div id="dupUnlockErr" style="font-size:0.74rem;color:#fca5a5;font-weight:800;margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div id="couponUnlockedSection">
         <div class="coupon-box">
           <div style="font-size:0.71rem;font-weight:800;color:var(--muted);letter-spacing:1.2px;">DHALUA KITCHEN VIP COUPON</div>
           <div class="code-row">
@@ -458,7 +483,9 @@
           <button class="primary-btn" onclick="shareOrSaveCouponJPG(true)">📤 কুপন কার্ড ছবি শেয়ার করুন (WhatsApp)</button>
           <button class="secondary-btn" onclick="shareOrSaveCouponJPG(false)">📥 কুপন কার্ড গ্যালারিতে সেভ করুন (JPG)</button>
           <a class="secondary-btn wa-btn" id="shareRefWaBtn" href="#" target="_blank" rel="noopener">🤝 বন্ধুকে ইনভাইট করুন ও বোনাস জিতুন</a>
+          <a class="secondary-btn fb-follow-vip-btn dk-fb-follow-only" id="vipResFbBtn" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook পেজ ফলো করুন</a>
           <a class="secondary-btn" href="../index.html">🍽️ ডিজিটাল মেনু দেখুন</a>
+        </div>
         </div>
       </div>
     </section>
@@ -475,6 +502,7 @@
       <div style="font-size:0.93rem;font-weight:900;color:var(--accent);">⭐ আমাদের খাবার ও পরিবেশ কেমন লাগলো?</div>
       <p>সম্পূর্ণ ঐচ্ছিক — Google Maps-এ আপনার অভিজ্ঞতা ও খাবারের ছবি শেয়ার করতে পারেন।</p>
       <a class="secondary-btn" href="../review/" target="_blank" rel="noopener">⭐ Google Maps-এ রিভিউ ও ছবি দিন</a>
+      <a class="secondary-btn fb-follow-vip-btn dk-fb-follow-only" id="vipFootFbBtn" style="margin-top:8px;" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook পেজ ফলো করুন (Dhalua Kitchen)</a>
     </section>
   </div>
 
@@ -484,7 +512,19 @@
   let VIP_RESTAURANT_FOOTER = "ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 01339-537338";
   let VIP_RESTAURANT_TITLE = "DHALUA KITCHEN";
   const CRM_API_URL = "https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec";
-  const CLEAN_VIP_URL = "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/vip/";
+  let CLEAN_VIP_URL = "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/vip/";
+  let LIVE_MENU_HOME_URL = "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/";
+  let pendingDupUnlockQuery = "";
+  let pendingQuickUnlockQuery = "";
+
+  function safeHttpUrl(u, fallback) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : (fallback || "");
+  }
+  function appendRefParam(baseUrl, refCode) {
+    const u = safeHttpUrl(baseUrl, CLEAN_VIP_URL);
+    return u + (u.indexOf("?") > -1 ? "&r=" : "?r=") + encodeURIComponent(refCode);
+  }
 
   function drawRoundRect(ctx, x, y, w, h, r) {
     if (typeof ctx.roundRect === "function") {
@@ -768,6 +808,17 @@
         const ph = ri.phone || "01339-537338";
         VIP_RESTAURANT_FOOTER = `${addr} • ${ph}`;
         if (ri.nameEn) VIP_RESTAURANT_TITLE = String(ri.nameEn).toUpperCase();
+        const safeFb = safeHttpUrl(ri.facebookUrl, "");
+        if (safeFb) {
+          ["vipResFbBtn", "vipFootFbBtn"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.href = safeFb;
+          });
+        }
+        const dynVip = safeHttpUrl(data.vipPageUrl || ri.vipPageUrl, "");
+        if (dynVip) CLEAN_VIP_URL = dynVip;
+        const dynMenu = safeHttpUrl(data.menuHomeUrl || ri.menuHomeUrl, "");
+        if (dynMenu) LIVE_MENU_HOME_URL = dynMenu;
       }
       const hero = data.vipHeroOffer || {};
       if (hero.headline || data.welcomeOfferBn) {
@@ -812,6 +863,7 @@
 
       // Apply 1-Tap Website Feature Switches
       const sf = data.siteFeatures || {};
+      document.body.classList.toggle("dk-fb-follow-off", sf.fbFollow === false);
       const qcSec = document.getElementById("quickCheckSection");
       if (qcSec) qcSec.classList.toggle("hidden", sf.statusCheck === false);
       const formWrap = document.getElementById("signupFormWrap");
@@ -868,7 +920,7 @@
 
         const grid = document.getElementById("loyaltyRulesGrid");
         if (grid) {
-          grid.innerHTML = items.map(([k, v]) => `<div class="loy-pill"><strong>${k}</strong>${v}</div>`).join("");
+          grid.innerHTML = items.map(([k, v]) => `<div class="loy-pill"><strong>${escapeHtml(k)}</strong>${escapeHtml(v)}</div>`).join("");
         }
         const note = document.getElementById("loyaltyRedeemNote");
         if (note) {
@@ -904,6 +956,26 @@
         box.innerHTML = `<div style="color:var(--accent);font-weight:900;">🔥 সক্রিয় ক্যাম্পেইন কোড: ${escapeHtml(p.promoCode)}</div>
           <div style="margin-top:3px;">${escapeHtml(p.title)} — <strong>${escapeHtml(p.discountText)}</strong></div>
           <div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">মেয়াদ: ${escapeHtml(p.validUntil)}${p.minBill > 0 ? " • ন্যূনতম বিল ৳" + p.minBill : ""}</div>`;
+      } else if (d.locked) {
+        pendingQuickUnlockQuery = d.unlockQuery || q;
+        let lHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:#fff;">🔒 ${escapeHtml(d.maskedLastName || "***")} (${escapeHtml(d.tier || "MEMBER")})</strong>
+          <span style="color:#fde68a;font-weight:800;font-size:0.74rem;">${d.activeCount > 0 ? d.activeCount + "টি সক্রিয় কুপন" : "VIP প্রোফাইল"}</span>
+        </div>`;
+        if (d.activeCoupons && d.activeCoupons.length > 0) {
+          d.activeCoupons.forEach(cp => {
+            lHtml += `<div style="font-size:0.76rem;color:#d1fae5;margin-bottom:4px;">🎟️ কুপন: <strong style="color:var(--accent);">${escapeHtml(cp.codeMasked)}</strong> (আর ${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})</div>`;
+          });
+        }
+        lHtml += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.18);">
+          <div style="font-size:0.73rem;color:#a7f3d0;font-weight:800;margin-bottom:6px;">🔓 পয়েন্ট, ভিজিট ও পুরো কুপন দেখতে আপনার প্রথম নাম (First Name) লিখুন:</div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="qcUnlockFirstName" placeholder="প্রথম নাম লিখুন..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.12);color:#fff;font-size:0.82rem;font-weight:700;outline:none;" />
+            <button type="button" class="copy-chip" id="btnQcUnlock" onclick="unlockQuickStatusByFirstName()" style="padding:8px 12px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;">🔓 দেখুন</button>
+          </div>
+          <div id="qcUnlockErr" style="font-size:0.72rem;color:#fca5a5;font-weight:800;margin-top:5px;"></div>
+        </div>`;
+        box.innerHTML = lHtml;
       } else {
         const pct = Math.min(100, Math.round(((d.visits || 0) / (d.vipTarget || 5)) * 100));
         const bdtVal = Math.floor((d.points || 0) * (d.bdtPerPoint || 1));
@@ -986,37 +1058,136 @@
         action: "customer_signup", name, phone, email, birthday, anniversary,
         eventLead, eventDate, guestCount, referralCode, cardImageBase64
       });
-      lastCouponData = d;
-      const daysLeft = calcDaysRemaining(d.coupon.expiresAt);
-      try {
-        localStorage.setItem("dk_saved_vip_coupon", JSON.stringify({
-          code: d.coupon.code, offer: d.coupon.offer, expiresAt: d.coupon.expiresAt
-        }));
-      } catch (e) {}
+      if (d.duplicate && d.locked) {
+        pendingDupUnlockQuery = d.unlockQuery || phone || email;
+        const dLeft = calcDaysRemaining(d.coupon.expiresAt);
+        document.getElementById("resStatusBanner").textContent = "🔒 আপনার নামে আগেই সক্রিয় VIP কুপন আছে — প্রথম নাম দিয়ে আনলক করুন!";
+        document.getElementById("dupLockedName").textContent = "👤 " + (d.maskedLastName || "***");
+        document.getElementById("dupLockedCode").textContent = d.coupon.codeMasked || "****-XXXX";
+        document.getElementById("dupLockedOffer").textContent = d.coupon.offer || "";
+        document.getElementById("dupLockedExpiry").textContent = `মেয়াদ: ${d.coupon.expiresAt} (আর ${dLeft} দিন বাকি)`;
+        document.getElementById("dupUnlockFirstName").value = "";
+        document.getElementById("dupUnlockErr").textContent = "";
+        document.getElementById("dupLockedCard").classList.remove("hidden");
+        document.getElementById("couponUnlockedSection").classList.add("hidden");
+        document.getElementById("signupFormWrap").classList.add("hidden");
+        document.getElementById("couponResultWrap").classList.remove("hidden");
+        return;
+      }
 
-      document.getElementById("resStatusBanner").textContent = d.duplicate
+      showUnlockedCouponCard(d, d.duplicate
         ? "ℹ️ আপনার নামে ইতিমধ্যেই একটি সক্রিয় VIP কুপন আছে!"
-        : (d.emailSent ? "✅ অভিনন্দন! কুপন তৈরি হয়েছে ও আপনার ইমেইলে পাঠানো হয়েছে।" : "✅ অভিনন্দন! আপনার VIP কুপন তৈরি হয়েছে।");
-      document.getElementById("resCode").textContent = d.coupon.code;
-      document.getElementById("resOffer").textContent = d.coupon.offer;
-      document.getElementById("resCond").textContent = d.coupon.minBill > 0
-        ? `📌 শর্ত: সর্বনিম্ন বিল ৳${d.coupon.minBill}`
-        : `📌 শর্ত: ${d.coupon.condition || "কোনো শর্ত নেই"}`;
-      document.getElementById("resExpiry").textContent = `মেয়াদ: ${d.coupon.expiresAt} (আর ${daysLeft} দিন বাকি)`;
-      document.getElementById("resQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(d.coupon.code)}`;
-
-      const cleanRef = `${CLEAN_VIP_URL}?r=${encodeURIComponent(d.customer.referralCode)}`;
-      const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP কুপন পেলাম। আপনিও আমার কোড \`${d.customer.referralCode}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:
-${cleanRef}`;
-      document.getElementById("shareRefWaBtn").href = `https://wa.me/?text=${encodeURIComponent(refMsg)}`;
-
-      document.getElementById("signupFormWrap").classList.add("hidden");
-      document.getElementById("couponResultWrap").classList.remove("hidden");
+        : (d.emailSent ? "✅ অভিনন্দন! কুপন তৈরি হয়েছে ও আপনার ইমেইলে পাঠানো হয়েছে।" : "✅ অভিনন্দন! আপনার VIP কুপন তৈরি হয়েছে।"));
       speakGuide("success", true);
     } catch (err) {
       errEl.textContent = err.message; errEl.classList.add("show");
     } finally {
       btn.disabled = false; btn.textContent = "🎁 আমার VIP কুপন নিন";
+    }
+  }
+
+  function showUnlockedCouponCard(d, bannerTxt) {
+    lastCouponData = d;
+    const daysLeft = calcDaysRemaining(d.coupon.expiresAt);
+    try {
+      localStorage.setItem("dk_saved_vip_coupon", JSON.stringify({
+        code: d.coupon.code, offer: d.coupon.offer, expiresAt: d.coupon.expiresAt
+      }));
+    } catch (e) {}
+
+    document.getElementById("resStatusBanner").textContent = bannerTxt || "✅ আপনার VIP কুপন ও তথ্য আনলক হয়েছে!";
+    document.getElementById("dupLockedCard").classList.add("hidden");
+    document.getElementById("couponUnlockedSection").classList.remove("hidden");
+    document.getElementById("resCode").textContent = d.coupon.code;
+    document.getElementById("resOffer").textContent = d.coupon.offer;
+    document.getElementById("resCond").textContent = d.coupon.minBill > 0
+      ? `📌 শর্ত: সর্বনিম্ন বিল ৳${d.coupon.minBill}`
+      : `📌 শর্ত: ${d.coupon.condition || "কোনো শর্ত নেই"}`;
+    document.getElementById("resExpiry").textContent = `মেয়াদ: ${d.coupon.expiresAt} (আর ${daysLeft} দিন বাকি)`;
+    document.getElementById("resQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(d.coupon.code)}`;
+
+    const cleanRef = appendRefParam(CLEAN_VIP_URL, d.customer.referralCode || "");
+    const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP কুপন পেলাম। আপনিও আমার কোড \`${d.customer.referralCode || ""}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:\n${cleanRef}`;
+    document.getElementById("shareRefWaBtn").href = `https://wa.me/?text=${encodeURIComponent(refMsg)}`;
+
+    document.getElementById("signupFormWrap").classList.add("hidden");
+    document.getElementById("couponResultWrap").classList.remove("hidden");
+  }
+
+  async function unlockDuplicateSignupByFirstName() {
+    const fn = (document.getElementById("dupUnlockFirstName")?.value || "").trim();
+    const errEl = document.getElementById("dupUnlockErr");
+    const btn = document.getElementById("btnDupUnlock");
+    if (errEl) errEl.textContent = "";
+    if (!fn) { if (errEl) errEl.textContent = "অনুগ্রহ করে আপনার প্রথম নাম লিখুন।"; return; }
+    if (btn) { btn.disabled = true; btn.textContent = "..."; }
+    try {
+      const d = await apiPost({ action: "verify_vip_firstname", query: pendingDupUnlockQuery, firstName: fn });
+      if (!d.coupon) {
+        if (errEl) errEl.textContent = "কোনো সক্রিয় কুপন পাওয়া যায়নি।";
+        return;
+      }
+      showUnlockedCouponCard(d, `🔓 স্বাগতম ${d.customer.name}! আপনার সক্রিয় VIP কুপন আনলক হয়েছে।`);
+      showToast("✅ প্রোফাইল ও কুপন আনলক হয়েছে!");
+    } catch (err) {
+      if (errEl) errEl.textContent = "⚠️ " + err.message;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "🔓 আনলক"; }
+    }
+  }
+
+  async function unlockQuickStatusByFirstName() {
+    const fn = (document.getElementById("qcUnlockFirstName")?.value || "").trim();
+    const errEl = document.getElementById("qcUnlockErr");
+    const btn = document.getElementById("btnQcUnlock");
+    const box = document.getElementById("quickStatusResult");
+    if (errEl) errEl.textContent = "";
+    if (!fn) { if (errEl) errEl.textContent = "প্রথম নাম লিখুন।"; return; }
+    if (btn) { btn.disabled = true; btn.textContent = "..."; }
+    try {
+      const res = await apiPost({ action: "verify_vip_firstname", query: pendingQuickUnlockQuery, firstName: fn });
+      const cu = res.customer || {};
+      const pct = Math.min(100, Math.round(((cu.visits || 0) / (cu.vipTarget || 5)) * 100));
+      const bdtVal = Math.floor((cu.points || 0) * (cu.bdtPerPoint || 1));
+      const ptsBadge = cu.loyaltyEnabled === false
+        ? `${cu.visits}/${cu.vipTarget || 5} ভিজিট`
+        : `⭐ ${cu.points} পয়েন্ট (= ৳${bdtVal}) • ${cu.visits}/${cu.vipTarget || 5} ভিজিট`;
+      const lockInfo = (cu.loyaltyEnabled !== false && cu.lockedPoints > 0)
+        ? `<div style="font-size:0.71rem;color:#a7f3d0;margin-bottom:2px;">✅ এখন ভাঙানো যাবে: <strong>${cu.redeemablePoints || 0}</strong> পয়েন্ট • 🔒 পরের ভিজিটে আনলক: <strong>${cu.lockedPoints}</strong> পয়েন্ট</div>`
+        : "";
+      const expHtml = lockInfo + ((cu.loyaltyEnabled !== false && cu.points > 0 && cu.pointsExpiryDaysLeft !== null && cu.pointsExpiryDaysLeft !== undefined)
+        ? `<div style="font-size:0.71rem;color:#fde68a;margin-bottom:4px;">⏳ পয়েন্ট মেয়াদ: আর ${cu.pointsExpiryDaysLeft} দিন বাকি</div>`
+        : "");
+      let html = `<div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#fff;">🔓 ${escapeHtml(cu.name)} (${escapeHtml(cu.tier)})</strong>
+        <span style="color:var(--accent);font-weight:900;">${ptsBadge}</span>
+      </div>${expHtml}
+      <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin:7px 0;">
+        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#10b981,#f8c13a);"></div>
+      </div>`;
+      if (res.activeCoupons && res.activeCoupons.length > 0) {
+        res.activeCoupons.forEach(cp => {
+          html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div>🎟️ কোড: <strong style="color:var(--accent);">${escapeHtml(cp.code)}</strong> (${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})<div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(cp.offer)}</div></div>
+            <button type="button" class="copy-chip" onclick="copyText('${escapeHtml(cp.code)}')">📋</button>
+          </div>`;
+        });
+      } else {
+        html += `<div style="margin-top:4px;color:var(--muted);">বর্তমানে কোনো সক্রিয় কুপন নেই।</div>`;
+      }
+      if (cu.referralCode) {
+        const cleanRef = appendRefParam(CLEAN_VIP_URL, cu.referralCode);
+        const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP মেম্বার। আপনিও আমার কোড \`${cu.referralCode}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:\n${cleanRef}`;
+        html += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:0.73rem;color:#a7f3d0;">🤝 রেফারেল কোড: <strong>${escapeHtml(cu.referralCode)}</strong></span>
+          <a class="copy-chip" href="https://wa.me/?text=${encodeURIComponent(refMsg)}" target="_blank" rel="noopener" style="text-decoration:none;background:#10b981;color:#fff;border:none;">💬 WA রেফার</a>
+        </div>`;
+      }
+      box.innerHTML = html;
+      showToast("🔓 আপনার সম্পূর্ণ VIP তথ্য আনলক হয়েছে!");
+    } catch (err) {
+      if (errEl) errEl.textContent = "⚠️ " + err.message;
+      if (btn) { btn.disabled = false; btn.textContent = "🔓 দেখুন"; }
     }
   }
 
