@@ -1,4 +1,4 @@
-const CACHE_NAME = "dhalua-kitchen-pwa-v4.2.8";
+const CACHE_NAME = "dhalua-kitchen-pwa-v4.3.0";
 const APP_SHELL = [
   "./",
   "./index.html",
