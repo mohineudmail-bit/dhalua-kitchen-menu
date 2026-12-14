@@ -254,6 +254,32 @@
       border: 1px solid rgba(255,255,255,0.16); font-size: 0.74rem; line-height: 1.35;
     }
     .loy-pill strong { color: #fde68a; display: block; font-size: 0.78rem; }
+
+    /* v4.2.3 Friends Somity NeoGlass VIP Card & Tactile Glass Pills */
+    .glass, .hero.glass {
+      backdrop-filter: blur(20px) saturate(165%); -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
+      border-radius: 26px;
+    }
+    .coupon-box {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.07) 58%, rgba(242,217,168,0.18) 100%) !important;
+      border: 1px solid rgba(255,255,255,0.48) !important;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.34), inset 0 1.5px 0 rgba(255,255,255,0.56) !important;
+      border-radius: 24px !important;
+    }
+    .primary-btn {
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, #FF8E53 0%, #FA5238 100%) !important;
+      color: #FFFFFF !important; border: 1px solid rgba(255, 210, 190, 0.65) !important;
+      box-shadow: 0 10px 24px rgba(250, 82, 56, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    .secondary-btn, .opt-chip, .glass-pill {
+      border-radius: 999px !important;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.42);
+    }
   </style>
 </head>
 <body>
@@ -818,7 +844,15 @@
         if (lr.shopVisitBonus > 0) items.push(["🏪 শপ ভিজিট", `+${lr.shopVisitBonus} পয়েন্ট`]);
         if (lr.slabEnabled && lr.slab1Bonus > 0) items.push(["💎 বড় বিল বোনাস", `৳${lr.slab1Bill}+ এ +${lr.slab1Bonus} পয়েন্ট`]);
         if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট`]);
-        if (lr.referralBonus > 0) items.push(["🤝 বন্ধু রেফার", `+${lr.referralBonus} বোনাস পয়েন্ট`]);
+        if (lr.referralBonus > 0) {
+          const rMin = lr.referralMinBill || 300;
+          const rHiB = lr.referralHighBill || 3000;
+          const rHiP = lr.referralHighBonus || 100;
+          const refTxt = rHiP > lr.referralBonus
+            ? `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} পয়েন্ট, ৳${rHiB}+ এ +${rHiP} পয়েন্ট`
+            : `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} বোনাস পয়েন্ট`;
+          items.push(["🤝 বন্ধু রেফার", refTxt]);
+        }
         if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
         if (lr.hallBookBonus > 0) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
         items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 500} পয়েন্ট`]);
@@ -834,7 +868,9 @@
             : (lr.onDiscountedMode === "OFF" ? " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)" : "");
           const expNote = lr.expiryDays > 0 ? ` • মেয়াদ: ${lr.expiryDays} দিন` : "";
           const pctNote = lr.maxRedeemPct > 0 ? ` বা বিলের ${lr.maxRedeemPct}%` : "";
-          note.textContent = `💸 ১ পয়েন্ট = ৳${bdtPerPt} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 50} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300}${pctNote}${discNote}${expNote}`;
+          const lockNote = lr.lockNextVisit !== false ? " • নতুন পয়েন্ট পরের ভিজিটে ভাঙানো যাবে" : "";
+          const coupRedNote = lr.redeemWithCoupon === true ? "" : " • কুপন/অফার ও পয়েন্ট ভাঙানো একসাথে প্রযোজ্য নয়";
+          note.textContent = `💸 ১ পয়েন্ট = ৳${bdtPerPt} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 50} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300}${pctNote}${lockNote}${coupRedNote}${discNote}${expNote}`;
         }
         if (loyCard) loyCard.classList.remove("hidden");
       } else if (loyCard) {
@@ -865,9 +901,12 @@
         const ptsBadge = d.loyaltyEnabled === false
           ? `${d.visits}/${d.vipTarget||5} ভিজিট`
           : `⭐ ${d.points} পয়েন্ট (= ৳${bdtVal}) • ${d.visits}/${d.vipTarget||5} ভিজিট`;
-        const expHtml = (d.loyaltyEnabled !== false && d.points > 0 && d.pointsExpiryDaysLeft !== null && d.pointsExpiryDaysLeft !== undefined)
-          ? `<div style="font-size:0.71rem;color:#fde68a;margin-bottom:4px;">⏳ পয়েন্ট মেয়াদ: আর ${d.pointsExpiryDaysLeft} দিন বাকি</div>`
+        const lockInfo = (d.loyaltyEnabled !== false && d.lockedPoints > 0)
+          ? `<div style="font-size:0.71rem;color:#a7f3d0;margin-bottom:2px;">✅ এখন ভাঙানো যাবে: <strong>${d.redeemablePoints || 0}</strong> পয়েন্ট • 🔒 পরের ভিজিটে আনলক: <strong>${d.lockedPoints}</strong> পয়েন্ট</div>`
           : "";
+        const expHtml = lockInfo + ((d.loyaltyEnabled !== false && d.points > 0 && d.pointsExpiryDaysLeft !== null && d.pointsExpiryDaysLeft !== undefined)
+          ? `<div style="font-size:0.71rem;color:#fde68a;margin-bottom:4px;">⏳ পয়েন্ট মেয়াদ: আর ${d.pointsExpiryDaysLeft} দিন বাকি</div>`
+          : "");
         let html = `<div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#fff;">👋 ${escapeHtml(d.firstName)} (${escapeHtml(d.tier)})</strong>
           <span style="color:var(--accent);font-weight:900;">${ptsBadge}</span>
@@ -1059,6 +1098,17 @@ ${condStr}
     a.click();
     showToast("✅ কুপন JPG কার্ড সেভ হয়েছে!");
   }
+  // Auto-convert Bangla digits (০-৯) to English (0-9) on phone/year/status inputs
+  document.addEventListener("input", function(e) {
+    const el = e.target;
+    if (!el || el.tagName !== "INPUT") return;
+    if (el.getAttribute("inputmode") === "numeric" || el.type === "tel" || el.id === "quickStatusInput") {
+      if (/[০-৯]/.test(el.value)) {
+        const bm = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+        el.value = el.value.replace(/[০-৯]/g, d => bm[d] || d);
+      }
+    }
+  });
 </script>
 </body>
 </html>
