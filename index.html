@@ -20,6 +20,14 @@
   <meta property="og:type" content="restaurant" />
   <meta property="og:url" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/" />
   <meta property="og:locale" content="bn_BD" />
+  <meta property="og:image" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Dhalua Kitchen — Best Family Restaurant & 3,500 sq ft AC Convention Hall at Dhalua Bypass, Nangalkot, Cumilla" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dhalua Kitchen - ঢালুয়া কিচেন | Best Restaurant near Nangalkot & Dhalua" />
+  <meta name="twitter:description" content="100% Halal AC Family Dining, 3,500 sq ft Convention Hall, 6km Home Delivery & Live Digital Menu." />
+  <meta name="twitter:image" content="https://mohineudmail-bit.github.io/dhalua-kitchen-menu/og-card.png" />
 
   <!-- Google Local SEO Rich Schema: Restaurant + AreaServed + Menu -->
   <script type="application/ld+json">
@@ -1049,6 +1057,67 @@
       border: 1.5px solid var(--line) !important;
       box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18) !important;
     }
+
+    /* ==================== v4.2.6 3D LAST-DAY BEST SELLERS SHOWCASE & FACEBOOK FOLLOW ON/OFF ==================== */
+    body.dk-bestsellers-off #bestSellersWrap { display: none !important; }
+    body.dk-fb-follow-off .dk-fb-follow-only { display: none !important; }
+
+    #bestSellersWrap { margin-bottom: 14px; display: none; }
+    .bs-rail {
+      display: flex; gap: 12px; overflow-x: auto; padding: 6px 4px 16px;
+      scrollbar-width: none; scroll-snap-type: x proximity;
+    }
+    .bs-rail::-webkit-scrollbar { display: none; }
+    .bs-3d-card {
+      min-width: 192px; max-width: 192px; flex-shrink: 0; scroll-snap-align: start;
+      padding: 10px 10px 12px; border-radius: 24px; cursor: pointer; position: relative;
+      background: var(--surface-grad); border: 1.5px solid var(--line);
+      box-shadow:
+        -6px -6px 14px rgba(255, 255, 255, 0.94),
+        0 16px 28px rgba(136, 152, 178, 0.36),
+        inset 0 2px 2px rgba(255, 255, 255, 0.96);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    [data-theme="midnight"] .bs-3d-card {
+      box-shadow:
+        -4px -4px 12px rgba(38, 62, 102, 0.30),
+        0 16px 30px rgba(2, 6, 16, 0.72),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.16);
+    }
+    .bs-3d-card:hover { transform: translateY(-4px) scale(1.015); }
+    .bs-3d-card:active { transform: translateY(1px) scale(0.97); box-shadow: var(--shadow-in); }
+    .bs-media-box {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18);
+      aspect-ratio: 4 / 3; background: var(--surface-soft);
+    }
+    [data-theme="midnight"] .bs-media-box { border-color: rgba(148, 184, 255, 0.24); }
+    .bs-rank-pill {
+      position: absolute; top: 7px; left: 7px; z-index: 3;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.64rem; font-weight: 900;
+      background: linear-gradient(135deg, #FF8E53, #FA5238); color: #FFFFFF;
+      border: 1px solid rgba(255, 225, 200, 0.75);
+      box-shadow: 0 4px 10px rgba(250, 82, 56, 0.38);
+    }
+    .bs-qty-pill {
+      position: absolute; bottom: 7px; right: 7px; z-index: 3;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 800;
+      background: rgba(15, 23, 42, 0.74); color: #FDE68A;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .bs-title { font-size: 0.85rem; font-weight: 800; color: var(--ink); line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .bs-sub { font-size: 0.69rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bs-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+    .fb-follow-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 11px; padding: 9px 16px; border-radius: 999px; text-decoration: none;
+      background: linear-gradient(135deg, #1877F2 0%, #0C5AC6 100%); color: #FFFFFF !important;
+      font-size: 0.78rem; font-weight: 800; border: 1px solid rgba(191, 219, 254, 0.55);
+      box-shadow: 0 8px 18px rgba(24, 119, 242, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -1140,6 +1209,15 @@
         <div class="cat-capsule-strip" id="catStrip"></div>
       </div>
 
+      <!-- 🔥 LAST-DAY BEST SELLERS 3D SHOWCASE (PRE-CACHED FROM iSOFT POS, 0ms LOAD) -->
+      <section id="bestSellersWrap" aria-label="Last Day Best Sellers">
+        <div class="sec-head">
+          <h2 id="bsSecTitle">🏆 গতকালের সেরা বিক্রি (Best Sellers)</h2>
+          <span class="sec-count" id="bsSecMeta">🔥 টপ অর্ডার</span>
+        </div>
+        <div class="bs-rail" id="bestSellersRail"></div>
+      </section>
+
       <div id="popularSectionWrap">
         <div class="sec-head">
           <h2 id="popSecTitle">🔥 জনপ্রিয় ও সিগনেচার আইটেম</h2>
@@ -1167,6 +1245,9 @@
         <p>
           Looking for the best family restaurant near Nangalkot, Langalkot, or Dhalua Bypass in Cumilla? <strong>Dhalua Kitchen (ঢালুয়া কিচেন)</strong> offers AC family dining, rooftop seating, and 94+ fresh halal dishes including <strong>Kacchi Biryani, Shahi Morog Polao, Beef & Chicken Bhuna Khichuri, Tandoori Khichuri, Sagrana Platter, DK Special Family Platter, Beef Kala Bhuna, Pomfret Fry, Sizzling, Burger, Pasta, Chowmein, Momo, Soup, Coffee & Shahi Lassi</strong>. Open daily 12:00 PM – 11:59 PM at Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580.
         </p>
+        <div class="dk-fb-follow-only">
+          <a class="fb-follow-cta" id="footerFbFollowBtn" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook পেজ ফলো করুন (Dhalua Kitchen)</a>
+        </div>
       </article>
     </section>
 
@@ -1227,13 +1308,30 @@
             <button class="add-pill rev-copy-cta" onclick="copyAndReview(this)">কপি করে রিভিউ দিন →</button>
           </div>
         </div>
+        <div style="margin-top:11px;text-align:center;">
+          <a id="openSmartRevHubBtn" class="add-pill rev-copy-cta" href="./review/" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;">✨ আরও বাংলা/ইংরেজি স্মার্ট ইউনিক রিভিউ সাজেশন →</a>
+        </div>
       </div>
     </section>
   </main>
 
 
+
+  <!-- SMART COPY + DEVICE-AWARE GOOGLE MAPS REVIEW CONFIRMATION MODAL (v4.2.8) -->
+  <div class="sheet-backdrop" id="siteRevConfirmBg" onclick="if(event.target===this)closeSiteRevConfirm()">
+    <div class="bottom-sheet modal-pad" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:4px;" id="srModIcon">✅</div>
+      <h3 id="srModTitle" style="font-size:1.05rem;font-weight:900;margin-bottom:6px;">কপি হয়েছে! এখন পেস্ট করবেন</h3>
+      <p id="srModMsg" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;line-height:1.5;"></p>
+      <div id="srModCountdown" style="display:none;padding:5px 12px;border-radius:999px;font-size:0.75rem;font-weight:900;background:rgba(16,185,129,0.14);color:var(--primary);margin-bottom:10px;"></div>
+      <textarea id="srModPreview" readonly style="width:100%;min-height:74px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:0.80rem;margin-bottom:11px;resize:none;"></textarea>
+      <a id="srModGoBtn" class="primary-cta" href="https://g.page/r/CYReSQH0qNVNEBM/review" rel="noopener" onclick="cancelSiteRevJump()" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:8px;">⭐ Google Maps রিভিউ ক্লিক করুন →</a>
+      <button type="button" class="close-x" onclick="closeSiteRevConfirm()" style="width:100%;border-radius:999px;padding:9px;height:auto;font-size:0.80rem;font-weight:800;">✕ বন্ধ করুন</button>
+    </div>
+  </div>
+
   <!-- MOVABLE FLOATING GOOGLE REVIEW ICON (DRAG + EDGE SNAP) -->
-  <a id="movableReviewFab" class="movable-review-fab" href="https://g.page/r/CYReSQH0qNVNEBM/review" target="_blank" rel="noopener" aria-label="Google Review">
+  <a id="movableReviewFab" class="movable-review-fab" href="./review/" rel="noopener" aria-label="Google Review">
     <span class="rf-star">⭐</span>
     <span class="rf-lbl">রিভিউ</span>
   </a>
@@ -1457,6 +1555,8 @@
   let RESTAURANT_ADDRESS_EN = "Dhalua bypass, Dhalua, Nangalkot, Cumilla, 3580";
   let RESTAURANT_NAME_DISPLAY = "Dhalua Kitchen - ঢালুয়া কিচেন";
   const GOOGLE_MAPS_URL = "https://maps.google.com/maps?cid=5608574676906892932";
+  let RESTAURANT_FACEBOOK_URL = "https://www.facebook.com/dhaluakitchen";
+  let bestSellersState = { enabled: true, limit: 6, showQty: true, date: "", items: [] };
 
   function safeGetJSON(key, fallback) {
     try {
@@ -1808,6 +1908,11 @@
 
     document.getElementById("popSecTitle").textContent = L.popTitle;
     document.getElementById("popSecHint").textContent = L.popHint;
+    const _bsTtl = document.getElementById("bsSecTitle");
+    if (_bsTtl) _bsTtl.textContent = lang === "en" ? "🏆 Yesterday's Best Sellers" : "🏆 গতকালের সেরা বিক্রি (Best Sellers)";
+    const _fbFoot = document.getElementById("footerFbFollowBtn");
+    if (_fbFoot) _fbFoot.textContent = lang === "en" ? "📘 Follow Us on Facebook (Dhalua Kitchen)" : "📘 Facebook পেজ ফলো করুন (Dhalua Kitchen)";
+    renderBestSellersRail();
 
     document.getElementById("hallHeroBadge").textContent = L.hallBadge;
     document.getElementById("hallHeroTitle").innerHTML = L.hallTitle;
@@ -1824,7 +1929,9 @@
     renderMapOverlayInfo();
     document.getElementById("revBoostTitle").textContent = L.revBoostTitle;
     document.getElementById("revBoostSub").textContent = L.revBoostSub;
-    document.querySelectorAll(".rev-copy-cta").forEach(b => b.textContent = L.revCopyBtn);
+    document.querySelectorAll(".rev-copy-cta").forEach(b => { if (b.id !== "openSmartRevHubBtn") b.textContent = L.revCopyBtn; });
+    const _hubBtn = document.getElementById("openSmartRevHubBtn");
+    if (_hubBtn) _hubBtn.textContent = lang === "en" ? "✨ More Unique Smart Review Suggestions →" : "✨ আরও বাংলা/ইংরেজি স্মার্ট ইউনিক রিভিউ সাজেশন →";
 
     document.getElementById("dockMenuLbl").textContent = L.dockMenu;
     document.getElementById("dockHallLbl").textContent = L.dockHall;
@@ -1862,6 +1969,7 @@
     updateOpenStatus();
     if (menuItems.length) {
       renderCategoryCapsules();
+      renderBestSellersRail();
       renderPopularRail();
       renderMenu();
     }
@@ -1968,7 +2076,7 @@
       <div class="hero-actions">
         <a class="h-btn h-btn-gold" href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener">${L.mapGoBtn}</a>
         <a class="h-btn h-btn-wa" href="${escapeHtml(RESTAURANT_TEL_HREF)}">${L.mapCallBtn}</a>
-        <a class="h-btn h-btn-glass" style="background:var(--surface-soft);color:var(--ink);border-color:var(--line);" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook</a>
+        <a class="h-btn h-btn-glass dk-fb-follow-only" id="mapFbFollowBtn" style="background:var(--surface-soft);color:var(--ink);border-color:var(--line);" href="${escapeHtml(RESTAURANT_FACEBOOK_URL)}" target="_blank" rel="noopener">📘 ${lang === "en" ? "Follow Facebook" : "Facebook ফলো"}</a>
       </div>
     `;
   }
@@ -2033,6 +2141,11 @@
           const locEl = document.getElementById("hdrLocLabel");
           if (locEl) locEl.textContent = I18N.en.hdrLoc;
         }
+        if (r.facebookUrl && /^https?:\/\//i.test(String(r.facebookUrl).trim())) {
+          RESTAURANT_FACEBOOK_URL = String(r.facebookUrl).trim();
+          const fbFoot = document.getElementById("footerFbFollowBtn");
+          if (fbFoot) fbFoot.href = RESTAURANT_FACEBOOK_URL;
+        }
         updateOpenStatus();
         renderMapOverlayInfo();
       }
@@ -2095,6 +2208,8 @@
           switchTab("menuView");
         }
         document.body.classList.toggle("dk-delivery-off", sf.delivery === false);
+        document.body.classList.toggle("dk-bestsellers-off", sf.bestSellers === false);
+        document.body.classList.toggle("dk-fb-follow-off", sf.fbFollow === false);
         if (sf.delivery === false && activeCartOrderType === "DELIVERY") {
           setCartOrderType("PICKUP");
         }
@@ -2104,6 +2219,11 @@
       }
       if (d.siteUxConfig) {
         applySiteUxConfigPublic(d.siteUxConfig);
+      }
+      if (d.bestSellersConfig) {
+        bestSellersState = Object.assign({ enabled: true, limit: 6, showQty: true, date: "", items: [] }, d.bestSellersConfig);
+        document.body.classList.toggle("dk-bestsellers-off", bestSellersState.enabled === false);
+        renderBestSellersRail();
       }
     } catch (e) {}
   }
@@ -2327,6 +2447,7 @@
   async function loadMenu() {
     if (menuItems.length > 0) {
       renderCategoryCapsules();
+      renderBestSellersRail();
       renderPopularRail();
       renderMenu();
       updateCartUI();
@@ -2381,6 +2502,119 @@
         renderMenu();
       });
     });
+  }
+
+  function matchMenuDishForPosName(posName) {
+    const raw = String(posName || "").trim().toLowerCase();
+    if (!raw || !menuItems.length) return null;
+    const clean = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, " ").trim();
+    const target = clean(raw);
+    if (!target) return null;
+
+    // 1) Exact match on nameEn or nameBn
+    let hit = menuItems.find(m => clean(m.nameEn) === target || clean(m.nameBn) === target);
+    if (hit) return hit;
+
+    // 2) Substring containment match
+    hit = menuItems.find(m => {
+      const en = clean(m.nameEn), bn = clean(m.nameBn);
+      return (en && (en.includes(target) || target.includes(en))) || (bn && (bn.includes(target) || target.includes(bn)));
+    });
+    if (hit) return hit;
+
+    // 3) Token overlap score (>= 2 tokens or >= 60% match)
+    const tWords = target.split(" ").filter(w => w.length >= 2);
+    if (!tWords.length) return null;
+    let best = null, bestScore = 0;
+    menuItems.forEach(m => {
+      const mWords = new Set(clean(m.nameEn + " " + m.nameBn).split(" ").filter(w => w.length >= 2));
+      let overlap = 0;
+      tWords.forEach(w => { if (mWords.has(w)) overlap++; });
+      const ratio = overlap / tWords.length;
+      if (overlap >= 1 && ratio >= 0.6 && ratio > bestScore) {
+        bestScore = ratio;
+        best = m;
+      }
+    });
+    return best;
+  }
+
+  function renderBestSellersRail() {
+    const wrap = document.getElementById("bestSellersWrap");
+    const rail = document.getElementById("bestSellersRail");
+    const meta = document.getElementById("bsSecMeta");
+    if (!wrap || !rail) return;
+
+    const cfg = bestSellersState || {};
+    const srcItems = Array.isArray(cfg.items) ? cfg.items : [];
+    if (cfg.enabled === false || !srcItems.length || !menuItems.length) {
+      wrap.dataset.hasItems = "0";
+      wrap.style.display = "none";
+      return;
+    }
+
+    const limit = Math.max(2, Math.min(12, parseInt(cfg.limit || 6, 10) || 6));
+    const matched = [];
+    const usedIds = new Set();
+    for (let i = 0; i < srcItems.length && matched.length < limit; i++) {
+      const dish = matchMenuDishForPosName(srcItems[i].name);
+      if (dish && !usedIds.has(dish.id)) {
+        usedIds.add(dish.id);
+        matched.push({ dish: dish, qty: srcItems[i].qty || 0 });
+      }
+    }
+
+    if (!matched.length) {
+      wrap.dataset.hasItems = "0";
+      wrap.style.display = "none";
+      return;
+    }
+
+    wrap.dataset.hasItems = "1";
+    const qVal = (document.getElementById("searchInput")?.value || "").trim();
+    const shouldHide = Boolean(qVal || activeCat !== "All" || quickFilter !== "all" || pubMenuPage > 1);
+    wrap.style.display = shouldHide ? "none" : "block";
+
+    if (meta) {
+      meta.textContent = cfg.date
+        ? (lang === "en" ? `📅 ${cfg.date}` : `📅 ${cfg.date} • সেরা ${matched.length}টি`)
+        : (lang === "en" ? "🔥 Top Ordered" : "🔥 সেরা বিক্রি");
+    }
+
+    rail.innerHTML = matched.map((row, idx) => {
+      const item = row.dish;
+      const safeId = escapeHtml(item.id);
+      const primaryTitle = lang === "bn" && item.nameBn ? item.nameBn : item.nameEn;
+      const secondaryTitle = lang === "bn" && item.nameBn ? item.nameEn : item.nameBn;
+      const entry = cart[item.id];
+      const qtyInCart = entry ? entry.qty : 0;
+      const qtyBadge = (cfg.showQty !== false && row.qty > 0)
+        ? `<span class="bs-qty-pill">${lang === "en" ? `🔥 ${Math.round(row.qty)}+ sold` : `🔥 ${Math.round(row.qty)}+ অর্ডার`}</span>`
+        : "";
+      const actHtml = qtyInCart > 0
+        ? `<div class="qty-stepper" onclick="event.stopPropagation()">
+             <button onclick="quickAdjustCart('${safeId}', -1)">−</button>
+             <span>${qtyInCart}</span>
+             <button onclick="quickAdjustCart('${safeId}', 1)">+</button>
+           </div>`
+        : `<button class="grid-add-btn" onclick="event.stopPropagation();openDishSheet('${safeId}')" aria-label="Add">+</button>`;
+
+      return `<article class="bs-3d-card" onclick="openDishSheet('${safeId}')">
+        <div class="bs-media-box">
+          <span class="bs-rank-pill">🏆 #${idx + 1}</span>
+          ${qtyBadge}
+          ${renderVisualHTML(item, "grid-card-media")}
+        </div>
+        <div>
+          <div class="bs-title">${escapeHtml(primaryTitle)}</div>
+          ${secondaryTitle ? `<div class="bs-sub">${escapeHtml(secondaryTitle)}</div>` : ""}
+        </div>
+        <div class="bs-foot">
+          <span class="grid-card-price">${fmtPrice(item.price)}</span>
+          ${actHtml}
+        </div>
+      </article>`;
+    }).join("");
   }
 
   function renderPopularRail() {
@@ -2563,6 +2797,8 @@
     const q = document.getElementById("searchInput").value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").style.display = q ? "block" : "none";
     document.getElementById("popularSectionWrap").style.display = (q || activeCat !== "All" || quickFilter !== "all" || pubMenuPage > 1) ? "none" : "block";
+    const _bsWrapEl = document.getElementById("bestSellersWrap");
+    if (_bsWrapEl && _bsWrapEl.dataset.hasItems === "1") _bsWrapEl.style.display = (q || activeCat !== "All" || quickFilter !== "all" || pubMenuPage > 1) ? "none" : "block";
 
     const budgetLimit = siteUxConfigState.budgetCap || 250;
     let filtered = menuItems.filter(i => {
@@ -3317,7 +3553,7 @@
         if (cart[it.id]) cart[it.id].qty += (it.qty || 1);
         else cart[it.id] = { id: it.id, nameEn: it.nameEn, nameBn: it.nameBn, price: price, qty: it.qty || 1, notes: it.notes || "" };
       });
-      saveCart(); updateCartUI(); renderMenu(); openCartModal();
+      saveCart(); updateCartUI(); renderBestSellersRail(); renderMenu(); openCartModal();
       showToast(lang === "en" ? "✅ Previous order added to cart!" : "✅ আগের অর্ডারের খাবার কার্টে যোগ হয়েছে!");
     } catch (e) {}
   }
@@ -3643,14 +3879,97 @@
   function openFilterModal() { updateFilterUI(); document.getElementById("filterSheetBg").classList.add("open"); }
   function closeFilterModal() { document.getElementById("filterSheetBg").classList.remove("open"); }
 
-  function copyAndReview(btn) {
-    const text = btn.parentElement.querySelector("span").innerText.replace(/^"|"$/g, "");
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-    btn.textContent = t().revCopied;
-    setTimeout(() => {
-      window.open(GOOGLE_REVIEW_URL, "_blank");
-      btn.textContent = t().revCopyBtn;
-    }, 450);
+  let _siteRevJumpTimer = null;
+  function cancelSiteRevJump() {
+    clearTimeout(_siteRevJumpTimer);
+    _siteRevJumpTimer = null;
+  }
+  function closeSiteRevConfirm() {
+    cancelSiteRevJump();
+    const bg = document.getElementById("siteRevConfirmBg");
+    if (bg) bg.classList.remove("open");
+  }
+  async function copyAndReview(btn) {
+    const spanEl = btn && btn.parentElement ? btn.parentElement.querySelector("span") : null;
+    const text = spanEl ? spanEl.innerText.replace(/^"|"$/g, "").trim() : "";
+    if (!text) return;
+
+    let copiedOk = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        copiedOk = true;
+      }
+    } catch (e) {}
+    if (!copiedOk) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        copiedOk = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    // Claim on server in background so it's tracked against duplicates
+    try {
+      fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "claim_review_template", reviewText: text }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isInApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|imo|Messenger|Snapchat|; wv\)/i.test(ua);
+    const canAutoJump = /Android/i.test(ua) && !isIOS && !isInApp;
+
+    cancelSiteRevJump();
+    const ic = document.getElementById("srModIcon");
+    const ttl = document.getElementById("srModTitle");
+    const msg = document.getElementById("srModMsg");
+    const cd = document.getElementById("srModCountdown");
+    const prev = document.getElementById("srModPreview");
+    const goBtn = document.getElementById("srModGoBtn");
+    prev.value = text;
+    goBtn.href = GOOGLE_REVIEW_URL;
+
+    if (copiedOk && canAutoJump) {
+      ic.textContent = "✅";
+      ttl.textContent = lang === "en" ? "Copied! Paste on Google Maps" : "কপি হয়েছে! লেখাটি পেস্ট করবেন";
+      msg.textContent = lang === "en"
+        ? "Opening Google Maps automatically — tap the review box, Paste & Post!"
+        : "অটোমেটিক Google Maps খুলছে — রিভিউ বক্সে চাপ দিয়ে Paste (পেস্ট) করে Post করুন।";
+      cd.style.display = "inline-block";
+      cd.textContent = lang === "en" ? "⏳ Opening Google Maps..." : "⏳ Google Maps খুলছে...";
+      goBtn.textContent = lang === "en" ? "⭐ Open Google Maps Now →" : "⭐ এখনই Google Maps খুলুন →";
+      _siteRevJumpTimer = setTimeout(() => {
+        cancelSiteRevJump();
+        window.location.href = GOOGLE_REVIEW_URL;
+      }, 1400);
+    } else if (copiedOk) {
+      ic.textContent = "✅";
+      ttl.textContent = lang === "en" ? "Copied! Tap Review Below" : "কপি হয়েছে! রিভিউ ক্লিক করুন";
+      msg.textContent = lang === "en"
+        ? "Tap the Google Maps Review button below and Paste the copied text into the box."
+        : "নিচের '⭐ Google Maps রিভিউ ক্লিক করুন' বাটনে চাপুন এবং রিভিউ বক্সে লেখাটি পেস্ট করুন।";
+      cd.style.display = "none";
+      goBtn.textContent = lang === "en" ? "⭐ Click Google Maps Review →" : "⭐ Google Maps রিভিউ ক্লিক করুন →";
+    } else {
+      ic.textContent = "📋";
+      ttl.textContent = lang === "en" ? "Copy Text & Tap Review" : "লেখা কপি করে রিভিউ ক্লিক করুন";
+      msg.textContent = lang === "en"
+        ? "Copy the selected text below, then tap the Google Maps Review button and Paste."
+        : "নিচের লেখাটি কপি করে '⭐ Google Maps রিভিউ ক্লিক করুন' বাটনে চাপুন এবং পেস্ট করুন।";
+      cd.style.display = "none";
+      goBtn.textContent = lang === "en" ? "⭐ Click Google Maps Review →" : "⭐ Google Maps রিভিউ ক্লিক করুন →";
+    }
+
+    document.getElementById("siteRevConfirmBg").classList.add("open");
   }
 
   function updateOnlineStatus() {
