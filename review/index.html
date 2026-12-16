@@ -272,6 +272,14 @@
       </div>
     </header>
 
+    <section id="reviewDisabledNotice" class="card" style="display:none;text-align:center;padding:28px 18px;">
+      <div style="font-size:2rem;margin-bottom:8px;">⏸️</div>
+      <h1 class="hero-title" style="margin-bottom:8px;">রিভিউ পেজটি বর্তমানে বন্ধ আছে</h1>
+      <p class="hero-sub" style="margin-bottom:16px;">ঢালুয়া কিচেনের ডিজিটাল মেনু দেখতে নিচের বাটনে চাপুন।</p>
+      <a class="direct-cta" id="revOffMenuBtn" href="../index.html">🍽️ ডিজিটাল মেনু দেখুন →</a>
+    </section>
+
+    <div id="reviewMainContent">
     <section class="card" style="text-align:center;">
       <div class="hero-stars">⭐⭐⭐⭐⭐</div>
       <h1 class="hero-title" id="heroTitle">আপনার মূল্যবান অভিজ্ঞতা Google Maps-এ শেয়ার করুন</h1>
@@ -299,6 +307,7 @@
     <button type="button" class="shuffle-btn" id="btnShuffleReviews" onclick="refreshBatchSuggestions(true)">
       🔄 নতুন আরও রিভিউ সাজেশন দেখুন
     </button>
+    </div>
 
     <p class="footer-note" id="footerInfo">
       📍 ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা • 📞 01339-537338<br>
@@ -935,6 +944,18 @@
       });
       const d = await res.json();
       if (!d || !d.ok) return;
+
+      if (d.reviewsEnabled === false) {
+        const mainC = document.getElementById("reviewMainContent");
+        const offN = document.getElementById("reviewDisabledNotice");
+        const flt = document.getElementById("floatingMapsBtn");
+        if (mainC) mainC.style.display = "none";
+        if (flt) flt.style.display = "none";
+        if (offN) offN.style.display = "block";
+        const mOff = document.getElementById("revOffMenuBtn");
+        if (mOff && d.menuHomeUrl && /^https?:\/\//i.test(d.menuHomeUrl)) mOff.href = safeHttpUrl(d.menuHomeUrl, "../index.html");
+        return;
+      }
 
       if (d.directGoogleReviewUrl && /^https?:\/\//i.test(d.directGoogleReviewUrl)) {
         DIRECT_GOOGLE_REVIEW_URL = d.directGoogleReviewUrl;
