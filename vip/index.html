@@ -286,6 +286,25 @@
       box-shadow: 0 8px 20px rgba(24, 119, 242, 0.30) !important;
     }
     body.dk-fb-follow-off .dk-fb-follow-only { display: none !important; }
+    body.dk-reviews-off .dk-rev-only { display: none !important; }
+    .vip-slider-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+    .vip-slider-counter { font-size:0.70rem; font-weight:900; padding:3px 10px; border-radius:999px; background:rgba(248,193,58,0.22); color:#fde68a; border:1px solid rgba(248,193,58,0.45); }
+    .vip-slider-nav { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; }
+    .vip-nav-btn { width:34px; height:34px; border-radius:999px; border:1px solid rgba(255,255,255,0.30); background:rgba(255,255,255,0.14); color:#fff; font-size:0.95rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .vip-nav-btn:active { transform:scale(0.94); }
+    .vip-dots { display:flex; gap:6px; align-items:center; justify-content:center; }
+    .vip-dot { width:8px; height:8px; border-radius:999px; border:none; background:rgba(255,255,255,0.32); cursor:pointer; padding:0; transition:all 0.2s; }
+    .vip-dot.active { width:22px; background:#f8c13a; }
+    .vip-offer-pills { display:flex; gap:6px; overflow-x:auto; padding:8px 2px 2px; margin-top:8px; scrollbar-width:none; }
+    .vip-offer-pills::-webkit-scrollbar { display:none; }
+    .vip-offer-pill { flex:0 0 auto; font-size:0.72rem; font-weight:800; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.24); background:rgba(0,0,0,0.20); color:#e2f5ee; cursor:pointer; white-space:nowrap; }
+    .vip-offer-pill.active { background:linear-gradient(135deg,#f8c13a,#f59e0b); color:#111; border-color:#fde68a; }
+    .vip-selected-badge { display:inline-block; font-size:0.70rem; font-weight:900; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.22); color:#a7f3d0; border:1px solid rgba(16,185,129,0.45); margin-bottom:6px; }
+    .pending-banner { background:rgba(245,158,11,0.22) !important; border-color:rgba(251,191,36,0.55) !important; color:#fef08a !important; }
+    .daily-sig-pill { font-size:0.73rem; font-weight:800; padding:6px 10px; border-radius:10px; margin-top:7px; }
+    .daily-sig-green { background:rgba(16,185,129,0.20); border:1px solid rgba(52,211,153,0.45); color:#a7f3d0; }
+    .daily-sig-red { background:rgba(239,68,68,0.22); border:1px solid rgba(248,113,113,0.45); color:#fecaca; }
+    .phone-hint-live { font-size:0.70rem; color:#a7f3d0; font-weight:700; margin-top:4px; display:none; }
   </style>
 </head>
 <body>
@@ -310,7 +329,7 @@
     <!-- AUTO-REMEMBER MINI COUPON STRIP -->
     <div id="rememberStrip" class="remember-strip hidden">
       <div>
-        <div style="font-size:0.69rem;font-weight:800;color:#a7f3d0;">🎟️ আপনার সক্রিয় কুপন সেভ আছে</div>
+        <div id="remLabel" style="font-size:0.69rem;font-weight:800;color:#a7f3d0;">🎟️ আপনার সক্রিয় কুপন সেভ আছে</div>
         <div><strong id="remCode">DK-0000</strong> • <span id="remDays" style="font-size:0.75rem;color:var(--muted);"></span></div>
       </div>
       <button class="copy-chip" onclick="copyText(document.getElementById('remCode').textContent)">📋 কপি</button>
@@ -319,25 +338,36 @@
     <!-- UNIFIED TOP QUICK STATUS CHECK (No Duplicate Tab!) -->
     <section id="quickCheckSection" class="quick-check glass">
       <div class="quick-check-title">
-        <span>🔍 কুপন, পয়েন্ট ও VIP স্ট্যাটাস চেক</span>
+        <span id="quickCheckTitleTxt">🔍 আমার কুপন ও VIP স্ট্যাটাস চেক</span>
         <span style="font-size:0.68rem;color:var(--muted);font-weight:700;">নম্বর / ইমেইল / কোড</span>
       </div>
       <div class="quick-row">
-        <input type="text" id="quickStatusInput" placeholder="01XXXXXXXXX অথবা DK-XXXX" />
+        <input type="text" id="quickStatusInput" placeholder="+8801XXXXXXXXX অথবা DK-XXXX" />
         <button class="quick-btn" id="quickStatusBtn" onclick="runQuickStatusCheck()">চেক</button>
       </div>
       <div id="quickStatusResult" class="quick-res hidden"></div>
     </section>
 
-    <!-- DYNAMIC VIP HERO CARD (Controlled Live from Admin/Manager Dashboard) -->
-    <header class="hero glass">
-      <div class="hero-tag">✨ DHALUA KITCHEN VIP CLUB</div>
-      <h1 id="offerHeadline">ফ্রি VIP কুপন জিতে নিন!</h1>
-      <div class="hero-meta-row" id="offerMetaRow">
-        <span class="hero-meta-pill" id="offerCondPill">কোনো শর্ত ছাড়াই</span>
-        <span class="hero-meta-pill" id="offerDaysPill">মেয়াদ: ১৪ দিন</span>
+    <!-- DYNAMIC VIP OFFER HERO / SLIDER (ONLY Manager-Set VIP Offers!) -->
+    <header id="vipOfferHero" class="hero glass">
+      <div class="vip-slider-head">
+        <div class="hero-tag" style="margin:0;">✨ DHALUA KITCHEN VIP CLUB</div>
+        <span id="vipOfferCounter" class="vip-slider-counter hidden">১ / ১</span>
       </div>
-      <p id="offerSubline">মাত্র ১০ সেকেন্ডে যুক্ত হয়ে পান VIP কুপন ও জন্মদিনের সারপ্রাইজ।</p>
+      <div id="vipSelectedBadge" class="vip-selected-badge hidden">✅ নির্বাচিত VIP অফার</div>
+      <h1 id="offerHeadline">VIP অফার লোড হচ্ছে...</h1>
+      <div class="hero-meta-row" id="offerMetaRow">
+        <span class="hero-meta-pill" id="offerCondPill">শর্ত লোড হচ্ছে...</span>
+        <span class="hero-meta-pill" id="offerDaysPill">মেয়াদ: ১৪ দিন</span>
+        <span class="hero-meta-pill hidden" id="offerOrderTypePill"></span>
+      </div>
+      <p id="offerSubline">প্রতিদিন সর্বোচ্চ ১টি কুপন নেওয়া ও ১টি অফার ব্যবহারযোগ্য।</p>
+      <div id="vipOfferPills" class="vip-offer-pills hidden"></div>
+      <div id="vipSliderNav" class="vip-slider-nav hidden">
+        <button type="button" class="vip-nav-btn" onclick="stepVipOffer(-1)" aria-label="আগের অফার">◀</button>
+        <div id="vipSliderDots" class="vip-dots"></div>
+        <button type="button" class="vip-nav-btn" onclick="stepVipOffer(1)" aria-label="পরের অফার">▶</button>
+      </div>
     </header>
 
     <!-- MAIN 10-SECOND VIP SIGNUP FORM (WITH 1-TAP GLASS CHIPS) -->
@@ -357,10 +387,11 @@
         <div class="or-banner">📱 মোবাইল অথবা 📧 ইমেইল — যেকোনো একটি দিন</div>
 
         <div class="field">
-          <label for="inpPhone">মোবাইল নম্বর (WhatsApp) <small>অফার ও কুপনের জন্য</small></label>
+          <label for="inpPhone">মোবাইল নম্বর (WhatsApp / IMO) <small>+88 ডিফল্ট — শুধু 01... লিখুন</small></label>
           <div class="input-wrap">
-            <input type="tel" id="inpPhone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel" />
+            <input type="tel" id="inpPhone" value="+88" placeholder="+8801XXXXXXXXX" inputmode="tel" autocomplete="tel" />
           </div>
+          <div id="inpPhoneHint" class="phone-hint-live"></div>
         </div>
 
         <div class="field">
@@ -474,14 +505,18 @@
           </div>
           <div style="font-size:0.86rem;font-weight:800;margin-bottom:4px;" id="resOffer"></div>
           <div style="font-size:0.75rem;color:#fde68a;margin-bottom:6px;" id="resCond"></div>
+          <div id="resPendingNote" class="hidden" style="background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.45);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:0.78rem;line-height:1.5;color:#fef08a;font-weight:700;">
+            ⏳ <strong>ম্যানেজার অ্যাপ্রুভাল অপেক্ষমাণ (Pending)</strong><br>
+            ম্যানেজার যাচাই করে অ্যাপ্রুভ করলেই আপনার WhatsApp / IMO / ইমেইলে কোডটি চালু হয়ে যাবে। ৪৮ ঘণ্টার মধ্যে অ্যাপ্রুভ না হলে এটি স্বয়ংক্রিয়ভাবে বাতিল হবে।
+          </div>
           <img class="coupon-qr" id="resQrImg" src="" alt="Coupon QR" />
-          <div style="font-size:0.76rem;color:var(--muted);">রেস্টুরেন্টে বিল করার সময় এই কোড বা QR কাউন্টারে দেখান</div>
+          <div id="resCounterHint" style="font-size:0.76rem;color:var(--muted);">রেস্টুরেন্টে বিল করার সময় এই কোড বা QR কাউন্টারে দেখান</div>
           <div class="days-badge" id="resExpiry">মেয়াদ: ১৪ দিন বাকি</div>
         </div>
 
         <div class="btn-stack">
-          <button class="primary-btn" onclick="shareOrSaveCouponJPG(true)">📤 কুপন কার্ড ছবি শেয়ার করুন (WhatsApp)</button>
-          <button class="secondary-btn" onclick="shareOrSaveCouponJPG(false)">📥 কুপন কার্ড গ্যালারিতে সেভ করুন (JPG)</button>
+          <button class="primary-btn" id="btnShareCouponJpg" onclick="shareOrSaveCouponJPG(true)">📤 কুপন কার্ড ছবি শেয়ার করুন (WhatsApp)</button>
+          <button class="secondary-btn" id="btnSaveCouponJpg" onclick="shareOrSaveCouponJPG(false)">📥 কুপন কার্ড গ্যালারিতে সেভ করুন (JPG)</button>
           <a class="secondary-btn wa-btn" id="shareRefWaBtn" href="#" target="_blank" rel="noopener">🤝 বন্ধুকে ইনভাইট করুন ও বোনাস জিতুন</a>
           <a class="secondary-btn fb-follow-vip-btn dk-fb-follow-only" id="vipResFbBtn" href="https://www.facebook.com/dhaluakitchen" target="_blank" rel="noopener">📘 Facebook পেজ ফলো করুন</a>
           <a class="secondary-btn" href="../index.html">🍽️ ডিজিটাল মেনু দেখুন</a>
@@ -498,7 +533,7 @@
     </section>
 
     <!-- SEPARATE UNCONDITIONAL OPTIONAL GOOGLE MAPS REVIEW CARD (ONLY PUBLIC REVIEW) -->
-    <section class="review-opt-card glass">
+    <section id="vipReviewCard" class="review-opt-card glass dk-rev-only">
       <div style="font-size:0.93rem;font-weight:900;color:var(--accent);">⭐ আমাদের খাবার ও পরিবেশ কেমন লাগলো?</div>
       <p>সম্পূর্ণ ঐচ্ছিক — Google Maps-এ আপনার অভিজ্ঞতা ও খাবারের ছবি শেয়ার করতে পারেন।</p>
       <a class="secondary-btn" href="../review/" target="_blank" rel="noopener">⭐ Google Maps-এ রিভিউ ও ছবি দিন</a>
@@ -516,6 +551,163 @@
   let LIVE_MENU_HOME_URL = "https://mohineudmail-bit.github.io/dhalua-kitchen-menu/";
   let pendingDupUnlockQuery = "";
   let pendingQuickUnlockQuery = "";
+  let vipOffersList = [];
+  let activeVipOfferIdx = 0;
+  let selectedVipOfferId = "";
+  let currentSiteFeatures = {};
+
+  function bnToEnDigits(str) {
+    const bm = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+    return String(str == null ? "" : str).replace(/[০-৯]/g, d => bm[d] || d);
+  }
+  function normalizeBdPhoneLocal(raw) {
+    let d = bnToEnDigits(raw || "").replace(/[^\d]/g, "");
+    if (!d) return "";
+    if (d.startsWith("00880") && d.length >= 15) d = d.slice(2);
+    else if (d.startsWith("0088") && d.length >= 14) d = d.slice(2);
+    if (d.startsWith("88001") && d.length === 14) d = "0" + d.slice(4);
+    else if (d.startsWith("8801") && d.length === 13) d = "0" + d.slice(3);
+    else if (d.startsWith("881") && d.length === 12) d = "0" + d.slice(2);
+    else if (d.startsWith("1") && d.length === 10) d = "0" + d;
+    else if (d.startsWith("001") && d.length === 12) d = d.slice(1);
+    return d;
+  }
+  function formatBdPhonePlus88(raw) {
+    const p = normalizeBdPhoneLocal(raw);
+    if (!p) return "+88";
+    if (/^01[3-9]\d{8}$/.test(p)) return "+88" + p;
+    return raw;
+  }
+  function isValidBdPhone(raw) {
+    return /^01[3-9]\d{8}$/.test(normalizeBdPhoneLocal(raw));
+  }
+  function sanitizeLiveBdPhoneField(el) {
+    if (!el) return;
+    let v = bnToEnDigits(el.value || "");
+    if (!v.trim()) { el.value = "+88"; updatePhoneHint(el); return; }
+    let digits = v.replace(/[^\d]/g, "");
+    // Fix common paste/typing patterns without breaking partial typing:
+    // +88 + 01... -> 8801... (good)
+    // +88 + +8801... -> 888801... -> 8801...
+    if (digits.startsWith("888801")) digits = digits.slice(2);
+    if (digits.startsWith("88001")) digits = "880" + digits.slice(4);
+    else if (digits.startsWith("008801")) digits = digits.slice(2);
+    else if (digits.startsWith("881") && digits.length >= 12) digits = "880" + digits.slice(2);
+    else if (digits.startsWith("01")) digits = "88" + digits;
+    else if (digits.startsWith("1") && digits.length === 10) digits = "880" + digits;
+    if (digits.startsWith("88")) {
+      el.value = "+" + digits.slice(0, 13);
+    } else {
+      el.value = "+88" + digits.slice(0, 11);
+    }
+    updatePhoneHint(el);
+  }
+  function updatePhoneHint(el) {
+    const hint = document.getElementById("inpPhoneHint");
+    if (!hint || !el) return;
+    const local = normalizeBdPhoneLocal(el.value);
+    if (!local || el.value.trim() === "+88" || el.value.trim() === "+880") {
+      hint.style.display = "none";
+      return;
+    }
+    if (/^01[3-9]\d{8}$/.test(local)) {
+      hint.style.display = "block";
+      hint.style.color = "#a7f3d0";
+      hint.textContent = "✅ সঠিক নম্বর: +88" + local;
+    } else {
+      hint.style.display = "block";
+      hint.style.color = "#fde68a";
+      hint.textContent = "📱 ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: +88017XXXXXXXX)";
+    }
+  }
+  function orderTypeBadgeBn(ot) {
+    const t = String(ot || "BOTH").toUpperCase();
+    if (t === "DINE_IN") return "🍽️ শুধু ডাইন-ইন";
+    if (t === "DELIVERY") return "🛵 শুধু হোম ডেলিভারি";
+    return "🍽️ ডাইন-ইন ও 🛵 ডেলিভারি";
+  }
+
+  function renderVipOfferHeroSlide(idx) {
+    if (!vipOffersList.length) return;
+    activeVipOfferIdx = ((idx % vipOffersList.length) + vipOffersList.length) % vipOffersList.length;
+    const of = vipOffersList[activeVipOfferIdx];
+    selectedVipOfferId = of.id || "";
+    const oc = of.conditions || {};
+    const hEl = document.getElementById("offerHeadline");
+    const cEl = document.getElementById("offerCondPill");
+    const dEl = document.getElementById("offerDaysPill");
+    const otEl = document.getElementById("offerOrderTypePill");
+    const subEl = document.getElementById("offerSubline");
+    const cntEl = document.getElementById("vipOfferCounter");
+    const selEl = document.getElementById("vipSelectedBadge");
+    const navEl = document.getElementById("vipSliderNav");
+    const dotsEl = document.getElementById("vipSliderDots");
+    const pillsEl = document.getElementById("vipOfferPills");
+
+    if (hEl) hEl.textContent = `${of.title} — ${of.discountText}`;
+    const condParts = [];
+    if (of.minBill > 0) condParts.push(`সর্বনিম্ন বিল ৳${Math.round(of.minBill)}`);
+    if (of.maxDiscount > 0) condParts.push(`সর্বোচ্চ ছাড় ৳${Math.round(of.maxDiscount)}`);
+    if (oc.noFriday) condParts.push("শুক্রবার বাদ");
+    if (oc.timeWindow) condParts.push(`সময়: ${oc.timeWindow}`);
+    if (oc.excludedItems) condParts.push(`বাদে: ${oc.excludedItems}`);
+    if (cEl) cEl.textContent = "📌 " + (condParts.length ? condParts.join(" • ") : "কোনো শর্ত ছাড়াই");
+    if (dEl) dEl.textContent = of.validUntil
+      ? `⏳ মেয়াদ: ${of.validDays || 14} দিন (অফার শেষ: ${of.validUntil})`
+      : `⏳ মেয়াদ: ${of.validDays || 14} দিন`;
+    if (otEl) {
+      otEl.textContent = orderTypeBadgeBn(of.orderType);
+      otEl.classList.remove("hidden");
+    }
+    if (subEl) {
+      subEl.textContent = vipOffersList.length > 1
+        ? "পছন্দের VIP অফার স্লাইড করে বেছে নিন • দিনে ১টি কুপন নেওয়া ও ১টি অফার রিডিমযোগ্য।"
+        : "একজন কাস্টমার দিনে সর্বোচ্চ ১টি কুপন নিতে ও ১টি অফার রিডিম করতে পারবেন।";
+    }
+
+    const multi = vipOffersList.length > 1;
+    if (cntEl) {
+      cntEl.textContent = `${activeVipOfferIdx + 1} / ${vipOffersList.length}`;
+      cntEl.classList.toggle("hidden", !multi);
+    }
+    if (selEl) selEl.classList.toggle("hidden", !multi);
+    if (navEl) navEl.classList.toggle("hidden", !multi);
+    if (dotsEl && multi) {
+      dotsEl.innerHTML = vipOffersList.map((_, i) =>
+        `<button type="button" class="vip-dot ${i === activeVipOfferIdx ? "active" : ""}" onclick="renderVipOfferHeroSlide(${i})" aria-label="অফার ${i + 1}"></button>`
+      ).join("");
+    }
+    if (pillsEl) {
+      pillsEl.classList.toggle("hidden", !multi);
+      if (multi) {
+        pillsEl.innerHTML = vipOffersList.map((o, i) =>
+          `<button type="button" class="vip-offer-pill ${i === activeVipOfferIdx ? "active" : ""}" onclick="renderVipOfferHeroSlide(${i})">${i === activeVipOfferIdx ? "✅ " : ""}${escapeHtml(o.title)}</button>`
+        ).join("");
+      }
+    }
+    const subBtn = document.getElementById("submitBtn");
+    if (subBtn && !subBtn.disabled) {
+      subBtn.textContent = multi ? `🎁 "${of.title.slice(0, 22)}" কুপন নিন` : "🎁 আমার VIP কুপন নিন";
+    }
+  }
+
+  function stepVipOffer(delta) {
+    if (vipOffersList.length <= 1) return;
+    renderVipOfferHeroSlide(activeVipOfferIdx + delta);
+  }
+
+  // Touch swipe support on VIP Offer Hero Card
+  (function bindVipHeroSwipe() {
+    const el = document.getElementById("vipOfferHero");
+    if (!el) return;
+    let sx = 0;
+    el.addEventListener("touchstart", (e) => { if (e.touches && e.touches[0]) sx = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", (e) => {
+      if (vipOffersList.length <= 1 || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 42) stepVipOffer(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
 
   function safeHttpUrl(u, fallback) {
     const s = String(u || "").trim();
@@ -636,30 +828,40 @@
     return Math.max(0, Math.round((target.getTime() - today.getTime()) / 86400000));
   }
 
-  // Auto-Remember Mini Coupon Strip (Live-Verified against Dashboard Server)
+  // Auto-Remember Mini Coupon Strip (Live-Verified for PENDING & ACTIVE states)
   (async function loadRememberedCoupon() {
     try {
       const saved = JSON.parse(localStorage.getItem("dk_saved_vip_coupon") || "null");
       if (!saved || !saved.code || !saved.expiresAt) return;
       const days = calcDaysRemaining(saved.expiresAt);
-      if (days <= 0) { localStorage.removeItem("dk_saved_vip_coupon"); return; }
-      document.getElementById("remCode").textContent = saved.code;
-      document.getElementById("remDays").textContent = `আর ${days} দিন বাকি`;
-      document.getElementById("rememberStrip").classList.remove("hidden");
+      if (days <= 0 && saved.status !== "PENDING") { localStorage.removeItem("dk_saved_vip_coupon"); return; }
+      const remLbl = document.getElementById("remLabel");
+      const updateStrip = (st, exp) => {
+        document.getElementById("remCode").textContent = saved.code;
+        if (st === "PENDING") {
+          if (remLbl) { remLbl.textContent = "⏳ কুপন অ্যাপ্রুভালের অপেক্ষায় (Pending)"; remLbl.style.color = "#fde68a"; }
+          document.getElementById("remDays").textContent = "ম্যানেজার অ্যাপ্রুভ করলেই চালু হবে";
+        } else {
+          if (remLbl) { remLbl.textContent = "🎟️ আপনার সক্রিয় (Approved) কুপন"; remLbl.style.color = "#a7f3d0"; }
+          document.getElementById("remDays").textContent = `আর ${calcDaysRemaining(exp)} দিন বাকি`;
+        }
+        document.getElementById("rememberStrip").classList.remove("hidden");
+      };
+      updateStrip(saved.status || "ACTIVE", saved.expiresAt);
 
-      // Silently sync live status from server (handles Dashboard Redeem / Cancel / Validity Extension!)
       try {
         const live = await apiPost({ action: "quick_status_check", query: saved.code });
         if (live && live.exactCoupon) {
           const ec = live.exactCoupon;
-          if (ec.status !== "ACTIVE") {
+          if (ec.status !== "ACTIVE" && ec.status !== "PENDING") {
             localStorage.removeItem("dk_saved_vip_coupon");
             document.getElementById("rememberStrip").classList.add("hidden");
-          } else if (ec.expiresAt) {
-            saved.expiresAt = ec.expiresAt;
+          } else {
+            saved.status = ec.status;
+            saved.expiresAt = ec.expiresAt || saved.expiresAt;
             saved.offer = ec.offer || saved.offer;
             localStorage.setItem("dk_saved_vip_coupon", JSON.stringify(saved));
-            document.getElementById("remDays").textContent = `আর ${calcDaysRemaining(ec.expiresAt)} দিন বাকি`;
+            updateStrip(ec.status, saved.expiresAt);
           }
         }
       } catch (_netErr) {}
@@ -798,7 +1000,7 @@
     return data;
   }
 
-  // ==================== LOAD DYNAMIC VIP HERO OFFER & LIVE BANNER ====================
+  // ==================== LOAD DYNAMIC MANAGER VIP OFFERS & FEATURE SWITCHES ====================
   (async function loadPublicConfig() {
     try {
       const data = await apiPost({ action: "get_public_config" });
@@ -820,63 +1022,48 @@
         const dynMenu = safeHttpUrl(data.menuHomeUrl || ri.menuHomeUrl, "");
         if (dynMenu) LIVE_MENU_HOME_URL = dynMenu;
       }
-      const hero = data.vipHeroOffer || {};
-      if (hero.headline || data.welcomeOfferBn) {
-        document.getElementById("offerHeadline").textContent = hero.headline || data.welcomeOfferBn;
-      }
-      if (hero.subline) document.getElementById("offerSubline").textContent = hero.subline;
-      const hc = hero.conditions || {};
-      const condParts = [];
-      if (hero.minBill > 0) condParts.push(`সর্বনিম্ন বিল ৳${hero.minBill}`);
-      else if (hero.condition) condParts.push(hero.condition);
-      if (hero.maxDiscount > 0) condParts.push(`সর্বোচ্চ ছাড় ৳${hero.maxDiscount}`);
-      if (hc.dineInOnly) condParts.push("শুধু Dine-in");
-      if (hc.noFriday) condParts.push("শুক্রবার বাদ");
-      if (hc.timeWindow) condParts.push(`সময়: ${hc.timeWindow}`);
-      if (hc.excludedItems) condParts.push(`বাদে: ${hc.excludedItems}`);
-      document.getElementById("offerCondPill").textContent = "📌 " + (condParts.length ? condParts.join(" • ") : "কোনো শর্ত ছাড়াই");
-      document.getElementById("offerDaysPill").textContent = `⏳ মেয়াদ: ${hero.validDays || data.validDays || 14} দিন`;
 
-      const offers = (data.liveOffers || []).filter(o => o.showOn === "ALL" || o.showOn === "VIP_PAGE");
-      if (offers.length > 0) {
-        const top = offers[0];
-        const oc = top.conditions || {};
-        document.getElementById("liveOfferTitle").textContent = `${top.title} — ${top.discountText}`;
-        let sub = `মেয়াদ: ${top.validUntil} পর্যন্ত`;
-        if (top.minBill > 0) sub += ` • সর্বনিম্ন বিল ৳${top.minBill}`;
-        if (top.maxDiscount > 0) sub += ` • সর্বোচ্চ ছাড় ৳${top.maxDiscount}`;
-        if (oc.dineInOnly) sub += ` • 🍽️ শুধু Dine-in`;
-        if (oc.noFriday) sub += ` • 🚫 শুক্রবার বাদ`;
-        if (oc.timeWindow) sub += ` • ⏰ ${oc.timeWindow}`;
-        if (oc.excludedItems) sub += ` • বাদে: ${oc.excludedItems}`;
-        document.getElementById("liveOfferSub").textContent = sub;
-        if (top.promoCode) {
-          const chip = document.getElementById("livePromoChip");
-          chip.textContent = "📋 " + top.promoCode;
-          chip.dataset.code = top.promoCode;
-          chip.classList.remove("hidden");
-        }
-        document.getElementById("liveOfferBanner").classList.remove("hidden");
-      } else {
-        document.getElementById("liveOfferBanner").classList.add("hidden");
-      }
+      // NEVER show General Website Offers inside VIP section!
+      const genBanner = document.getElementById("liveOfferBanner");
+      if (genBanner) genBanner.classList.add("hidden");
 
-      // Apply 1-Tap Website Feature Switches
       const sf = data.siteFeatures || {};
+      currentSiteFeatures = sf;
       document.body.classList.toggle("dk-fb-follow-off", sf.fbFollow === false);
+      document.body.classList.toggle("dk-reviews-off", sf.reviews === false);
+
+      const qcTitle = document.getElementById("quickCheckTitleTxt");
+      if (qcTitle) {
+        qcTitle.textContent = sf.loyalty === false
+          ? "🔍 আমার কুপন স্ট্যাটাস চেক"
+          : "🔍 আমার কুপন, পয়েন্ট ও VIP স্ট্যাটাস চেক";
+      }
       const qcSec = document.getElementById("quickCheckSection");
       if (qcSec) qcSec.classList.toggle("hidden", sf.statusCheck === false);
+
+      // Load ONLY Manager-Set VIP Offers (1 = fixed on top, 2+ = slider/switcher, 0 = hidden)
+      vipOffersList = Array.isArray(data.vipOffers) ? data.vipOffers : [];
+      const heroEl = document.getElementById("vipOfferHero");
       const formWrap = document.getElementById("signupFormWrap");
       const pausedBox = document.getElementById("vipSignupPausedMsg");
-      if (formWrap && pausedBox) {
-        const signupOff = sf.vipSignup === false;
-        formWrap.classList.toggle("hidden", signupOff);
-        pausedBox.classList.toggle("hidden", !signupOff);
+      const vipDisabled = (sf.vipSignup === false) || (vipOffersList.length === 0);
+
+      if (vipDisabled) {
+        if (heroEl) heroEl.classList.add("hidden");
+        if (formWrap) formWrap.classList.add("hidden");
+        if (pausedBox) {
+          pausedBox.textContent = sf.vipSignup === false
+            ? "⏸️ বর্তমানে VIP কুপন রেজিস্ট্রেশন বন্ধ আছে।"
+            : "⏸️ বর্তমানে কোনো VIP কুপন অফার চালু নেই। নতুন অফার চালু হলে এখানে দেখাবে।";
+          pausedBox.classList.remove("hidden");
+        }
+      } else {
+        if (heroEl) heroEl.classList.remove("hidden");
+        if (formWrap) formWrap.classList.remove("hidden");
+        if (pausedBox) pausedBox.classList.add("hidden");
+        renderVipOfferHeroSlide(0);
       }
-      if (sf.liveOffers === false) {
-        const lb = document.getElementById("liveOfferBanner");
-        if (lb) lb.classList.add("hidden");
-      }
+
       if (sf.extraFields === false) {
         const lbl = document.querySelector(".opt-chips-lbl");
         const chips = document.querySelector(".opt-chips");
@@ -892,7 +1079,7 @@
         if (evPanel) evPanel.classList.add("hidden");
       }
 
-      // Render Live Loyalty Points Earning & Redemption Rules (v4.1.7)
+      // Render Live Loyalty Points Rules ONLY if Manager has Loyalty ON
       const lr = data.loyaltyPublicRules;
       const loyCard = document.getElementById("loyaltyRulesCard");
       if (lr && sf.loyalty !== false && lr.enabled !== false) {
@@ -904,7 +1091,7 @@
         items.push(["🍽️ খাবার বিল", earnTitle + (lr.minBill > 0 ? ` (ন্যূনতম ৳${lr.minBill})` : "")]);
         if (lr.shopVisitBonus > 0) items.push(["🏪 শপ ভিজিট", `+${lr.shopVisitBonus} পয়েন্ট`]);
         if (lr.slabEnabled && lr.slab1Bonus > 0) items.push(["💎 বড় বিল বোনাস", `৳${lr.slab1Bill}+ এ +${lr.slab1Bonus} পয়েন্ট`]);
-        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট`]);
+        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট (অ্যাপ্রুভ হলে)`]);
         if (lr.referralBonus > 0) {
           const rMin = lr.referralMinBill || 300;
           const rHiB = lr.referralHighBill || 3000;
@@ -915,7 +1102,7 @@
           items.push(["🤝 বন্ধু রেফার", refTxt]);
         }
         if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
-        if (lr.hallBookBonus > 0) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
+        if (lr.hallBookBonus > 0 && sf.hall !== false) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
         items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 500} পয়েন্ট`]);
 
         const grid = document.getElementById("loyaltyRulesGrid");
@@ -940,9 +1127,17 @@
     } catch (e) {}
   })();
 
-  // ==================== UNIFIED TOP QUICK STATUS CHECK (PRIVACY-MASKED) ====================
+  // ==================== UNIFIED TOP QUICK STATUS CHECK (PENDING + APPROVED + DAILY LOCK) ====================
+  function renderDailyRedeemBannerHtml(usedToday, msg) {
+    if (usedToday) {
+      return `<div class="daily-sig-pill daily-sig-red">🚫 ${escapeHtml(msg || "আজ ইতিমধ্যে ১টি অফার/কুপন ব্যবহৃত হয়েছে।")}</div>`;
+    }
+    return `<div class="daily-sig-pill daily-sig-green">✅ আজ ১টি সাধারণ অফার বা VIP কুপন রিডিম যোগ্য</div>`;
+  }
+
   async function runQuickStatusCheck() {
-    const q = document.getElementById("quickStatusInput").value.trim();
+    const rawQ = bnToEnDigits(document.getElementById("quickStatusInput").value.trim());
+    const q = /^[\d+\s-]+$/.test(rawQ) ? (normalizeBdPhoneLocal(rawQ) || rawQ) : rawQ;
     const box = document.getElementById("quickStatusResult");
     const btn = document.getElementById("quickStatusBtn");
     if (!q) { showToast("নম্বর, ইমেইল বা কুপন কোড লিখুন"); return; }
@@ -958,17 +1153,29 @@
           <div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">মেয়াদ: ${escapeHtml(p.validUntil)}${p.minBill > 0 ? " • ন্যূনতম বিল ৳" + p.minBill : ""}</div>`;
       } else if (d.locked) {
         pendingQuickUnlockQuery = d.unlockQuery || q;
-        let lHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        const badgeParts = [];
+        if (d.pendingCount > 0) badgeParts.push(`⏳ ${d.pendingCount}টি পেন্ডিং`);
+        if (d.activeCount > 0) badgeParts.push(`✅ ${d.activeCount}টি অ্যাপ্রুভড`);
+        let lHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
           <strong style="color:#fff;">🔒 ${escapeHtml(d.maskedLastName || "***")} (${escapeHtml(d.tier || "MEMBER")})</strong>
-          <span style="color:#fde68a;font-weight:800;font-size:0.74rem;">${d.activeCount > 0 ? d.activeCount + "টি সক্রিয় কুপন" : "VIP প্রোফাইল"}</span>
+          <span style="color:#fde68a;font-weight:800;font-size:0.74rem;">${badgeParts.length ? badgeParts.join(" • ") : "VIP প্রোফাইল"}</span>
         </div>`;
-        if (d.activeCoupons && d.activeCoupons.length > 0) {
-          d.activeCoupons.forEach(cp => {
-            lHtml += `<div style="font-size:0.76rem;color:#d1fae5;margin-bottom:4px;">🎟️ কুপন: <strong style="color:var(--accent);">${escapeHtml(cp.codeMasked)}</strong> (আর ${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})</div>`;
+        lHtml += renderDailyRedeemBannerHtml(d.usedOfferToday, d.dailyRedeemMessage);
+        if (d.pendingCoupons && d.pendingCoupons.length > 0) {
+          d.pendingCoupons.forEach(cp => {
+            lHtml += `<div style="font-size:0.76rem;color:#fef08a;margin-top:5px;">⏳ পেন্ডিং: <strong>${escapeHtml(cp.codeMasked)}</strong> — ${escapeHtml(cp.offer)} (ম্যানেজার অ্যাপ্রুভাল অপেক্ষমাণ)</div>`;
           });
         }
+        if (d.activeCoupons && d.activeCoupons.length > 0) {
+          d.activeCoupons.forEach(cp => {
+            lHtml += `<div style="font-size:0.76rem;color:#d1fae5;margin-top:5px;">✅ অ্যাপ্রুভড: <strong style="color:var(--accent);">${escapeHtml(cp.codeMasked)}</strong> (আর ${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})</div>`;
+          });
+        }
+        const unlockLbl = d.loyaltyEnabled === false
+          ? "🔓 পুরো কুপন কোড দেখতে আপনার প্রথম নাম (First Name) লিখুন:"
+          : "🔓 পয়েন্ট, ভিজিট ও পুরো কুপন দেখতে আপনার প্রথম নাম (First Name) লিখুন:";
         lHtml += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.18);">
-          <div style="font-size:0.73rem;color:#a7f3d0;font-weight:800;margin-bottom:6px;">🔓 পয়েন্ট, ভিজিট ও পুরো কুপন দেখতে আপনার প্রথম নাম (First Name) লিখুন:</div>
+          <div style="font-size:0.73rem;color:#a7f3d0;font-weight:800;margin-bottom:6px;">${unlockLbl}</div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="qcUnlockFirstName" placeholder="প্রথম নাম লিখুন..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.12);color:#fff;font-size:0.82rem;font-weight:700;outline:none;" />
             <button type="button" class="copy-chip" id="btnQcUnlock" onclick="unlockQuickStatusByFirstName()" style="padding:8px 12px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;">🔓 দেখুন</button>
@@ -994,23 +1201,34 @@
         </div>${expHtml}
         <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin:7px 0;">
           <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#10b981,#f8c13a);"></div>
-        </div>`;
+        </div>${renderDailyRedeemBannerHtml(d.usedOfferToday, d.dailyRedeemMessage)}`;
         if (d.exactCoupon) {
           const c = d.exactCoupon;
-          const badgeCol = c.status === "ACTIVE" ? "#34d399" : "#f87171";
-          html += `<div style="margin-top:5px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);">
-            🎟️ কোড <strong>${escapeHtml(c.code)}</strong> • <span style="color:${badgeCol};font-weight:900;">${escapeHtml(c.status)}</span>
-            ${c.status === "ACTIVE" ? ` (আর ${c.daysLeft} দিন বাকি • মেয়াদ ${escapeHtml(c.expiresAt)})` : ""}<br>
-            <span style="color:var(--muted);">${escapeHtml(c.offer)}</span>
+          const badgeCol = c.status === "ACTIVE" ? "#34d399" : (c.status === "PENDING" ? "#fde68a" : "#f87171");
+          const stText = c.status === "PENDING" ? "⏳ PENDING (অ্যাপ্রুভাল অপেক্ষমাণ)" : (c.status === "ACTIVE" ? "✅ APPROVED (সক্রিয়)" : c.status);
+          html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);">
+            🎟️ কোড <strong>${escapeHtml(c.code)}</strong> • <span style="color:${badgeCol};font-weight:900;">${escapeHtml(stText)}</span>
+            ${(c.status === "ACTIVE" || c.status === "PENDING") ? ` • মেয়াদ ${escapeHtml(c.expiresAt)} (আর ${c.daysLeft} দিন)` : ""}<br>
+            <span style="color:var(--muted);">${escapeHtml(c.offer)}${c.minBill > 0 ? " • সর্বনিম্ন ৳" + Math.round(c.minBill) : ""}${c.maxDiscount > 0 ? " • সর্বোচ্চ ছাড় ৳" + Math.round(c.maxDiscount) : ""}</span>
           </div>`;
-        } else if (d.activeCoupons && d.activeCoupons.length > 0) {
-          d.activeCoupons.forEach(cp => {
-            html += `<div style="margin-top:5px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);">
-              🎟️ সক্রিয় কুপন: <strong style="color:var(--accent);">${escapeHtml(cp.codeMasked)}</strong> (আর ${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})
-            </div>`;
-          });
         } else {
-          html += `<div style="margin-top:4px;color:var(--muted);">বর্তমানে কোনো সক্রিয় কুপন নেই। নিচে নতুন কুপন নিতে পারেন।</div>`;
+          if (d.pendingCoupons && d.pendingCoupons.length > 0) {
+            d.pendingCoupons.forEach(cp => {
+              html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);color:#fef08a;">
+                ⏳ পেন্ডিং কুপন: <strong>${escapeHtml(cp.codeMasked)}</strong> — ${escapeHtml(cp.offer)}
+              </div>`;
+            });
+          }
+          if (d.activeCoupons && d.activeCoupons.length > 0) {
+            d.activeCoupons.forEach(cp => {
+              html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);">
+                ✅ সক্রিয় কুপন: <strong style="color:var(--accent);">${escapeHtml(cp.codeMasked)}</strong> (আর ${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})
+              </div>`;
+            });
+          }
+          if ((!d.pendingCoupons || !d.pendingCoupons.length) && (!d.activeCoupons || !d.activeCoupons.length)) {
+            html += `<div style="margin-top:5px;color:var(--muted);">বর্তমানে কোনো সক্রিয় বা পেন্ডিং কুপন নেই।</div>`;
+          }
         }
         box.innerHTML = html;
       }
@@ -1021,13 +1239,13 @@
     }
   }
 
-  // ==================== SIGNUP & CANVAS JPG WEB SHARE API ====================
+  // ==================== SIGNUP (PENDING FLOW) & CANVAS JPG WEB SHARE API ====================
   let lastCouponData = null;
 
   function buildYMDFromParts(dayId, monthId, yearId) {
     const d = document.getElementById(dayId).value;
     const m = document.getElementById(monthId).value;
-    const y = document.getElementById(yearId).value.trim().replace(/[^0-9]/g, "");
+    const y = bnToEnDigits(document.getElementById(yearId).value.trim()).replace(/[^0-9]/g, "");
     if (!d || !m) return "";
     const yr = (y.length === 4) ? y : "2000";
     return `${yr}-${m}-${d}`;
@@ -1038,7 +1256,9 @@
     errEl.classList.remove("show");
 
     const name = document.getElementById("inpName").value.trim();
-    const phone = document.getElementById("inpPhone").value.trim();
+    const rawPhone = document.getElementById("inpPhone").value.trim();
+    const isPhoneEmpty = !rawPhone || rawPhone === "+88" || rawPhone === "+880" || rawPhone === "88";
+    const phone = isPhoneEmpty ? "" : normalizeBdPhoneLocal(rawPhone);
     const email = document.getElementById("inpEmail").value.trim();
     const birthday = buildYMDFromParts("inpBdayDay", "inpBdayMonth", "inpBdayYear");
     const anniversary = buildYMDFromParts("inpAnnivDay", "inpAnnivMonth", "inpAnnivYear");
@@ -1049,14 +1269,19 @@
 
     if (!name) { errEl.textContent = "অনুগ্রহ করে আপনার নাম লিখুন।"; errEl.classList.add("show"); return; }
     if (!phone && !email) { errEl.textContent = "মোবাইল নম্বর অথবা ইমেইল — যেকোনো একটি অবশ্যই দিন।"; errEl.classList.add("show"); return; }
+    if (phone && !isValidBdPhone(phone)) {
+      errEl.textContent = "সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: +88017XXXXXXXX বা 017XXXXXXXX)।";
+      errEl.classList.add("show"); return;
+    }
 
     const btn = document.getElementById("submitBtn");
-    btn.disabled = true; btn.textContent = "⏳ কুপন তৈরি হচ্ছে...";
+    const origBtnTxt = btn.textContent;
+    btn.disabled = true; btn.textContent = "⏳ কুপন রিকোয়েস্ট পাঠানো হচ্ছে...";
     try {
       const cardImageBase64 = email ? buildWelcomeCardBase64(name) : "";
       const d = await apiPost({
         action: "customer_signup", name, phone, email, birthday, anniversary,
-        eventLead, eventDate, guestCount, referralCode, cardImageBase64
+        eventLead, eventDate, guestCount, referralCode, offerId: selectedVipOfferId, cardImageBase64
       });
       if (d.duplicate && d.locked) {
         pendingDupUnlockQuery = d.unlockQuery || phone || email;
@@ -1075,39 +1300,69 @@
         return;
       }
 
-      showUnlockedCouponCard(d, d.duplicate
-        ? "ℹ️ আপনার নামে ইতিমধ্যেই একটি সক্রিয় VIP কুপন আছে!"
-        : (d.emailSent ? "✅ অভিনন্দন! কুপন তৈরি হয়েছে ও আপনার ইমেইলে পাঠানো হয়েছে।" : "✅ অভিনন্দন! আপনার VIP কুপন তৈরি হয়েছে।"));
+      const isPending = Boolean(d.pendingApproval || (d.coupon && d.coupon.status === "PENDING"));
+      const bannerTxt = isPending
+        ? "⏳ আপনার VIP কুপন রিকোয়েস্ট জমা হয়েছে (Pending) — ম্যানেজার অ্যাপ্রুভ করলেই চালু হবে!"
+        : (d.duplicate
+          ? "ℹ️ আপনার নামে ইতিমধ্যেই একটি সক্রিয় VIP কুপন আছে!"
+          : (d.emailSent ? "✅ অভিনন্দন! কুপন তৈরি হয়েছে ও আপনার ইমেইলে পাঠানো হয়েছে।" : "✅ অভিনন্দন! আপনার VIP কুপন তৈরি হয়েছে।"));
+      showUnlockedCouponCard(d, bannerTxt);
       speakGuide("success", true);
     } catch (err) {
       errEl.textContent = err.message; errEl.classList.add("show");
     } finally {
-      btn.disabled = false; btn.textContent = "🎁 আমার VIP কুপন নিন";
+      btn.disabled = false; btn.textContent = origBtnTxt || "🎁 আমার VIP কুপন নিন";
     }
   }
 
   function showUnlockedCouponCard(d, bannerTxt) {
     lastCouponData = d;
+    const isPending = Boolean(d.pendingApproval || (d.coupon && String(d.coupon.status || "").toUpperCase() === "PENDING"));
     const daysLeft = calcDaysRemaining(d.coupon.expiresAt);
     try {
       localStorage.setItem("dk_saved_vip_coupon", JSON.stringify({
-        code: d.coupon.code, offer: d.coupon.offer, expiresAt: d.coupon.expiresAt
+        code: d.coupon.code, offer: d.coupon.offer, expiresAt: d.coupon.expiresAt, status: isPending ? "PENDING" : "ACTIVE"
       }));
     } catch (e) {}
 
-    document.getElementById("resStatusBanner").textContent = bannerTxt || "✅ আপনার VIP কুপন ও তথ্য আনলক হয়েছে!";
+    const bannerEl = document.getElementById("resStatusBanner");
+    bannerEl.textContent = bannerTxt || (isPending ? "⏳ কুপন রিকোয়েস্ট পেন্ডিং আছে!" : "✅ আপনার VIP কুপন ও তথ্য আনলক হয়েছে!");
+    bannerEl.classList.toggle("pending-banner", isPending);
+
     document.getElementById("dupLockedCard").classList.add("hidden");
     document.getElementById("couponUnlockedSection").classList.remove("hidden");
     document.getElementById("resCode").textContent = d.coupon.code;
     document.getElementById("resOffer").textContent = d.coupon.offer;
-    document.getElementById("resCond").textContent = d.coupon.minBill > 0
-      ? `📌 শর্ত: সর্বনিম্ন বিল ৳${d.coupon.minBill}`
-      : `📌 শর্ত: ${d.coupon.condition || "কোনো শর্ত নেই"}`;
-    document.getElementById("resExpiry").textContent = `মেয়াদ: ${d.coupon.expiresAt} (আর ${daysLeft} দিন বাকি)`;
-    document.getElementById("resQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(d.coupon.code)}`;
+    const cParts = [];
+    if (d.coupon.minBill > 0) cParts.push(`সর্বনিম্ন বিল ৳${Math.round(d.coupon.minBill)}`);
+    if (d.coupon.maxDiscount > 0) cParts.push(`সর্বোচ্চ ছাড় ৳${Math.round(d.coupon.maxDiscount)}`);
+    if (d.coupon.orderType && d.coupon.orderType !== "BOTH") cParts.push(orderTypeBadgeBn(d.coupon.orderType));
+    document.getElementById("resCond").textContent = "📌 শর্ত: " + (cParts.length ? cParts.join(" • ") : (d.coupon.condition || "কোনো শর্ত নেই"));
+    document.getElementById("resExpiry").textContent = isPending
+      ? `⏳ পেন্ডিং • অ্যাপ্রুভ হলে মেয়াদ: ${d.coupon.expiresAt} পর্যন্ত`
+      : `মেয়াদ: ${d.coupon.expiresAt} (আর ${daysLeft} দিন বাকি)`;
 
-    const cleanRef = appendRefParam(CLEAN_VIP_URL, d.customer.referralCode || "");
-    const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP কুপন পেলাম। আপনিও আমার কোড \`${d.customer.referralCode || ""}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:\n${cleanRef}`;
+    const pendNote = document.getElementById("resPendingNote");
+    const qrImg = document.getElementById("resQrImg");
+    const cHint = document.getElementById("resCounterHint");
+    const btnShare = document.getElementById("btnShareCouponJpg");
+    const btnSave = document.getElementById("btnSaveCouponJpg");
+    if (pendNote) pendNote.classList.toggle("hidden", !isPending);
+    if (qrImg) {
+      qrImg.classList.toggle("hidden", isPending);
+      if (!isPending) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(d.coupon.code)}`;
+    }
+    if (cHint) {
+      cHint.textContent = isPending
+        ? "ওপরের স্ট্যাটাস চেক বক্স থেকে যেকোনো সময় আপনার কুপন Approved হয়েছে কি না দেখতে পারবেন।"
+        : "রেস্টুরেন্টে বিল করার সময় এই কোড বা QR কাউন্টারে দেখান";
+    }
+    if (btnShare) btnShare.classList.toggle("hidden", isPending);
+    if (btnSave) btnSave.classList.toggle("hidden", isPending);
+
+    const cleanRef = appendRefParam(CLEAN_VIP_URL, (d.customer && d.customer.referralCode) || "");
+    const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP কুপন নিলাম। আপনিও আমার কোড \`${(d.customer && d.customer.referralCode) || ""}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:
+${cleanRef}`;
     document.getElementById("shareRefWaBtn").href = `https://wa.me/?text=${encodeURIComponent(refMsg)}`;
 
     document.getElementById("signupFormWrap").classList.add("hidden");
@@ -1124,10 +1379,10 @@
     try {
       const d = await apiPost({ action: "verify_vip_firstname", query: pendingDupUnlockQuery, firstName: fn });
       if (!d.coupon) {
-        if (errEl) errEl.textContent = "কোনো সক্রিয় কুপন পাওয়া যায়নি।";
+        if (errEl) errEl.textContent = "কোনো সক্রিয় বা পেন্ডিং কুপন পাওয়া যায়নি।";
         return;
       }
-      showUnlockedCouponCard(d, `🔓 স্বাগতম ${d.customer.name}! আপনার সক্রিয় VIP কুপন আনলক হয়েছে।`);
+      showUnlockedCouponCard(d, `🔓 স্বাগতম ${d.customer.name}! আপনার VIP কুপন আনলক হয়েছে।`);
       showToast("✅ প্রোফাইল ও কুপন আনলক হয়েছে!");
     } catch (err) {
       if (errEl) errEl.textContent = "⚠️ " + err.message;
@@ -1164,20 +1419,32 @@
       </div>${expHtml}
       <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin:7px 0;">
         <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#10b981,#f8c13a);"></div>
-      </div>`;
-      if (res.activeCoupons && res.activeCoupons.length > 0) {
-        res.activeCoupons.forEach(cp => {
+      </div>${renderDailyRedeemBannerHtml(res.usedOfferToday, res.dailyRedeemMessage)}`;
+
+      if (res.pendingCoupons && res.pendingCoupons.length > 0) {
+        res.pendingCoupons.forEach(cp => {
           html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <div>🎟️ কোড: <strong style="color:var(--accent);">${escapeHtml(cp.code)}</strong> (${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})<div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(cp.offer)}</div></div>
+            <div>⏳ <strong style="color:#fde68a;">${escapeHtml(cp.code)} (Pending)</strong><div style="font-size:0.72rem;color:#fef08a;">${escapeHtml(cp.offer)} • অ্যাপ্রুভালের অপেক্ষায়</div></div>
             <button type="button" class="copy-chip" onclick="copyText('${escapeHtml(cp.code)}')">📋</button>
           </div>`;
         });
-      } else {
-        html += `<div style="margin-top:4px;color:var(--muted);">বর্তমানে কোনো সক্রিয় কুপন নেই।</div>`;
+      }
+      if (res.activeCoupons && res.activeCoupons.length > 0) {
+        res.activeCoupons.forEach(cp => {
+          const condSub = [cp.minBill > 0 ? ("মিনিমাম ৳" + Math.round(cp.minBill)) : "", cp.maxDiscount > 0 ? ("সর্বোচ্চ ছাড় ৳" + Math.round(cp.maxDiscount)) : ""].filter(Boolean).join(" • ");
+          html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div>✅ <strong style="color:var(--accent);">${escapeHtml(cp.code)}</strong> (${cp.daysLeft} দিন বাকি • ${escapeHtml(cp.expiresAt)})<div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(cp.offer)}${condSub ? " • " + escapeHtml(condSub) : ""}</div></div>
+            <button type="button" class="copy-chip" onclick="copyText('${escapeHtml(cp.code)}')">📋</button>
+          </div>`;
+        });
+      }
+      if ((!res.pendingCoupons || !res.pendingCoupons.length) && (!res.activeCoupons || !res.activeCoupons.length)) {
+        html += `<div style="margin-top:5px;color:var(--muted);">বর্তমানে কোনো সক্রিয় বা পেন্ডিং কুপন নেই।</div>`;
       }
       if (cu.referralCode) {
         const cleanRef = appendRefParam(CLEAN_VIP_URL, cu.referralCode);
-        const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP মেম্বার। আপনিও আমার কোড \`${cu.referralCode}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:\n${cleanRef}`;
+        const refMsg = `আসসালামু আলাইকুম! আমি Dhalua Kitchen-এর VIP মেম্বার। আপনিও আমার কোড \`${cu.referralCode}\` দিয়ে ফ্রি VIP কুপন নিতে পারেন:
+${cleanRef}`;
         html += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
           <span style="font-size:0.73rem;color:#a7f3d0;">🤝 রেফারেল কোড: <strong>${escapeHtml(cu.referralCode)}</strong></span>
           <a class="copy-chip" href="https://wa.me/?text=${encodeURIComponent(refMsg)}" target="_blank" rel="noopener" style="text-decoration:none;background:#10b981;color:#fff;border:none;">💬 WA রেফার</a>
@@ -1278,17 +1545,33 @@ ${condStr}
     a.click();
     showToast("✅ কুপন JPG কার্ড সেভ হয়েছে!");
   }
-  // Auto-convert Bangla digits (০-৯) to English (0-9) on phone/year/status inputs
+  // Smart +88 auto-detector & Bangla-to-English digit normalizer
   document.addEventListener("input", function(e) {
     const el = e.target;
     if (!el || el.tagName !== "INPUT") return;
+    if (el.id === "inpPhone") {
+      sanitizeLiveBdPhoneField(el);
+      return;
+    }
     if (el.getAttribute("inputmode") === "numeric" || el.type === "tel" || el.id === "quickStatusInput") {
       if (/[০-৯]/.test(el.value)) {
-        const bm = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
-        el.value = el.value.replace(/[০-৯]/g, d => bm[d] || d);
+        el.value = bnToEnDigits(el.value);
       }
     }
   });
+  (function initDefaultPlus88() {
+    const pEl = document.getElementById("inpPhone");
+    if (!pEl) return;
+    pEl.addEventListener("focus", () => {
+      if (!pEl.value.trim()) pEl.value = "+88";
+    });
+    pEl.addEventListener("blur", () => {
+      if (pEl.value.trim() && pEl.value.trim() !== "+88") {
+        pEl.value = formatBdPhonePlus88(pEl.value);
+      }
+      updatePhoneHint(pEl);
+    });
+  })();
 </script>
 </body>
 </html>
