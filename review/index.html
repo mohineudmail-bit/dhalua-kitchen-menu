@@ -986,6 +986,22 @@
     }
   }
 
+  // Apply instant cached reviewsEnabled state at 0ms before live server verification
+  try {
+    const rawCfg = localStorage.getItem("dk_pub_cfg_cache_v442");
+    if (rawCfg) {
+      const c = JSON.parse(rawCfg);
+      if (c && c.data && c.data.siteFeatures && c.data.siteFeatures.reviews === false) {
+        const mc = document.getElementById("reviewMainContent");
+        const off = document.getElementById("reviewDisabledNotice");
+        const flt = document.getElementById("floatingMapsBtn");
+        if (mc) mc.style.display = "none";
+        if (flt) flt.style.display = "none";
+        if (off) off.style.display = "block";
+      }
+    }
+  } catch (_re) {}
+
   // Boot immediately (0ms initial render + async server filter sync!)
   applyTheme(localStorage.getItem("dk_theme") || "emerald");
   loadLocalClaimed();
