@@ -299,6 +299,13 @@
     .vip-offer-pills::-webkit-scrollbar { display:none; }
     .vip-offer-pill { flex:0 0 auto; font-size:0.72rem; font-weight:800; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.24); background:rgba(0,0,0,0.20); color:#e2f5ee; cursor:pointer; white-space:nowrap; }
     .vip-offer-pill.active { background:linear-gradient(135deg,#f8c13a,#f59e0b); color:#111; border-color:#fde68a; }
+    .hero.vip-compact-slide { padding: 14px 14px 12px !important; }
+    .hero.vip-compact-slide h1 { font-size: 1.15rem !important; margin: 4px 0 6px !important; line-height: 1.3; }
+    .hero.vip-compact-slide .hero-meta-row { gap: 5px; margin-bottom: 4px; }
+    .hero.vip-compact-slide .hero-meta-pill { font-size: 0.69rem; padding: 3px 8px; }
+    .vip-compact-strip { display:flex; align-items:center; gap:6px; margin-top:8px; }
+    .vip-compact-strip .vip-nav-btn { width:30px; height:30px; flex:0 0 auto; font-size:0.80rem; }
+    .vip-compact-strip .vip-offer-pills { flex:1; margin-top:0; padding:2px 0; }
     .vip-selected-badge { display:inline-block; font-size:0.70rem; font-weight:900; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.22); color:#a7f3d0; border:1px solid rgba(16,185,129,0.45); margin-bottom:6px; }
     .pending-banner { background:rgba(245,158,11,0.22) !important; border-color:rgba(251,191,36,0.55) !important; color:#fef08a !important; }
     .daily-sig-pill { font-size:0.73rem; font-weight:800; padding:6px 10px; border-radius:10px; margin-top:7px; }
@@ -348,24 +355,22 @@
       <div id="quickStatusResult" class="quick-res hidden"></div>
     </section>
 
-    <!-- DYNAMIC VIP OFFER HERO / SLIDER (ONLY Manager-Set VIP Offers!) -->
+    <!-- DYNAMIC VIP OFFER HERO / SLIDER (1 = FIXED, 2+ = COMPACT HEADLINE SLIDE) -->
     <header id="vipOfferHero" class="hero glass">
       <div class="vip-slider-head">
         <div class="hero-tag" style="margin:0;">✨ DHALUA KITCHEN VIP CLUB</div>
-        <span id="vipOfferCounter" class="vip-slider-counter hidden">১ / ১</span>
+        <span id="vipOfferCounter" class="vip-slider-counter hidden">1 / 1</span>
       </div>
-      <div id="vipSelectedBadge" class="vip-selected-badge hidden">✅ নির্বাচিত VIP অফার</div>
       <h1 id="offerHeadline">VIP অফার লোড হচ্ছে...</h1>
       <div class="hero-meta-row" id="offerMetaRow">
         <span class="hero-meta-pill" id="offerCondPill">শর্ত লোড হচ্ছে...</span>
         <span class="hero-meta-pill" id="offerDaysPill">মেয়াদ: ১৪ দিন</span>
         <span class="hero-meta-pill hidden" id="offerOrderTypePill"></span>
       </div>
-      <p id="offerSubline">প্রতিদিন সর্বোচ্চ ১টি কুপন নেওয়া ও ১টি অফার ব্যবহারযোগ্য।</p>
-      <div id="vipOfferPills" class="vip-offer-pills hidden"></div>
-      <div id="vipSliderNav" class="vip-slider-nav hidden">
+      <p id="offerSubline">একজন কাস্টমার দিনে সর্বোচ্চ ১টি কুপন নিতে ও ১টি অফার রিডিম করতে পারবেন।</p>
+      <div id="vipCompactSlideStrip" class="vip-compact-strip hidden">
         <button type="button" class="vip-nav-btn" onclick="stepVipOffer(-1)" aria-label="আগের অফার">◀</button>
-        <div id="vipSliderDots" class="vip-dots"></div>
+        <div id="vipOfferPills" class="vip-offer-pills"></div>
         <button type="button" class="vip-nav-btn" onclick="stepVipOffer(1)" aria-label="পরের অফার">▶</button>
       </div>
     </header>
@@ -633,61 +638,58 @@
     const of = vipOffersList[activeVipOfferIdx];
     selectedVipOfferId = of.id || "";
     const oc = of.conditions || {};
+    const multi = vipOffersList.length > 1;
+
+    const heroEl = document.getElementById("vipOfferHero");
     const hEl = document.getElementById("offerHeadline");
     const cEl = document.getElementById("offerCondPill");
     const dEl = document.getElementById("offerDaysPill");
     const otEl = document.getElementById("offerOrderTypePill");
     const subEl = document.getElementById("offerSubline");
     const cntEl = document.getElementById("vipOfferCounter");
-    const selEl = document.getElementById("vipSelectedBadge");
-    const navEl = document.getElementById("vipSliderNav");
-    const dotsEl = document.getElementById("vipSliderDots");
+    const stripEl = document.getElementById("vipCompactSlideStrip");
     const pillsEl = document.getElementById("vipOfferPills");
 
+    if (heroEl) heroEl.classList.toggle("vip-compact-slide", multi);
     if (hEl) hEl.textContent = `${of.title} — ${of.discountText}`;
+
     const condParts = [];
-    if (of.minBill > 0) condParts.push(`সর্বনিম্ন বিল ৳${Math.round(of.minBill)}`);
+    if (of.minBill > 0) condParts.push(`ন্যূনতম ৳${Math.round(of.minBill)}`);
     if (of.maxDiscount > 0) condParts.push(`সর্বোচ্চ ছাড় ৳${Math.round(of.maxDiscount)}`);
     if (oc.noFriday) condParts.push("শুক্রবার বাদ");
     if (oc.timeWindow) condParts.push(`সময়: ${oc.timeWindow}`);
     if (oc.excludedItems) condParts.push(`বাদে: ${oc.excludedItems}`);
     if (cEl) cEl.textContent = "📌 " + (condParts.length ? condParts.join(" • ") : "কোনো শর্ত ছাড়াই");
-    if (dEl) dEl.textContent = of.validUntil
-      ? `⏳ মেয়াদ: ${of.validDays || 14} দিন (অফার শেষ: ${of.validUntil})`
-      : `⏳ মেয়াদ: ${of.validDays || 14} দিন`;
+    if (dEl) dEl.textContent = multi
+      ? `⏳ ${of.validDays || 14} দিন`
+      : (of.validUntil ? `⏳ মেয়াদ: ${of.validDays || 14} দিন (শেষ: ${of.validUntil})` : `⏳ মেয়াদ: ${of.validDays || 14} দিন`);
     if (otEl) {
       otEl.textContent = orderTypeBadgeBn(of.orderType);
       otEl.classList.remove("hidden");
     }
     if (subEl) {
-      subEl.textContent = vipOffersList.length > 1
-        ? "পছন্দের VIP অফার স্লাইড করে বেছে নিন • দিনে ১টি কুপন নেওয়া ও ১টি অফার রিডিমযোগ্য।"
-        : "একজন কাস্টমার দিনে সর্বোচ্চ ১টি কুপন নিতে ও ১টি অফার রিডিম করতে পারবেন।";
+      subEl.classList.toggle("hidden", multi);
+      if (!multi) subEl.textContent = "একজন কাস্টমার দিনে সর্বোচ্চ ১টি কুপন নিতে ও ১টি অফার রিডিম করতে পারবেন।";
     }
 
-    const multi = vipOffersList.length > 1;
     if (cntEl) {
       cntEl.textContent = `${activeVipOfferIdx + 1} / ${vipOffersList.length}`;
       cntEl.classList.toggle("hidden", !multi);
     }
-    if (selEl) selEl.classList.toggle("hidden", !multi);
-    if (navEl) navEl.classList.toggle("hidden", !multi);
-    if (dotsEl && multi) {
-      dotsEl.innerHTML = vipOffersList.map((_, i) =>
-        `<button type="button" class="vip-dot ${i === activeVipOfferIdx ? "active" : ""}" onclick="renderVipOfferHeroSlide(${i})" aria-label="অফার ${i + 1}"></button>`
-      ).join("");
-    }
-    if (pillsEl) {
-      pillsEl.classList.toggle("hidden", !multi);
-      if (multi) {
-        pillsEl.innerHTML = vipOffersList.map((o, i) =>
-          `<button type="button" class="vip-offer-pill ${i === activeVipOfferIdx ? "active" : ""}" onclick="renderVipOfferHeroSlide(${i})">${i === activeVipOfferIdx ? "✅ " : ""}${escapeHtml(o.title)}</button>`
-        ).join("");
+    if (stripEl) stripEl.classList.toggle("hidden", !multi);
+    if (pillsEl && multi) {
+      pillsEl.innerHTML = vipOffersList.map((o, i) => {
+        const shortHl = `${o.title.slice(0, 16)} • ${o.discountText.slice(0, 12)}`;
+        return `<button type="button" class="vip-offer-pill ${i === activeVipOfferIdx ? "active" : ""}" onclick="renderVipOfferHeroSlide(${i})">${escapeHtml(shortHl)}</button>`;
+      }).join("");
+      const actBtn = pillsEl.querySelector(".vip-offer-pill.active");
+      if (actBtn && actBtn.scrollIntoView) {
+        try { actBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_e) {}
       }
     }
     const subBtn = document.getElementById("submitBtn");
     if (subBtn && !subBtn.disabled) {
-      subBtn.textContent = multi ? `🎁 "${of.title.slice(0, 22)}" কুপন নিন` : "🎁 আমার VIP কুপন নিন";
+      subBtn.textContent = multi ? `🎁 "${of.title.slice(0, 20)}" কুপন নিন` : "🎁 আমার VIP কুপন নিন";
     }
   }
 
@@ -989,141 +991,189 @@
     rec.start();
   }
 
+  const DK_PUB_CFG_CACHE_KEY = "dk_pub_cfg_cache_v442";
+  const DK_PUB_CFG_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
   async function apiPost(payload) {
-    const res = await fetch(CRM_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || "সার্ভার সমস্যা হয়েছে");
-    return data;
+    const act = String((payload && payload.action) || "");
+    const canRetry = act === "get_public_config" || act === "quick_status_check";
+    const maxAttempts = canRetry ? 2 : 1;
+    let lastErr = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+      try {
+        const opts = {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        };
+        if (ctrl) opts.signal = ctrl.signal;
+        const res = await fetch(CRM_API_URL, opts);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "সার্ভার সমস্যা হয়েছে");
+        return data;
+      } catch (err) {
+        lastErr = err;
+        const isAbort = err && (err.name === "AbortError" || String(err.message || "").indexOf("abort") > -1);
+        const isNet = isAbort || (err instanceof TypeError);
+        if (attempt < maxAttempts && isNet) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        if (isAbort) throw new Error("নেটওয়ার্ক ধীরগতির হওয়ায় সার্ভার সাড়া দেয়নি — আবার চেষ্টা করুন।");
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    throw lastErr || new Error("সার্ভার সমস্যা হয়েছে");
   }
 
-  // ==================== LOAD DYNAMIC MANAGER VIP OFFERS & FEATURE SWITCHES ====================
+  function applyPublicConfigVip(data) {
+    if (!data || !data.ok) return;
+    if (data.restaurantInfo) {
+      const ri = data.restaurantInfo;
+      const addr = ri.addressBn || "ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা";
+      const ph = ri.phone || "01339-537338";
+      VIP_RESTAURANT_FOOTER = `${addr} • ${ph}`;
+      if (ri.nameEn) VIP_RESTAURANT_TITLE = String(ri.nameEn).toUpperCase();
+      const safeFb = safeHttpUrl(ri.facebookUrl, "");
+      if (safeFb) {
+        ["vipResFbBtn", "vipFootFbBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = safeFb;
+        });
+      }
+      const dynVip = safeHttpUrl(data.vipPageUrl || ri.vipPageUrl, "");
+      if (dynVip) CLEAN_VIP_URL = dynVip;
+      const dynMenu = safeHttpUrl(data.menuHomeUrl || ri.menuHomeUrl, "");
+      if (dynMenu) LIVE_MENU_HOME_URL = dynMenu;
+    }
+
+    // NEVER show General Website Offers inside VIP section!
+    const genBanner = document.getElementById("liveOfferBanner");
+    if (genBanner) genBanner.classList.add("hidden");
+
+    const sf = data.siteFeatures || {};
+    currentSiteFeatures = sf;
+    document.body.classList.toggle("dk-fb-follow-off", sf.fbFollow === false);
+    document.body.classList.toggle("dk-reviews-off", sf.reviews === false);
+
+    const qcTitle = document.getElementById("quickCheckTitleTxt");
+    if (qcTitle) {
+      qcTitle.textContent = sf.loyalty === false
+        ? "🔍 আমার কুপন স্ট্যাটাস চেক"
+        : "🔍 আমার কুপন, পয়েন্ট ও VIP স্ট্যাটাস চেক";
+    }
+    const qcSec = document.getElementById("quickCheckSection");
+    if (qcSec) qcSec.classList.toggle("hidden", sf.statusCheck === false);
+
+    // Load ONLY Manager-Set VIP Offers (1 = fixed on top, 2+ = compact headline slide, 0 = hidden)
+    const prevSelectedId = selectedVipOfferId;
+    vipOffersList = Array.isArray(data.vipOffers) ? data.vipOffers : [];
+    const heroEl = document.getElementById("vipOfferHero");
+    const formWrap = document.getElementById("signupFormWrap");
+    const pausedBox = document.getElementById("vipSignupPausedMsg");
+    const vipDisabled = (sf.vipSignup === false) || (vipOffersList.length === 0);
+
+    if (vipDisabled) {
+      if (heroEl) heroEl.classList.add("hidden");
+      if (formWrap) formWrap.classList.add("hidden");
+      if (pausedBox) {
+        pausedBox.textContent = sf.vipSignup === false
+          ? "⏸️ বর্তমানে VIP কুপন রেজিস্ট্রেশন বন্ধ আছে।"
+          : "⏸️ বর্তমানে কোনো VIP কুপন অফার চালু নেই। নতুন অফার চালু হলে এখানে দেখাবে।";
+        pausedBox.classList.remove("hidden");
+      }
+    } else {
+      if (heroEl) heroEl.classList.remove("hidden");
+      if (formWrap && document.getElementById("couponResultWrap").classList.contains("hidden")) {
+        formWrap.classList.remove("hidden");
+      }
+      if (pausedBox) pausedBox.classList.add("hidden");
+      const keepIdx = prevSelectedId ? vipOffersList.findIndex(o => o.id === prevSelectedId) : -1;
+      renderVipOfferHeroSlide(keepIdx > -1 ? keepIdx : 0);
+    }
+
+    if (sf.extraFields === false) {
+      const lbl = document.querySelector(".opt-chips-lbl");
+      const chips = document.querySelector(".opt-chips");
+      if (lbl) lbl.classList.add("hidden");
+      if (chips) chips.classList.add("hidden");
+      ["optPanelBday", "optPanelAnniv", "optPanelEvent", "optPanelRef"].forEach(pid => {
+        const el = document.getElementById(pid); if (el) el.classList.add("hidden");
+      });
+    } else if (sf.hall === false) {
+      const evChip = document.getElementById("chipEvent");
+      const evPanel = document.getElementById("optPanelEvent");
+      if (evChip) evChip.classList.add("hidden");
+      if (evPanel) evPanel.classList.add("hidden");
+    }
+
+    const lr = data.loyaltyPublicRules;
+    const loyCard = document.getElementById("loyaltyRulesCard");
+    if (lr && sf.loyalty !== false && lr.enabled !== false) {
+      const items = [];
+      const bdtPerPt = lr.bdtPerPoint || 1;
+      const earnTitle = lr.mode === "VISIT"
+        ? `প্রতি ভিজিটে +${lr.ptsPerVisit || 10} পয়েন্ট`
+        : `প্রতি ৳১০০ বিলে +${lr.ptsPer100 || 5} পয়েন্ট`;
+      items.push(["🍽️ খাবার বিল", earnTitle + (lr.minBill > 0 ? ` (ন্যূনতম ৳${lr.minBill})` : "")]);
+      if (lr.shopVisitBonus > 0) items.push(["🏪 শপ ভিজিট", `+${lr.shopVisitBonus} পয়েন্ট`]);
+      if (lr.slabEnabled && lr.slab1Bonus > 0) items.push(["💎 বড় বিল বোনাস", `৳${lr.slab1Bill}+ এ +${lr.slab1Bonus} পয়েন্ট`]);
+      if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট (অ্যাপ্রুভ হলে)`]);
+      if (lr.referralBonus > 0) {
+        const rMin = lr.referralMinBill || 300;
+        const rHiB = lr.referralHighBill || 3000;
+        const rHiP = lr.referralHighBonus || 100;
+        const refTxt = rHiP > lr.referralBonus
+          ? `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} পয়েন্ট, ৳${rHiB}+ এ +${rHiP} পয়েন্ট`
+          : `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} বোনাস পয়েন্ট`;
+        items.push(["🤝 বন্ধু রেফার", refTxt]);
+      }
+      if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
+      if (lr.hallBookBonus > 0 && sf.hall !== false) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
+      items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 500} পয়েন্ট`]);
+
+      const grid = document.getElementById("loyaltyRulesGrid");
+      if (grid) {
+        grid.innerHTML = items.map(([k, v]) => `<div class="loy-pill"><strong>${escapeHtml(k)}</strong>${escapeHtml(v)}</div>`).join("");
+      }
+      const note = document.getElementById("loyaltyRedeemNote");
+      if (note) {
+        const discNote = lr.onDiscountedMode === "NET"
+          ? " • কুপন/পয়েন্ট রিডিমে ডিসকাউন্টেড নেট বিলে পুনরায় পয়েন্ট যোগ হবে"
+          : (lr.onDiscountedMode === "OFF" ? " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)" : "");
+        const expNote = lr.expiryDays > 0 ? ` • মেয়াদ: ${lr.expiryDays} দিন` : "";
+        const pctNote = lr.maxRedeemPct > 0 ? ` বা বিলের ${lr.maxRedeemPct}%` : "";
+        const lockNote = lr.lockNextVisit !== false ? " • নতুন পয়েন্ট পরের ভিজিটে ভাঙানো যাবে" : "";
+        const coupRedNote = lr.redeemWithCoupon === true ? "" : " • কুপন/অফার ও পয়েন্ট ভাঙানো একসাথে প্রযোজ্য নয়";
+        note.textContent = `💸 ১ পয়েন্ট = ৳${bdtPerPt} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 50} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300}${pctNote}${lockNote}${coupRedNote}${discNote}${expNote}`;
+      }
+      if (loyCard) loyCard.classList.remove("hidden");
+    } else if (loyCard) {
+      loyCard.classList.add("hidden");
+    }
+  }
+
+  // ==================== 0ms INSTANT CACHE LOAD + SILENT LIVE SYNC ====================
   (async function loadPublicConfig() {
     try {
+      const raw = localStorage.getItem(DK_PUB_CFG_CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && cached.data && (Date.now() - (cached.ts || 0) < DK_PUB_CFG_MAX_AGE_MS)) {
+          applyPublicConfigVip(cached.data);
+        }
+      }
+    } catch (_ce) {}
+    try {
       const data = await apiPost({ action: "get_public_config" });
-      if (data.restaurantInfo) {
-        const ri = data.restaurantInfo;
-        const addr = ri.addressBn || "ঢালুয়া বাইপাস, নাঙ্গলকোট, কুমিল্লা";
-        const ph = ri.phone || "01339-537338";
-        VIP_RESTAURANT_FOOTER = `${addr} • ${ph}`;
-        if (ri.nameEn) VIP_RESTAURANT_TITLE = String(ri.nameEn).toUpperCase();
-        const safeFb = safeHttpUrl(ri.facebookUrl, "");
-        if (safeFb) {
-          ["vipResFbBtn", "vipFootFbBtn"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.href = safeFb;
-          });
-        }
-        const dynVip = safeHttpUrl(data.vipPageUrl || ri.vipPageUrl, "");
-        if (dynVip) CLEAN_VIP_URL = dynVip;
-        const dynMenu = safeHttpUrl(data.menuHomeUrl || ri.menuHomeUrl, "");
-        if (dynMenu) LIVE_MENU_HOME_URL = dynMenu;
-      }
-
-      // NEVER show General Website Offers inside VIP section!
-      const genBanner = document.getElementById("liveOfferBanner");
-      if (genBanner) genBanner.classList.add("hidden");
-
-      const sf = data.siteFeatures || {};
-      currentSiteFeatures = sf;
-      document.body.classList.toggle("dk-fb-follow-off", sf.fbFollow === false);
-      document.body.classList.toggle("dk-reviews-off", sf.reviews === false);
-
-      const qcTitle = document.getElementById("quickCheckTitleTxt");
-      if (qcTitle) {
-        qcTitle.textContent = sf.loyalty === false
-          ? "🔍 আমার কুপন স্ট্যাটাস চেক"
-          : "🔍 আমার কুপন, পয়েন্ট ও VIP স্ট্যাটাস চেক";
-      }
-      const qcSec = document.getElementById("quickCheckSection");
-      if (qcSec) qcSec.classList.toggle("hidden", sf.statusCheck === false);
-
-      // Load ONLY Manager-Set VIP Offers (1 = fixed on top, 2+ = slider/switcher, 0 = hidden)
-      vipOffersList = Array.isArray(data.vipOffers) ? data.vipOffers : [];
-      const heroEl = document.getElementById("vipOfferHero");
-      const formWrap = document.getElementById("signupFormWrap");
-      const pausedBox = document.getElementById("vipSignupPausedMsg");
-      const vipDisabled = (sf.vipSignup === false) || (vipOffersList.length === 0);
-
-      if (vipDisabled) {
-        if (heroEl) heroEl.classList.add("hidden");
-        if (formWrap) formWrap.classList.add("hidden");
-        if (pausedBox) {
-          pausedBox.textContent = sf.vipSignup === false
-            ? "⏸️ বর্তমানে VIP কুপন রেজিস্ট্রেশন বন্ধ আছে।"
-            : "⏸️ বর্তমানে কোনো VIP কুপন অফার চালু নেই। নতুন অফার চালু হলে এখানে দেখাবে।";
-          pausedBox.classList.remove("hidden");
-        }
-      } else {
-        if (heroEl) heroEl.classList.remove("hidden");
-        if (formWrap) formWrap.classList.remove("hidden");
-        if (pausedBox) pausedBox.classList.add("hidden");
-        renderVipOfferHeroSlide(0);
-      }
-
-      if (sf.extraFields === false) {
-        const lbl = document.querySelector(".opt-chips-lbl");
-        const chips = document.querySelector(".opt-chips");
-        if (lbl) lbl.classList.add("hidden");
-        if (chips) chips.classList.add("hidden");
-        ["optPanelBday", "optPanelAnniv", "optPanelEvent", "optPanelRef"].forEach(pid => {
-          const el = document.getElementById(pid); if (el) el.classList.add("hidden");
-        });
-      } else if (sf.hall === false) {
-        const evChip = document.getElementById("chipEvent");
-        const evPanel = document.getElementById("optPanelEvent");
-        if (evChip) evChip.classList.add("hidden");
-        if (evPanel) evPanel.classList.add("hidden");
-      }
-
-      // Render Live Loyalty Points Rules ONLY if Manager has Loyalty ON
-      const lr = data.loyaltyPublicRules;
-      const loyCard = document.getElementById("loyaltyRulesCard");
-      if (lr && sf.loyalty !== false && lr.enabled !== false) {
-        const items = [];
-        const bdtPerPt = lr.bdtPerPoint || 1;
-        const earnTitle = lr.mode === "VISIT"
-          ? `প্রতি ভিজিটে +${lr.ptsPerVisit || 10} পয়েন্ট`
-          : `প্রতি ৳১০০ বিলে +${lr.ptsPer100 || 5} পয়েন্ট`;
-        items.push(["🍽️ খাবার বিল", earnTitle + (lr.minBill > 0 ? ` (ন্যূনতম ৳${lr.minBill})` : "")]);
-        if (lr.shopVisitBonus > 0) items.push(["🏪 শপ ভিজিট", `+${lr.shopVisitBonus} পয়েন্ট`]);
-        if (lr.slabEnabled && lr.slab1Bonus > 0) items.push(["💎 বড় বিল বোনাস", `৳${lr.slab1Bill}+ এ +${lr.slab1Bonus} পয়েন্ট`]);
-        if (lr.signupBonus > 0) items.push(["🎁 নতুন সাইনআপ", `+${lr.signupBonus} পয়েন্ট (অ্যাপ্রুভ হলে)`]);
-        if (lr.referralBonus > 0) {
-          const rMin = lr.referralMinBill || 300;
-          const rHiB = lr.referralHighBill || 3000;
-          const rHiP = lr.referralHighBonus || 100;
-          const refTxt = rHiP > lr.referralBonus
-            ? `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} পয়েন্ট, ৳${rHiB}+ এ +${rHiP} পয়েন্ট`
-            : `বন্ধুর ৳${rMin}+ বিলে +${lr.referralBonus} বোনাস পয়েন্ট`;
-          items.push(["🤝 বন্ধু রেফার", refTxt]);
-        }
-        if (lr.bdayBonus > 0) items.push(["🎂 জন্মদিন ভিজিট", `+${lr.bdayBonus} স্পেশাল পয়েন্ট`]);
-        if (lr.hallBookBonus > 0 && sf.hall !== false) items.push(["🏛️ কনভেনশন হল", `বুকিংয়ে +${lr.hallBookBonus} পয়েন্ট`]);
-        items.push(["👑 VIP মেম্বারশিপ", `${lr.vipVisitTarget || 5} ভিজিট বা ${lr.vipPointsTarget || 500} পয়েন্ট`]);
-
-        const grid = document.getElementById("loyaltyRulesGrid");
-        if (grid) {
-          grid.innerHTML = items.map(([k, v]) => `<div class="loy-pill"><strong>${escapeHtml(k)}</strong>${escapeHtml(v)}</div>`).join("");
-        }
-        const note = document.getElementById("loyaltyRedeemNote");
-        if (note) {
-          const discNote = lr.onDiscountedMode === "NET"
-            ? " • কুপন/পয়েন্ট রিডিমে ডিসকাউন্টেড নেট বিলে পুনরায় পয়েন্ট যোগ হবে"
-            : (lr.onDiscountedMode === "OFF" ? " • (কুপন বিলে আলাদা পয়েন্ট প্রযোজ্য নয়)" : "");
-          const expNote = lr.expiryDays > 0 ? ` • মেয়াদ: ${lr.expiryDays} দিন` : "";
-          const pctNote = lr.maxRedeemPct > 0 ? ` বা বিলের ${lr.maxRedeemPct}%` : "";
-          const lockNote = lr.lockNextVisit !== false ? " • নতুন পয়েন্ট পরের ভিজিটে ভাঙানো যাবে" : "";
-          const coupRedNote = lr.redeemWithCoupon === true ? "" : " • কুপন/অফার ও পয়েন্ট ভাঙানো একসাথে প্রযোজ্য নয়";
-          note.textContent = `💸 ১ পয়েন্ট = ৳${bdtPerPt} ছাড় • সর্বনিম্ন ${lr.minRedeemPts || 50} পয়েন্ট • এক বিলে সর্বোচ্চ ৳${lr.maxRedeemBdt || 300}${pctNote}${lockNote}${coupRedNote}${discNote}${expNote}`;
-        }
-        if (loyCard) loyCard.classList.remove("hidden");
-      } else if (loyCard) {
-        loyCard.classList.add("hidden");
-      }
+      applyPublicConfigVip(data);
+      try {
+        localStorage.setItem(DK_PUB_CFG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      } catch (_se) {}
     } catch (e) {}
   })();
 

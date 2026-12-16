@@ -467,6 +467,11 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.16);
     }
     .dk-live-offer-bar.show { display: flex; }
+    .dk-lo-main { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 210px; }
+    .dk-lo-controls { display: none; align-items: center; gap: 5px; flex-shrink: 0; }
+    .dk-lo-controls.show { display: inline-flex; }
+    .dk-lo-nav { width: 26px; height: 26px; border-radius: 999px; border: 1px solid rgba(248,193,58,0.55); background: rgba(0,0,0,0.18); color: inherit; font-weight: 900; font-size: 0.72rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .dk-lo-cnt { font-size: 0.70rem; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: rgba(248,193,58,0.22); }
 
   
     .brand-avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); background: #eee; flex-shrink: 0; }
@@ -1180,11 +1185,18 @@
     </header>
   <div id="dkEmergencyBanner" class="dk-emg-banner"></div>
   <div id="dkLiveOfferBar" class="dk-live-offer-bar">
-    <div>
-      <span style="font-size:0.72rem;font-weight:900;background:#10b981;color:#fff;padding:2px 8px;border-radius:999px;margin-right:6px;">🔥 LIVE OFFER</span>
-      <strong id="dkLiveOfferText" style="font-size:0.90rem;"></strong>
+    <div class="dk-lo-main">
+      <span style="font-size:0.70rem;font-weight:900;background:#10b981;color:#fff;padding:2px 8px;border-radius:999px;flex-shrink:0;">🔥 অফার</span>
+      <strong id="dkLiveOfferText" style="font-size:0.86rem;line-height:1.3;"></strong>
     </div>
-    <a class="dk-vip-link" href="./vip/" style="padding:6px 14px;border-radius:999px;background:#f8c13a;color:#111;font-weight:900;font-size:0.78rem;text-decoration:none;">🎁 VIP কুপন নিন</a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div id="dkLiveOfferControls" class="dk-lo-controls">
+        <button type="button" class="dk-lo-nav" onclick="stepHomeLiveOffer(-1)" aria-label="আগের অফার">◀</button>
+        <span id="dkLiveOfferCount" class="dk-lo-cnt">1/1</span>
+        <button type="button" class="dk-lo-nav" onclick="stepHomeLiveOffer(1)" aria-label="পরের অফার">▶</button>
+      </div>
+      <a class="dk-vip-link" href="./vip/" style="padding:6px 13px;border-radius:999px;background:#f8c13a;color:#111;font-weight:900;font-size:0.76rem;text-decoration:none;">🎁 VIP কুপন</a>
+    </div>
   </div>
 
   <main class="app-shell">
@@ -2133,16 +2145,81 @@
     `;
   }
 
-  async function loadOffers() {
-    try {
-      const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "get_public_config" })
-      });
-      const d = await res.json();
-      if (!d.ok) return;
+  const DK_PUB_CFG_CACHE_KEY = "dk_pub_cfg_cache_v442";
+  const DK_PUB_CFG_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+  let homeLiveOffersList = [];
+  let homeLiveOfferIdx = 0;
+  let homeLiveOfferTimer = null;
 
+  function renderHomeLiveOfferSlide(idx) {
+    const ob = document.getElementById("dkLiveOfferBar");
+    const ot = document.getElementById("dkLiveOfferText");
+    const ctrls = document.getElementById("dkLiveOfferControls");
+    const cnt = document.getElementById("dkLiveOfferCount");
+    if (!ob || !ot) return;
+    if (!homeLiveOffersList.length) {
+      ob.classList.remove("show");
+      return;
+    }
+    homeLiveOfferIdx = ((idx % homeLiveOffersList.length) + homeLiveOffersList.length) % homeLiveOffersList.length;
+    const top = homeLiveOffersList[homeLiveOfferIdx];
+    const multi = homeLiveOffersList.length > 1;
+    const oc = top.conditions || {};
+    let txt = `${top.title} — ${top.discountText}`;
+    if (top.promoCode) txt += ` (কোড: ${top.promoCode})`;
+    if (!multi) {
+      if (top.minBill > 0) txt += ` • সর্বনিম্ন ৳${top.minBill}`;
+      if (top.maxDiscount > 0) txt += ` • সর্বোচ্চ ছাড় ৳${top.maxDiscount}`;
+      if (oc.dineInOnly) txt += ` • শুধু Dine-in`;
+      if (oc.noFriday) txt += ` • শুক্রবার বাদ`;
+      if (oc.timeWindow) txt += ` • ${oc.timeWindow}`;
+      if (top.validUntil) txt += ` • মেয়াদ: ${top.validUntil}`;
+    } else if (top.minBill > 0) {
+      txt += ` • ৳${Math.round(top.minBill)}+`;
+    }
+    ot.textContent = txt;
+    ob.classList.add("show");
+    if (ctrls) ctrls.classList.toggle("show", multi);
+    if (cnt && multi) cnt.textContent = `${homeLiveOfferIdx + 1}/${homeLiveOffersList.length}`;
+  }
+
+  function stepHomeLiveOffer(delta) {
+    if (homeLiveOffersList.length <= 1) return;
+    renderHomeLiveOfferSlide(homeLiveOfferIdx + delta);
+    if (homeLiveOfferTimer) {
+      clearInterval(homeLiveOfferTimer);
+      homeLiveOfferTimer = setInterval(() => renderHomeLiveOfferSlide(homeLiveOfferIdx + 1), 5000);
+    }
+  }
+
+  function setupHomeLiveOfferBanner(list, forceHide) {
+    if (homeLiveOfferTimer) { clearInterval(homeLiveOfferTimer); homeLiveOfferTimer = null; }
+    if (forceHide || !Array.isArray(list) || list.length === 0) {
+      homeLiveOffersList = [];
+      renderHomeLiveOfferSlide(0);
+      return;
+    }
+    homeLiveOffersList = list;
+    renderHomeLiveOfferSlide(0);
+    if (homeLiveOffersList.length > 1) {
+      homeLiveOfferTimer = setInterval(() => renderHomeLiveOfferSlide(homeLiveOfferIdx + 1), 5000);
+    }
+  }
+
+  (function bindHomeOfferBannerSwipe() {
+    const ob = document.getElementById("dkLiveOfferBar");
+    if (!ob) return;
+    let sx = 0;
+    ob.addEventListener("touchstart", (e) => { if (e.touches && e.touches[0]) sx = e.touches[0].clientX; }, { passive: true });
+    ob.addEventListener("touchend", (e) => {
+      if (homeLiveOffersList.length <= 1 || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 36) stepHomeLiveOffer(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+
+  function applyPublicConfigHome(d) {
+    if (!d || !d.ok) return;
       // 1) Apply dynamic Restaurant Info across Header, Map, Hall & WhatsApp Orders
       if (d.restaurantInfo) {
         const r = d.restaurantInfo;
@@ -2220,26 +2297,9 @@
         EXTRA_ESSENTIALS = d.addonsConfig.filter(a => a.available !== false);
       }
 
-      // 5) Populate Live Offer Banner cleanly with Conditions (Max Cap, Dine-in, etc.)
+      // 5) Populate Live Offer Banner (1 = Fixed, 2+ = Compact Headline Slide!)
       const show = (d.liveOffers || []).filter(o => o.showOn === "ALL" || o.showOn === "WEBSITE_BANNER");
-      if (show.length > 0) {
-        const top = show[0];
-        const oc = top.conditions || {};
-        let txt = `${top.title} — ${top.discountText}`;
-        if (top.promoCode) txt += ` (কোড: ${top.promoCode})`;
-        if (top.minBill > 0) txt += ` • সর্বনিম্ন ৳${top.minBill}`;
-        if (top.maxDiscount > 0) txt += ` • সর্বোচ্চ ছাড় ৳${top.maxDiscount}`;
-        if (oc.dineInOnly) txt += ` • শুধু Dine-in`;
-        if (oc.noFriday) txt += ` • শুক্রবার বাদ`;
-        if (oc.timeWindow) txt += ` • ${oc.timeWindow}`;
-        if (top.validUntil) txt += ` • মেয়াদ: ${top.validUntil}`;
-        const ot = document.getElementById("dkLiveOfferText");
-        const ob = document.getElementById("dkLiveOfferBar");
-        if (ot && ob) { ot.textContent = txt; ob.classList.add("show"); }
-      } else {
-        const ob = document.getElementById("dkLiveOfferBar");
-        if (ob) ob.classList.remove("show");
-      }
+      setupHomeLiveOfferBanner(show, d.siteFeatures && d.siteFeatures.liveOffers === false);
 
       // 6) Apply 1-Tap Website Feature ON/OFF Switches from Manager Dashboard (OFF = completely hidden!)
       if (d.siteFeatures) {
@@ -2258,8 +2318,7 @@
         document.body.classList.toggle("dk-cart-off", sf.cart === false);
         document.body.classList.toggle("dk-addons-off", sf.addons === false);
         if (sf.liveOffers === false) {
-          const ob = document.getElementById("dkLiveOfferBar");
-          if (ob) ob.classList.remove("show");
+          setupHomeLiveOfferBanner([], true);
         }
         document.body.classList.toggle("dk-popular-off", sf.popular === false);
         const hallViewEl = document.getElementById("hallView");
@@ -2286,7 +2345,47 @@
         document.body.classList.toggle("dk-bestsellers-off", bestSellersState.enabled === false);
         renderBestSellersRail();
       }
-    } catch (e) {}
+  }
+
+  async function loadOffers() {
+    // 0ms Instant Boot from localStorage cache (synced silently in background)
+    try {
+      const raw = localStorage.getItem(DK_PUB_CFG_CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && cached.data && (Date.now() - (cached.ts || 0) < DK_PUB_CFG_MAX_AGE_MS)) {
+          applyPublicConfigHome(cached.data);
+        }
+      }
+    } catch (_ce) {}
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+      try {
+        const opts = {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "get_public_config" })
+        };
+        if (ctrl) opts.signal = ctrl.signal;
+        const res = await fetch("https://script.google.com/macros/s/AKfycbzCWSxG-JzneAKiv06taN-OHJYq2zIZCxZbs0BFy7W5xoqqtrcrbh-9P32j16XTagZtmQ/exec", opts);
+        const d = await res.json();
+        if (!d || !d.ok) return;
+        applyPublicConfigHome(d);
+        try {
+          localStorage.setItem(DK_PUB_CFG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: d }));
+        } catch (_se) {}
+        return;
+      } catch (e) {
+        if (attempt < 2) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
   }
 
   // ==================== 3-LAYER ZERO-MISMATCH + ANTI-BLOCK PHOTO ENGINE ====================
