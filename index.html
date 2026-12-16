@@ -1488,7 +1488,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <input type="text" id="customerName" class="field-input" placeholder="আপনার নাম *" />
-            <input type="tel" id="customerPhone" class="field-input" inputmode="numeric" placeholder="মোবাইল (01XXXXXXXXX) *" />
+            <input type="tel" id="customerPhone" class="field-input" value="+88" inputmode="tel" placeholder="+8801XXXXXXXXX *" />
           </div>
 
           <!-- Home Delivery Specific Controls (6km GPS + Manager Village/Zone List) -->
@@ -2241,10 +2241,19 @@
         if (ob) ob.classList.remove("show");
       }
 
-      // 6) Apply 1-Tap Website Feature ON/OFF Switches from Manager Dashboard
+      // 6) Apply 1-Tap Website Feature ON/OFF Switches from Manager Dashboard (OFF = completely hidden!)
       if (d.siteFeatures) {
         const sf = d.siteFeatures;
-        document.body.classList.toggle("dk-vip-off", sf.vipSignup === false);
+        const vipHidden = (sf.vipSignup === false) || (d.hasActiveVipOffers === false);
+        document.body.classList.toggle("dk-vip-off", vipHidden);
+        if (!vipHidden && Array.isArray(d.vipOffers) && d.vipOffers.length > 0) {
+          const vBtn = document.getElementById("heroActVipBtn");
+          if (vBtn && lang === "bn") {
+            vBtn.textContent = d.vipOffers.length > 1
+              ? `🎁 VIP কুপন (${d.vipOffers.length}টি অফার)`
+              : "🎁 ফ্রি VIP কুপন";
+          }
+        }
         document.body.classList.toggle("dk-reviews-off", sf.reviews === false);
         document.body.classList.toggle("dk-cart-off", sf.cart === false);
         document.body.classList.toggle("dk-addons-off", sf.addons === false);
@@ -4180,6 +4189,34 @@
   loadMenu();
   loadReviews();
 
+
+  // Smart +88 auto-detector & Bangla-to-English digit normalizer (v4.4.0)
+  (function bindSmartBdPhoneHome() {
+    const bm = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+    const toEn = (s) => String(s == null ? "" : s).replace(/[০-৯]/g, d => bm[d] || d);
+    const fixPhoneEl = (el) => {
+      if (!el) return;
+      let v = toEn(el.value || "");
+      if (!v.trim()) { el.value = "+88"; return; }
+      let d = v.replace(/[^\d]/g, "");
+      if (d.startsWith("888801")) d = d.slice(2);
+      if (d.startsWith("88001")) d = "880" + d.slice(4);
+      else if (d.startsWith("008801")) d = d.slice(2);
+      else if (d.startsWith("881") && d.length >= 12) d = "880" + d.slice(2);
+      else if (d.startsWith("01")) d = "88" + d;
+      else if (d.startsWith("1") && d.length === 10) d = "880" + d;
+      el.value = d.startsWith("88") ? ("+" + d.slice(0, 13)) : ("+88" + d.slice(0, 11));
+    };
+    const cp = document.getElementById("customerPhone");
+    if (cp) {
+      cp.addEventListener("focus", () => { if (!cp.value.trim()) cp.value = "+88"; });
+      cp.addEventListener("input", () => fixPhoneEl(cp));
+    }
+    const tq = document.getElementById("trkQueryInput");
+    if (tq) {
+      tq.addEventListener("input", () => { if (/[০-৯]/.test(tq.value)) tq.value = toEn(tq.value); });
+    }
+  })();
 </script>
 </body>
 </html>
